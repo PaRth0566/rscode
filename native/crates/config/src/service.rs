@@ -11,7 +11,7 @@ use serde_json::{Map, Value};
 use crate::configuration::{Configuration, Overrides};
 use crate::indentation::{creation_options, model_indentation};
 use crate::json::{self, ParseOptions, Segment};
-use crate::json_edit::{FormattingOptions, set_property, try_set_property};
+use crate::json_edit::{FormattingOptions, try_set_property};
 use crate::policy::{PolicyValues, policy_model};
 use crate::model::{Change, ConfigurationModel, ParseFilter, compare, is_override_key, key_from_override_identifiers, merge_changes, parse_content, parse_raw, to_values_tree};
 use crate::registry::{APPLICATION_SCOPES, FOLDER_SCOPES, PROFILE_SCOPES, Registry, Scope, WORKSPACE_SCOPES};
@@ -401,7 +401,10 @@ impl Settings {
             let parsed = json::parse(&content, &mut Vec::new(), ParseOptions { allow_trailing_comma: true, allow_empty_content: true, ..ParseOptions::default() });
             if parsed.is_some_and(|workspace| workspace.get("settings").is_none()) {
                 let options = formatting_options(&content, &self.configuration, &path);
-                let edits = set_property(&content, &[Segment::Key("settings".into())], Some(&Value::Object(Map::new())), &options);
+                let edits = match try_set_property(&content, &[Segment::Key("settings".into())], Some(&Value::Object(Map::new())), &options) {
+                    Ok(edits) => edits,
+                    Err(error) => return Some(Err(error)),
+                };
                 if let Err(error) = write_file(&path, &crate::json_edit::apply_edits(&content, &edits)) {
                     return Some(Err(format!("Unable to create '{}' ({error}).", path.display())));
                 }
@@ -1053,6 +1056,18 @@ mod tests {
             }
             assert_eq!(std::fs::read_to_string(&settings).unwrap(), content);
         }
+    }
+
+    #[test]
+    fn a_workspace_file_without_an_object_cannot_be_given_settings() {
+        let fixture = Fixture::with_workspace("workspace-not-an-object", |root| {
+            let file = root.join("w.code-workspace");
+            write_file(&file, "[]");
+            Some(Workspace { file: Some(file), folders: Vec::new(), transient: false })
+        });
+        let error = fixture.settings.create_settings_if_not_exists(Target::Workspace, None);
+        assert_eq!(error, Some(Err("Can not add index to parent of type array".into())));
+        assert_eq!(std::fs::read_to_string(fixture.root.join("w.code-workspace")).unwrap(), "[]");
     }
 
     #[test]
