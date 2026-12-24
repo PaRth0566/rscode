@@ -486,14 +486,15 @@ fn fallback_compare(item_a: &ScorerItem, item_b: &ScorerItem, query: &PreparedQu
     }
 
     let look_for = &query.piece.normalized;
-    if item_a.label != item_b.label {
+    // Equal for `compare_anything`, found without its lowercase copies.
+    if !item_a.label.eq_ignore_ascii_case(item_b.label) {
         let compared_by_label = filters::compare_anything(item_a.label, item_b.label, look_for);
         if compared_by_label != Ordering::Equal {
             return compared_by_label;
         }
     }
     if let (Some(description_a), Some(description_b)) = (item_a.description.filter(|d| !d.is_empty()), item_b.description.filter(|d| !d.is_empty())) {
-        if description_a != description_b {
+        if !description_a.eq_ignore_ascii_case(description_b) {
             let compared_by_description = filters::compare_anything(description_a, description_b, look_for);
             if compared_by_description != Ordering::Equal {
                 return compared_by_description;
