@@ -370,8 +370,14 @@ impl Workbench {
             by_controller.entry(controller.clone()).or_default().push(json!({ "runId": run, "excludeExtIds": exclude, "profileId": target["profileId"], "controllerId": controller, "testIds": ids }));
         }
         let replies: Vec<_> = by_controller.into_values().map(|requests| self.host.call("ExtHostTesting", "$runControllerTests", vec![json!(requests)])).collect();
+        // `saveAllBeforeTest`, after the requests as upstream; the run does not end before the saves.
+        let saves = match request["preserveFocus"] != true && self.setting("testing.saveBeforeTest") != false {
+            true => self.save_all_editors(false, cx),
+            false => Vec::new(),
+        };
         let finished = run.to_owned();
         cx.spawn(async move |this, cx| {
+            futures::future::join_all(saves).await;
             let mut errors = Vec::new();
             for reply in replies {
                 if let Ok(Ok(answers)) = reply.await {
@@ -433,6 +439,33 @@ mod tests {
             runs.push((asked_first, ran, completed));
         }
         assert_eq!(runs, [(true, false, true), (true, true, false)]);
+    }
+
+    /// testServiceImpl.ts `saveAllBeforeTest`: a run saves the dirty editors with `testing.saveBeforeTest`, on by
+    /// default, unless it preserves the focus.
+    #[gpui::test]
+    fn a_test_run_saves_the_dirty_editors(cx: &mut TestAppContext) {
+        let (workbench, cx, _host) = crate::workbench::testing_gutter::tests::workbench_with_tests("testing-save", &[("c\0t", "t", 1)], cx);
+        let dir = std::env::temp_dir().join(format!("code-gpui-testing-save-files-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (index, (setting, preserve_focus, saved)) in [(None, false, true), (None, true, false), (Some(false), false, false)].into_iter().enumerate() {
+            let file = dir.join(format!("{index}.txt"));
+            std::fs::write(&file, "old").unwrap();
+            workbench.update_in(cx, |workbench, window, cx| {
+                if let Some(setting) = setting {
+                    let settings = config::service::Settings::load(config::registry::Registry::with_extensions(&[]), dir.join("User"), None);
+                    workbench.settings = Arc::new(Mutex::new(settings));
+                    workbench.update_setting("testing.saveBeforeTest", json!(setting));
+                }
+                workbench.open_file(file.clone(), true, window, cx);
+                workbench.editors.active_mut().unwrap().type_text("new ").unwrap();
+                let request = json!({ "group": 2, "preserveFocus": preserve_focus, "targets": [{ "controllerId": "c", "profileId": 1, "testIds": ["t"] }] });
+                workbench.run_resolved_tests(request, window, cx);
+            });
+            cx.run_until_parked();
+            assert_eq!(std::fs::read_to_string(&file).unwrap(), if saved { "new old" } else { "old" }, "{setting:?} {preserve_focus}");
+        }
+        let _ = std::fs::remove_dir_all(dir);
     }
 
     /// testingContextKeys.ts's workbench keys: testServiceImpl.ts's controllers and refreshes, testProfileService.ts
