@@ -2895,7 +2895,8 @@ impl Workbench {
                     .relative()
                     .flex()
                     .when(settings_file, |row| row.on_mouse_move(cx.listener(move |workbench, _: &MouseMoveEvent, window, cx| workbench.edit_setting_mouse_moved(model_id, index, window, cx))))
-                    .when(has_cursor && highlight_margin, |row| row.child(current_line("margin").top_0().bottom_0().left_0().w(px(metrics.content_left()))))
+                    // currentLineHighlight.css `.current-line-margin-both`: one border around the margin and the content.
+                    .when(has_cursor && highlight_margin, |row| row.child(current_line("margin").top_0().bottom_0().left_0().w(px(metrics.content_left())).when(highlight_content, |margin| margin.border_r_0())))
                     .children(self.diff_margin(editor, index, metrics))
                     .child(
                         div()
