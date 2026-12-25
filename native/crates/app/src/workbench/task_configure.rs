@@ -253,11 +253,14 @@ impl Workbench {
         Some(TasksFile { path, config, has_parse_errors, target, resource: Some(folder) })
     }
 
-    fn reload_task_settings(&mut self) {
+    /// Whether a settings or tasks file had changed.
+    pub(super) fn reload_task_settings(&mut self) -> bool {
         let mut settings = self.settings.lock().unwrap();
-        if let Some(change) = settings.reload_changed_files() {
-            self.host.send_configuration_change(&settings, &change);
+        let change = settings.reload_changed_files();
+        if let Some(change) = &change {
+            self.host.send_configuration_change(&settings, change);
         }
+        change.is_some()
     }
 
     /// `_openEditorAtTask`: the entry found by its formatted text, its lines selected.
