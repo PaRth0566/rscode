@@ -377,7 +377,6 @@ impl Workbench {
         };
         let finished = run.to_owned();
         cx.spawn(async move |this, cx| {
-            futures::future::join_all(saves).await;
             let mut errors = Vec::new();
             for reply in replies {
                 if let Ok(Ok(answers)) = reply.await {
@@ -387,7 +386,11 @@ impl Workbench {
             let _ = this.update(cx, |workbench, cx| {
                 if !errors.is_empty() {
                     workbench.notify_error(crate::nls::localize_args("vs/workbench/contrib/testing/common/testServiceImpl#testError", "An error occurred attempting to run tests: {0}", &[&errors.join(" ")]));
+                    cx.notify();
                 }
+            });
+            futures::future::join_all(saves).await;
+            let _ = this.update(cx, |workbench, cx| {
                 workbench.finish_test_run(&finished, cx);
                 cx.notify();
             });
