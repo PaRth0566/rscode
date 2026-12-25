@@ -471,6 +471,22 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
 
+    /// editorService.ts `saveAll` passes over `EditorInputCapabilities.Untitled`: saving an untitled custom editor would
+    /// ask for a file.
+    #[gpui::test]
+    fn a_run_leaves_an_untitled_custom_editor_unsaved(cx: &mut TestAppContext) {
+        use crate::workbench::custom_editors::{CustomEditor, Navigation};
+        for (scheme, saves) in [("untitled", 0), ("file", 1)] {
+            let (workbench, cx, _host) = crate::workbench::testing_gutter::tests::workbench_with_tests(&format!("testing-save-{scheme}"), &[("c\0t", "t", 1)], cx);
+            workbench.update(cx, |workbench, cx| {
+                let custom = CustomEditor { resource: json!({ "scheme": scheme, "path": "/no/such/a.bin" }), resolved: true, backup_id: None, navigation: Navigation::None, outline: None, diff: None };
+                workbench.add_custom_document_editor("hexEditor.hexedit", "a.bin".into(), &json!({}), false, Some(custom), false);
+                workbench.editors.active_mut().unwrap().text_model_mut().custom_document_dirty = true;
+                assert_eq!(workbench.save_all_editors(false, cx).len(), saves, "{scheme}");
+            });
+        }
+    }
+
     /// testingContextKeys.ts's workbench keys: testServiceImpl.ts's controllers and refreshes, testProfileService.ts
     /// `refreshContextKeys`, testResultService.ts; `testing.providerCount > 0` shows the Test Explorer's commands.
     #[gpui::test]
