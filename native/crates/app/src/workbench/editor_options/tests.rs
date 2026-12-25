@@ -145,6 +145,37 @@ fn open_plaintext<'a>(cx: &'a mut TestAppContext, test: &str, settings: &str) ->
     (workbench, cx, dir)
 }
 
+/// editorOptions.ts `EditorRulers.validate`.
+#[test]
+fn rulers_are_columns_with_a_color_or_without_one() {
+    let ruler = |column: usize, color: Option<&str>| Ruler { column, color: color.map(str::to_owned) };
+    assert_eq!(validate(&RULERS, Value::Null), []);
+    assert_eq!(validate(&RULERS, json!(80)), []);
+    assert_eq!(validate(&RULERS, json!([120, 80.7, "100", null, -1, 20000])), [ruler(0, None), ruler(80, None), ruler(120, None), ruler(10000, None)]);
+    assert_eq!(validate(&RULERS, json!([100, { "column": 80, "color": "#ff0000" }, { "color": "red" }])), [ruler(0, Some("red")), ruler(80, Some("#ff0000")), ruler(100, None)]);
+}
+
+/// rulers.ts: a 1px line at the column, moving with the horizontal scroll and as high as the editor.
+#[gpui::test]
+fn the_rulers_are_drawn_at_their_columns(cx: &mut TestAppContext) {
+    let (workbench, cx, dir) = open_plaintext(cx, "rulers", r##"{ "editor.rulers": [10, { "column": 5, "color": "#ff0000" }] }"##);
+    let (model_id, char_width) = workbench.read_with(cx, |workbench, _| (workbench.editors.active().unwrap().model_id, workbench.editors.viewport.char_width));
+    let ruler = |index: usize, cx: &mut gpui::VisualTestContext| cx.debug_bounds(format!("ruler-{model_id}-{index}").leak());
+    let area = cx.debug_bounds(format!("text-area-{model_id}").leak()).unwrap();
+    let lines = cx.debug_bounds("editor-view-lines").unwrap();
+    for (index, column) in [(0, 5.), (1, 10.)] {
+        let bounds = ruler(index, cx).expect("the ruler is drawn");
+        assert!((f32::from(bounds.left() - lines.left()) - column * char_width).abs() < 0.6, "column {column}: {bounds:?}");
+        assert_eq!((bounds.size.width, bounds.size.height), (gpui::px(1.), area.size.height));
+    }
+    assert!(ruler(2, cx).is_none());
+    workbench.read_with(cx, |workbench, _| {
+        let colors: Vec<_> = workbench.ruler_columns(workbench.editors.active().unwrap(), 1.).into_iter().map(|(_, color)| color).collect();
+        assert_eq!(colors, [gpui::rgb(0xff0000), workbench.color("editorRuler.foreground")]);
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// viewLayout.ts / textEditor.ts: `scrollBeyondLastLine` follows the setting and the language block; the workbench
 /// helper feeds the viewport, overview ruler and minimap.
 #[gpui::test]

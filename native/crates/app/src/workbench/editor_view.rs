@@ -1733,6 +1733,10 @@ impl Workbench {
                             workbench.click_text(last, f32::MAX, event.modifiers, event.modifiers.shift, event.click_count, cx);
                         }),
                     ))
+                    // rulers.ts: over the whole height, also below the last line and beside the view zones.
+                    .child(div().absolute().left(px(metrics.content_left())).right(px(minimap_width - margin_shift)).top_0().bottom_0().overflow_hidden().children(
+                        self.ruler_columns(editor, metrics.char_width).into_iter().enumerate().map(|(index, (x, color))| ruler_line(x - editor.scroll.left, color).debug_selector(move || format!("ruler-{model_id}-{index}"))),
+                    ))
                     // editorScrollbar.ts clips the lines at contentWidth: the column right of the minimap stays empty.
                     .child(div().absolute().left_0().right(px(minimap_width - margin_shift)).top_0().bottom_0().overflow_hidden().child(div().absolute().left_0().right_0().top(px(lines_top)).font_weight(metrics.font_weight).children(rows)).children(self.cursor_glide_overlay(editor)))
                     .children(self.merge_editor_overlays(editor, window, cx))
@@ -2399,6 +2403,7 @@ impl Workbench {
         let coverage = self.coverage_lines(&editor.document().uri(), editor.document().lines.len(), cx);
         let fold_placeholder = self.color("editor.foldPlaceholderForeground");
         let rounded_selection = self.editor_option(editor, &ROUNDED_SELECTION);
+        let rulers = self.ruler_columns(editor, char_width);
         let render_whitespace = self.editor_option(editor, &RENDER_WHITESPACE);
         let colorization = self.bracket_pair_colorization(editor);
         let render_control_characters = self.editor_option(editor, &RENDER_CONTROL_CHARACTERS);
@@ -2520,6 +2525,8 @@ impl Workbench {
                     pieces.push(rest);
                 }
                 content = content.children(inner_corners).children(pieces);
+                // view.ts: the rulers are over the selection and the current line, under the text.
+                content = content.children(rulers.iter().map(|(x, color)| ruler_line(x + shift, *color)));
                 let line_bracket_guides = editor.view_bracket_guides(view_line, bracket_guides.get(index.wrapping_sub(guides_start)).map_or(&[][..], Vec::as_slice));
                 // indentGuides.ts: a visible column counts from the view line's left, past a wrap too, and from
                 // the left of its first char (`visibleRangeForPosition` of column 1): after a decoration's `before`, a
@@ -2911,6 +2918,16 @@ impl Workbench {
             .collect();
         schedule_background_tokenization(&editor.model, self.editors.active_tab_id(), cx);
         drawn
+    }
+
+    /// The x of each of `editor.rulers` in the lines, and its color (rulers.ts). An editor with its own options, as an
+    /// input's, has none.
+    pub(super) fn ruler_columns(&self, editor: &OpenEditor, char_width: f32) -> Vec<(f32, Rgba)> {
+        if self.is_interactive_input(editor) || is_comment_input(editor) {
+            return Vec::new();
+        }
+        let color = |ruler: &super::editor_options::Ruler| ruler.color.as_deref().and_then(css_color::css_color).unwrap_or_else(|| self.color("editorRuler.foreground"));
+        self.editor_option(editor, &super::editor_options::RULERS).iter().map(|ruler| (ruler.column as f32 * char_width, color(ruler))).collect()
     }
 
     /// The line decorations lane with the folding control of a region starting on `index`, collapsed or not
@@ -3741,6 +3758,11 @@ fn cursor_shape(style: &str, x: f32, line_height: f32, char_under: impl FnOnce()
         _ => (0., line_height),
     };
     CursorShape { left: x, top, width, height, under: (style == "block").then_some(under), outline: style == "block-outline" }
+}
+
+/// rulers.css `.view-ruler`: a 1px line at the left of its column.
+fn ruler_line(x: f32, color: Rgba) -> Div {
+    div().absolute().top_0().bottom_0().left(px(x)).w(px(1.)).bg(color)
 }
 
 /// A comment's reply or edit editor (simpleCommentEditor.ts).
