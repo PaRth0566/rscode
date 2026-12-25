@@ -189,7 +189,7 @@ fn the_rulers_are_drawn_at_their_columns(cx: &mut TestAppContext) {
 fn the_rulers_show_beside_a_wrapped_line(cx: &mut TestAppContext) {
     let (workbench, cx, dir) = open_plaintext(cx, "rulers-wrap", r#"{ "editor.rulers": [2, 30], "editor.wordWrap": "wordWrapColumn", "editor.wordWrapColumn": 10 }"#);
     workbench.update(cx, |workbench, cx| {
-        workbench.editors.active_mut().unwrap().type_text("aaaa bbbb cccc dddd").unwrap();
+        workbench.editors.active_mut().unwrap().type_text("aaaa bbbb cccc dddd eeee ").unwrap();
         cx.notify();
     });
     cx.run_until_parked();
@@ -199,11 +199,15 @@ fn the_rulers_show_beside_a_wrapped_line(cx: &mut TestAppContext) {
         let editor = workbench.editors.active().unwrap();
         (editor.model_id, workbench.editors.viewport.char_width, editor.view_line_count())
     });
-    assert!(view_lines > 2, "the line wraps");
+    assert!(view_lines > 3, "a line in three parts and the empty last one");
     let lines = cx.debug_bounds("editor-view-lines").unwrap();
-    for (index, column, part) in [(0, 2., "line"), (1, 30., "beside")] {
-        let bounds = cx.debug_bounds(format!("ruler-{model_id}-{index}-{part}-0").leak()).expect("the ruler is drawn");
-        assert!((f32::from(bounds.left() - lines.left()) - column * char_width).abs() < 0.6, "column {column}: {bounds:?}");
+    for view_line in 0..view_lines {
+        for (index, column) in [(0, 2.), (1, 30.)] {
+            // The last part of the line clips nothing right of it, nor does the empty line after it.
+            let part = if index == 1 && view_line + 2 < view_lines { "beside" } else { "line" };
+            let bounds = cx.debug_bounds(format!("ruler-{model_id}-{index}-{part}-{view_line}").leak()).unwrap_or_else(|| panic!("line {view_line} draws the ruler at {column}"));
+            assert!((f32::from(bounds.left() - lines.left()) - column * char_width).abs() < 0.6, "line {view_line}, column {column}: {bounds:?}");
+        }
     }
     std::fs::remove_dir_all(dir).unwrap();
 }
