@@ -996,6 +996,42 @@ fn the_open_positioning_and_close_settings_apply_when_they_change(cx: &mut TestA
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// `openPositioning` places the tabs the user opens: a restored group keeps its order and active tab, and a merge the
+/// target's active tab.
+#[gpui::test]
+fn a_restored_and_a_merged_group_keep_their_active_tab_with_first_positioning(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = workbench_with("restore-positioning", &["a.txt", "b.txt", "c.txt"], cx);
+    workbench.update(cx, |workbench, _| workbench.editors.activate(0));
+    run(&workbench, "workbench.action.pinEditor", cx);
+    run(&workbench, "workbench.action.unpinEditor", cx);
+    let saved = workbench.read_with(cx, |workbench, _| workbench.workspace_storage.lock().unwrap().get("memento/workbench.parts.editor").map(str::to_owned).unwrap());
+    let state = |workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContext| (groups(workbench, cx).0, workbench.read_with(cx, |workbench, _| workbench.editors.active().unwrap().document().name()));
+    let before = state(&workbench, cx);
+    assert_eq!(before, (vec![vec!["a.txt".to_owned(), "b.txt".to_owned(), "c.txt".to_owned()]], "a.txt".to_owned()));
+    let storage = std::sync::Arc::new(std::sync::Mutex::new(storage::Storage::in_memory()));
+    storage.lock().unwrap().set("memento/workbench.parts.editor", saved);
+    workbench.update(cx, |workbench, _| {
+        for index in (0..3).rev() {
+            workbench.editors.close(index);
+        }
+        workbench.editors.open_positioning = crate::editor::OpenPositioning::First;
+        workbench.restore_workspace_state(storage);
+        assert_eq!(workbench.editors.open_positioning, crate::editor::OpenPositioning::First, "for the next open");
+    });
+    assert_eq!(state(&workbench, cx), before);
+
+    let target = workbench.read_with(cx, |workbench, _| workbench.editor_group_id());
+    run(&workbench, "workbench.action.splitEditorRight", cx);
+    workbench.update_in(cx, |workbench, window, cx| {
+        std::fs::write(dir.join("d.txt"), "").unwrap();
+        workbench.open_file(dir.join("d.txt"), true, window, cx);
+        let source = workbench.editor_group_id();
+        workbench.merge_group(source, target, window, cx);
+    });
+    assert_eq!(state(&workbench, cx).1, "a.txt");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// editorGroupView.ts: with `workbench.editor.enablePreview` off a single click opens pinned, and turning it off
 /// (Toggle Keep Editors) pins the preview editor; a settings change turning it on again brings previews back.
 #[gpui::test]
