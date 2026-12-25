@@ -46,8 +46,8 @@ impl Workbench {
     /// A wrapped view line shows its segment of the model line's content: the content moves left by the
     /// segment's x and is clipped from the wrapped indent to the segment's end, 1px wider on each side for a
     /// cursor at either end (viewCursor.ts draws it 1px left of its column); 2px on the right shows the next glyph.
-    pub(super) fn wrapped_segment_clip(&self, content: Div, segment: Segment, shift: f32, scroll_left: f32, char_width: f32) -> Div {
-        let Some((clip_left, width)) = self.wrapped_segment_bounds(segment, scroll_left, char_width) else { return content };
+    pub(super) fn wrapped_segment_clip(&self, content: Div, bounds: Option<(f32, Option<f32>)>, shift: f32, scroll_left: f32) -> Div {
+        let Some((clip_left, width)) = bounds else { return content };
         let clip = div().absolute().top_0().bottom_0().left(px(clip_left)).overflow_hidden().child(content.left(px(-scroll_left - shift - clip_left)));
         match width {
             Some(width) => clip.w(px(width)),

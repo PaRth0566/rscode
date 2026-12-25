@@ -2537,7 +2537,7 @@ impl Workbench {
                 content = content.children(inner_corners).children(pieces);
                 // view.ts: the rulers are over the selection and the current line, under the text. The ones a wrapped line
                 // clips away are drawn beside its text.
-                let clip = if rulers.is_empty() { None } else { self.wrapped_segment_bounds(segment, scroll_left, char_width) };
+                let clip = self.wrapped_segment_bounds(segment, scroll_left, char_width);
                 let ruler = |index: usize, left: f32, part: &'static str| ruler_line(left, rulers[index].1).debug_selector(move || format!("ruler-{model_id}-{index}-{part}-{view_line}"));
                 let (in_text, beside_text): (Vec<usize>, Vec<usize>) = (0..rulers.len()).partition(|&index| {
                     let x = rulers[index].0 - scroll_left;
@@ -2802,7 +2802,7 @@ impl Workbench {
                     .text_color(colors.text)
                     .children(self.stack_frame_line(editor, index))
                     .child(current_line)
-                    .child(self.wrapped_segment_clip(content, segment, shift, scroll_left, char_width))
+                    .child(self.wrapped_segment_clip(content, clip, shift, scroll_left))
                     .children(self.word_wrap_indicator(editor, segment, scroll_left, char_width))
                     .children(rulers_beside)
                     .on_mouse_down(MouseButton::Left, cx.listener(move |workbench, event: &MouseDownEvent, window, cx| {
