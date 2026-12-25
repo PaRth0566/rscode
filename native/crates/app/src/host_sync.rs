@@ -309,7 +309,8 @@ impl HostSync {
             }
         }
         for (index, tab) in tabs.iter().enumerate() {
-            match sent.iter().position(|old| old["id"] == tab["id"]) {
+            // The tabs before `index` are placed. Two tabs of one id (rscode#1629) must not take each other's place.
+            match sent.iter().skip(index).position(|old| old["id"] == tab["id"]).map(|position| index + position) {
                 None => {
                     sent.insert(index, tab.clone());
                     self.send_tab_operation(group, TAB_OPEN, index, tab.clone(), None);
@@ -328,6 +329,11 @@ impl HostSync {
                 }
                 Some(_) => {}
             }
+        }
+        // A closed tab whose id another tab still has.
+        while sent.len() > tabs.len() {
+            let closed = sent.pop().expect("longer than the tabs");
+            self.send_tab_operation(group, TAB_CLOSE, sent.len(), closed, None);
         }
         self.tabs[slot].1 = sent;
     }
@@ -1029,6 +1035,41 @@ mod tests {
         let delta = &drain(&receiver)[0].args[0];
         assert_eq!(delta["newActiveEditor"], Value::Null);
         assert!(delta.get("addedEditors").is_none());
+    }
+
+    /// rscode#1629: two tabs with one id panicked with an insertion index past the end.
+    #[test]
+    fn two_tabs_with_one_id_open_move_and_close() {
+        let (sender, receiver) = channel();
+        let mut sync = HostSync::new(sender);
+        sync.tabs = vec![(0, Vec::new())];
+        let tab = |id: &str, label: &str| json!({ "id": id, "label": label });
+        let mut shown: Vec<Value> = Vec::new();
+        for tabs in [
+            vec![tab("a", "1"), tab("b", "2"), tab("a", "3")],
+            vec![tab("b", "2"), tab("a", "1"), tab("a", "3")],
+            vec![tab("a", "3"), tab("b", "2")],
+            vec![tab("a", "1"), tab("a", "3"), tab("b", "2")],
+            vec![],
+        ] {
+            sync.send_group_tabs(0, tabs.clone());
+            // extHostEditorTabs.ts `acceptTabOperation` on the host's list.
+            for message in drain(&receiver) {
+                let operation = &message.args[0];
+                let index = operation["index"].as_u64().unwrap() as usize;
+                let kind = operation["kind"].as_u64().unwrap() as u8;
+                match kind {
+                    TAB_OPEN => shown.insert(index, operation["tabDto"].clone()),
+                    TAB_CLOSE => drop(shown.remove(index)),
+                    TAB_UPDATE => shown[index] = operation["tabDto"].clone(),
+                    _ => {
+                        let moved = shown.remove(operation["oldIndex"].as_u64().unwrap() as usize);
+                        shown.insert(index, moved);
+                    }
+                }
+            }
+            assert_eq!(shown, tabs);
+        }
     }
 
     /// rscode#535: an extension resolved `..` of the Welcome page's URI and asked for a recursive watch of the
