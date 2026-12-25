@@ -1514,7 +1514,13 @@ impl Workbench {
         self.cursor_glide.borrow_mut().in_text_area = Some(editor.model_id);
         let drawn_lines = self.editor_lines(editor, lines, metrics, window, cx);
         self.cursor_glide.borrow_mut().in_text_area = None;
+        // The parts no line covers, where the rulers are drawn apart from the lines.
+        let mut line_top = lines_top;
+        let mut uncovered = vec![(0., lines_top.max(0.))];
         for (index, row) in drawn_lines.into_iter().enumerate() {
+            let zones_height: f32 = zones.iter().filter(|zone| zone.0 == first_line + index).map(|zone| zone.1).sum();
+            uncovered.push((line_top, zones_height));
+            line_top += zones_height + metrics.line_height;
             // mouseHandler.ts: a press on a view zone (CONTENT_VIEW_ZONE) leaves the cursor and, not prevented, blurs the textarea.
             rows.extend(zones.iter().filter(|zone| zone.0 == first_line + index).map(|zone| {
                 let body = self.view_zone_body(editor, zone.2, zone.1, metrics.content_left(), cx);
@@ -1531,6 +1537,7 @@ impl Workbench {
             }));
             rows.push(row);
         }
+        uncovered.push((line_top, (self.editors.viewport.height - line_top).max(0.)));
         let minimap_width = self.minimap.info.as_ref().map_or(0., |(info, _)| info.width as f32);
         let margin_shift = self.minimap.info.as_ref().map_or(0., |(info, _)| info.margin_shift() as f32);
         let shifted = || div().absolute().top_0().bottom_0().left(px(margin_shift)).right_0();
@@ -1733,9 +1740,12 @@ impl Workbench {
                             workbench.click_text(last, f32::MAX, event.modifiers, event.modifiers.shift, event.click_count, cx);
                         }),
                     ))
-                    // rulers.ts: over the whole height, also below the last line and beside the view zones.
+                    // rulers.ts: also below the last line and beside the view zones. The lines draw their own part.
                     .child(div().absolute().left(px(metrics.content_left())).right(px(minimap_width - margin_shift)).top_0().bottom_0().overflow_hidden().children(
-                        self.ruler_columns(editor, metrics.char_width).into_iter().enumerate().map(|(index, (x, color))| ruler_line(x - editor.scroll.left, color).debug_selector(move || format!("ruler-{model_id}-{index}"))),
+                        self.ruler_columns(editor, metrics.char_width).into_iter().enumerate().flat_map(|(index, (x, color))| {
+                            let parts = uncovered.iter().filter(|(_, height)| *height > 0.).enumerate();
+                            parts.map(move |(part, &(top, height))| ruler_line(x - editor.scroll.left, color).top(px(top)).h(px(height)).debug_selector(move || format!("ruler-{model_id}-{index}-{part}")))
+                        }),
                     ))
                     // editorScrollbar.ts clips the lines at contentWidth: the column right of the minimap stays empty.
                     .child(div().absolute().left_0().right(px(minimap_width - margin_shift)).top_0().bottom_0().overflow_hidden().child(div().absolute().left_0().right_0().top(px(lines_top)).font_weight(metrics.font_weight).children(rows)).children(self.cursor_glide_overlay(editor)))
@@ -2526,7 +2536,7 @@ impl Workbench {
                 }
                 content = content.children(inner_corners).children(pieces);
                 // view.ts: the rulers are over the selection and the current line, under the text.
-                content = content.children(rulers.iter().map(|(x, color)| ruler_line(x + shift, *color)));
+                content = content.children(rulers.iter().enumerate().map(|(index, (x, color))| ruler_line(x + shift, *color).debug_selector(move || format!("ruler-{model_id}-{index}-line-{view_line}"))));
                 let line_bracket_guides = editor.view_bracket_guides(view_line, bracket_guides.get(index.wrapping_sub(guides_start)).map_or(&[][..], Vec::as_slice));
                 // indentGuides.ts: a visible column counts from the view line's left, past a wrap too, and from
                 // the left of its first char (`visibleRangeForPosition` of column 1): after a decoration's `before`, a
@@ -2926,7 +2936,7 @@ impl Workbench {
         if self.is_interactive_input(editor) || is_comment_input(editor) {
             return Vec::new();
         }
-        let color = |ruler: &super::editor_options::Ruler| ruler.color.as_deref().and_then(css_color::css_color).unwrap_or_else(|| self.color("editorRuler.foreground"));
+        let color = |ruler: &super::editor_options::Ruler| ruler.color.as_deref().and_then(|css| self.css_value_color(css)).unwrap_or_else(|| self.color("editorRuler.foreground"));
         self.editor_option(editor, &super::editor_options::RULERS).iter().map(|ruler| (ruler.column as f32 * char_width, color(ruler))).collect()
     }
 
