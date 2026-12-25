@@ -2535,8 +2535,16 @@ impl Workbench {
                     pieces.push(rest);
                 }
                 content = content.children(inner_corners).children(pieces);
-                // view.ts: the rulers are over the selection and the current line, under the text.
-                content = content.children(rulers.iter().enumerate().map(|(index, (x, color))| ruler_line(x + shift, *color).debug_selector(move || format!("ruler-{model_id}-{index}-line-{view_line}"))));
+                // view.ts: the rulers are over the selection and the current line, under the text. The ones a wrapped line
+                // clips away are drawn beside its text.
+                let clip = self.wrapped_segment_bounds(segment, scroll_left, char_width).filter(|_| !rulers.is_empty());
+                let ruler = |index: usize, left: f32, part: &'static str| ruler_line(left, rulers[index].1).debug_selector(move || format!("ruler-{model_id}-{index}-{part}-{view_line}"));
+                let (in_text, beside_text): (Vec<usize>, Vec<usize>) = (0..rulers.len()).partition(|&index| {
+                    let x = rulers[index].0 - scroll_left;
+                    clip.is_none_or(|(left, width)| x >= left && width.is_none_or(|width| x + 1. <= left + width))
+                });
+                content = content.children(in_text.into_iter().map(|index| ruler(index, rulers[index].0 + shift, "line")));
+                let rulers_beside: Vec<Div> = beside_text.into_iter().map(|index| ruler(index, rulers[index].0 - scroll_left, "beside")).collect();
                 let line_bracket_guides = editor.view_bracket_guides(view_line, bracket_guides.get(index.wrapping_sub(guides_start)).map_or(&[][..], Vec::as_slice));
                 // indentGuides.ts: a visible column counts from the view line's left, past a wrap too, and from
                 // the left of its first char (`visibleRangeForPosition` of column 1): after a decoration's `before`, a
@@ -2796,6 +2804,7 @@ impl Workbench {
                     .child(current_line)
                     .child(self.wrapped_segment_clip(content, segment, shift, scroll_left, char_width))
                     .children(self.word_wrap_indicator(editor, segment, scroll_left, char_width))
+                    .children(rulers_beside)
                     .on_mouse_down(MouseButton::Left, cx.listener(move |workbench, event: &MouseDownEvent, window, cx| {
                         // The empty area under the lines (CONTENT_EMPTY) has its own press.
                         cx.stop_propagation();

@@ -184,6 +184,30 @@ fn the_rulers_are_drawn_at_their_columns(cx: &mut TestAppContext) {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// A wrapped line clips its text, not the rulers right of it.
+#[gpui::test]
+fn the_rulers_show_beside_a_wrapped_line(cx: &mut TestAppContext) {
+    let (workbench, cx, dir) = open_plaintext(cx, "rulers-wrap", r#"{ "editor.rulers": [2, 30], "editor.wordWrap": "wordWrapColumn", "editor.wordWrapColumn": 10 }"#);
+    workbench.update(cx, |workbench, cx| {
+        workbench.editors.active_mut().unwrap().type_text("aaaa bbbb cccc dddd").unwrap();
+        cx.notify();
+    });
+    cx.run_until_parked();
+    cx.update(|window, _| window.refresh());
+    cx.run_until_parked();
+    let (model_id, char_width, view_lines) = workbench.read_with(cx, |workbench, _| {
+        let editor = workbench.editors.active().unwrap();
+        (editor.model_id, workbench.editors.viewport.char_width, editor.view_line_count())
+    });
+    assert!(view_lines > 2, "the line wraps");
+    let lines = cx.debug_bounds("editor-view-lines").unwrap();
+    for (index, column, part) in [(0, 2., "line"), (1, 30., "beside")] {
+        let bounds = cx.debug_bounds(format!("ruler-{model_id}-{index}-{part}-0").leak()).expect("the ruler is drawn");
+        assert!((f32::from(bounds.left() - lines.left()) - column * char_width).abs() < 0.6, "column {column}: {bounds:?}");
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// viewLayout.ts / textEditor.ts: `scrollBeyondLastLine` follows the setting and the language block; the workbench
 /// helper feeds the viewport, overview ruler and minimap.
 #[gpui::test]
