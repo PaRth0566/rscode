@@ -668,21 +668,28 @@ impl Workbench {
             if save {
                 let Ok(saves) = workbench.update(cx, |workbench, cx| workbench.save_all_editors(false, cx)) else { return };
                 join_all(saves).await;
-                // The save may have changed the task itself (`getTask`). One an extension runs stays as the extension made it.
-                let fetched = workbench.update(cx, |workbench, cx| {
+                // The save may have changed the task itself (`getTask`). One an extension runs stays as the extension made
+                // it, and so does one that tasks.json no longer has (`?? task`).
+                let saved = workbench.update(cx, |workbench, cx| {
                     workbench.reload_changed_settings_files(cx);
-                    let changed = requested.is_none() && workbench.configured_tasks() != configured;
-                    // Of every type: the save may have changed the task's type too.
-                    changed.then(|| workbench.fetch_tasks(None, cx))
+                    let saved = workbench.configured_tasks();
+                    let changed = requested.is_none() && saved != configured;
+                    changed.then(|| same_task(saved, &task)).flatten()
                 });
-                if let Ok(Some(fetched)) = fetched {
-                    let mut saved = fetched.await.unwrap_or_default();
-                    saved.retain(|saved| !saved.configures && saved.label == task.label && saved.workspace_folder == task.workspace_folder);
-                    // Of two with one label, the one with the definition it had.
-                    let index = saved.iter().position(|saved| saved.definition == task.definition).unwrap_or(0);
-                    if index < saved.len() {
-                        task = saved.swap_remove(index);
-                    }
+                if let Ok(Some(saved)) = saved {
+                    // Only a configuration of a contributed type needs its provider.
+                    let resolved = match saved.configures {
+                        true => {
+                            let fetched = workbench.update(cx, |workbench, cx| workbench.fetch_tasks(saved.definition["type"].as_str().map(str::to_owned), cx));
+                            let tasks = match fetched {
+                                Ok(fetched) => fetched.await.unwrap_or_default(),
+                                Err(_) => Vec::new(),
+                            };
+                            same_task(tasks.into_iter().filter(|task| !task.configures).collect(), &saved)
+                        }
+                        false => Some(saved),
+                    };
+                    task = resolved.unwrap_or(task);
                 }
             }
             let _ = workbench.update_in(cx, |workbench, window, cx| workbench.run_if_trusted(task, requested, reply, window, cx));
@@ -1294,6 +1301,13 @@ async fn run_dependencies(workbench: &WeakEntity<Workbench>, cx: &mut AsyncWindo
         started.push(ended);
     }
     join_all(started).await.into_iter().all(|code| code.ok().flatten() == Some(0))
+}
+
+/// `like` in `tasks`: by its label and folder, and of several the one of the same file (its id), then of the same
+/// definition.
+fn same_task(tasks: Vec<Task>, like: &Task) -> Option<Task> {
+    let same = tasks.into_iter().filter(|task| task.label == like.label && task.workspace_folder == like.workspace_folder);
+    same.min_by_key(|task| (task.id != like.id, task.definition != like.definition))
 }
 
 /// `TaskSourceDTO.to`: the folder a provider's task names as its scope, else the first one.
