@@ -672,12 +672,16 @@ impl Workbench {
                 let fetched = workbench.update(cx, |workbench, cx| {
                     workbench.reload_changed_settings_files(cx);
                     let changed = requested.is_none() && workbench.configured_tasks() != configured;
-                    changed.then(|| workbench.fetch_tasks(task.definition["type"].as_str().map(str::to_owned), cx))
+                    // Of every type: the save may have changed the task's type too.
+                    changed.then(|| workbench.fetch_tasks(None, cx))
                 });
                 if let Ok(Some(fetched)) = fetched {
-                    let is_same = |saved: &Task| !saved.configures && saved.label == task.label && saved.workspace_folder == task.workspace_folder;
-                    if let Some(saved) = fetched.await.unwrap_or_default().into_iter().find(is_same) {
-                        task = saved;
+                    let mut saved = fetched.await.unwrap_or_default();
+                    saved.retain(|saved| !saved.configures && saved.label == task.label && saved.workspace_folder == task.workspace_folder);
+                    // Of two with one label, the one with the definition it had.
+                    let index = saved.iter().position(|saved| saved.definition == task.definition).unwrap_or(0);
+                    if index < saved.len() {
+                        task = saved.swap_remove(index);
                     }
                 }
             }
@@ -714,7 +718,9 @@ impl Workbench {
                 }
             }
             let ok = run_dependencies(&workbench, cx, dependencies, task.depends_in_sequence).await;
-            if !ok {
+            // The workspace may not be trusted any more once they are done.
+            let trusted = workbench.read_with(cx, |workbench, _| workbench.workspace_trust.is_trusted()).unwrap_or_default();
+            if !ok || !trusted {
                 // `executeTask` resolves with no exit code when a dependency failed; `CustomExecutionFinished`.
                 if let Some(start_id) = start_id {
                     let execution = json!({ "id": task.id, "task": task.to_dto() });
@@ -1543,6 +1549,42 @@ mod tests {
         answer_tasks(&host, &[], &execution, cx);
         assert_eq!(running(cx).len(), 1);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A task does not start after its dependencies when the workspace is no longer trusted by then.
+    #[gpui::test]
+    fn a_task_checks_the_trust_again_after_its_dependencies(cx: &mut gpui::TestAppContext) {
+        use crate::workspace_trust::{Startup, WorkspaceTrust};
+        for trusted in [true, false] {
+            let (workbench, host, dir, cx) = two_folders_configure_one_task(&format!("trust-after-{trusted}"), cx);
+            let execution = json!({ "customExecution": "customExecution" });
+            let file = dir.join("c/.vscode/tasks.json");
+            let mut config: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+            let mut dependency = config["tasks"][0].clone();
+            dependency["label"] = json!("before");
+            dependency["group"] = Value::Null;
+            config["tasks"][0]["dependsOn"] = json!("before");
+            config["tasks"].as_array_mut().unwrap().push(dependency);
+            std::fs::write(&file, config.to_string()).unwrap();
+            workbench.update_in(cx, |workbench, window, cx| {
+                workbench.reload_changed_settings_files(cx);
+                drop(workbench.run_group_command("build", window, cx));
+            });
+            answer_tasks(&host, &[], &execution, cx);
+            let running = |cx: &mut gpui::VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.running_tasks().into_iter().map(|task| task.label).collect::<Vec<_>>());
+            assert_eq!(running(cx), ["before"]);
+            workbench.update_in(cx, |workbench, window, cx| {
+                if !trusted {
+                    let mut storage = storage::Storage::in_memory();
+                    let startup = Startup { enabled: true, workspace: None, empty_window_trusted: false, workspace_storage: &mut storage, user_data: Path::new("") };
+                    workbench.workspace_trust = WorkspaceTrust::new(std::sync::Arc::new(std::sync::Mutex::new(storage::Storage::in_memory())), startup);
+                }
+                workbench.task_ended(0, Some(0), window, cx);
+            });
+            answer_tasks(&host, &[], &execution, cx);
+            assert_eq!(running(cx).contains(&"c: build".to_owned()), trusted);
+            let _ = std::fs::remove_dir_all(&dir);
+        }
     }
 
     /// mainThreadTask.ts `$executeTask` and `$terminateTask`: an extension's run is of the folder its handle names, and
