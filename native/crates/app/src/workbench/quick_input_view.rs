@@ -280,9 +280,7 @@ impl Workbench {
         }
         // quickInputController.ts `previousFocusElement`: it stays open, and gives the focus back to the control that took
         // it. A press on text that cannot be focused leaves none, and the last control stays.
-        if let Some(focused) = window.focused(cx) {
-            self.quick_inputs.previous_focus = Some(focused);
-        }
+        self.quick_inputs.previous_focus = window.focused(cx);
     }
 
     /// Runs `change` on the shown input, then delivers what it fired.
