@@ -142,6 +142,12 @@ fn a_quick_input_focused_again_returns_the_focus_to_the_last_control(cx: &mut Te
     cx.simulate_click(widget.origin + gpui::point(gpui::px(80.), gpui::px(18.)), gpui::Modifiers::none());
     let focus = |cx: &mut gpui::VisualTestContext| workbench.update_in(cx, |workbench, window, cx| (workbench.quick_inputs.focus.contains_focused(window, cx), workbench.editor_focus.is_focused(window)));
     assert_eq!(focus(cx), (true, false), "a press on the input focuses it");
+    // A press on text that cannot be focused leaves the focus nowhere.
+    cx.update(|window, cx| window.blur(cx));
+    cx.run_until_parked();
+    assert_eq!(focus(cx), (false, false));
+    cx.simulate_click(widget.origin + gpui::point(gpui::px(80.), gpui::px(18.)), gpui::Modifiers::none());
+    assert_eq!(focus(cx), (true, false), "a press on the input focuses it again");
     cx.simulate_keystrokes("escape");
     assert_eq!(focus(cx), (false, true), "Escape gives the focus back to the editor");
     std::fs::remove_dir_all(dir).unwrap();
