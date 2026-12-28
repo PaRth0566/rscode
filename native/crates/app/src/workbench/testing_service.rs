@@ -483,6 +483,8 @@ mod tests {
                 workbench.add_custom_document_editor("hexEditor.hexedit", "a.bin".into(), &json!({}), false, Some(custom), false);
                 workbench.editors.active_mut().unwrap().text_model_mut().custom_document_dirty = true;
                 assert_eq!(workbench.save_all_editors(false, cx).len(), saves, "{scheme}");
+                // debugUtils.ts `saveAllBeforeDebugStart` saves an active untitled one by itself.
+                assert_eq!(workbench.has_untitled_resource(workbench.editors.active().unwrap()), scheme == "untitled");
             });
         }
     }

@@ -196,8 +196,16 @@ impl Workbench {
         saves
     }
 
-    /// `EditorInputCapabilities.Untitled`: a custom editor has its document's, whose resource its placeholder names not.
+    /// `EditorInputCapabilities.Untitled`: a search editor without a `backingUri` has it too.
     fn is_untitled(&self, editor: &crate::editor::OpenEditor) -> bool {
+        let document = editor.document();
+        let search = self.search_editors.get(&document.path).filter(|_| document.scheme == SEARCH_EDITOR_SCHEME);
+        search.map_or_else(|| self.has_untitled_resource(editor), |search| search.backing_file.is_none())
+    }
+
+    /// The scheme of `EditorInput.resource` is `untitled`: a custom editor has its document's resource, which its
+    /// placeholder names not.
+    pub(super) fn has_untitled_resource(&self, editor: &crate::editor::OpenEditor) -> bool {
         let document = editor.document();
         let custom = self.webview_panel(&document.path).filter(|_| document.scheme == super::webview_panels::WEBVIEW_PANEL_SCHEME).and_then(|panel| panel.custom.as_ref());
         custom.map_or(document.scheme == "untitled", |custom| custom.resource["scheme"] == "untitled")
