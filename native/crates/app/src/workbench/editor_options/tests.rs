@@ -260,3 +260,26 @@ fn ctrl_cmd_adds_a_cursor_with_the_key_of_the_os(cx: &mut TestAppContext) {
     });
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// A document opened with a selection scrolls by its own language's `cursorSurroundingLines`, not by those of the editor
+/// that was there before.
+#[gpui::test]
+fn an_opened_selection_keeps_the_lines_of_its_own_language(cx: &mut TestAppContext) {
+    let settings = r#"{ "editor.stickyScroll.enabled": false, "editor.cursorSurroundingLines": 0, "[plaintext]": { "editor.cursorSurroundingLines": 8 } }"#;
+    let (workbench, cx, dir) = open_plaintext(cx, "surrounding-opened", settings);
+    let file = dir.join("b.other");
+    std::fs::write(&file, "x\n".repeat(200)).unwrap();
+    workbench.update_in(cx, |workbench, window, cx| {
+        assert_eq!(workbench.editors.viewport.surrounding_lines, (8, false));
+        let uri = crate::editor::uri_value("file", &file);
+        workbench.try_show_text_document(&uri, &serde_json::json!({}), window, cx).unwrap();
+        workbench.editors.active_mut().unwrap().document_mut().language_id = "other".into();
+        // The last line that fits: with lines kept below it the editor would scroll.
+        let viewport = workbench.editors.viewport;
+        let line = (viewport.height / viewport.line_height) as usize - 2;
+        let selection = serde_json::json!({ "startLineNumber": line, "startColumn": 1, "endLineNumber": line, "endColumn": 1 });
+        workbench.try_show_text_document(&uri, &serde_json::json!({ "selection": selection, "selectionRevealType": 1 }), window, cx).unwrap();
+        assert_eq!(workbench.editors.active().unwrap().scroll.top, 0.);
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}

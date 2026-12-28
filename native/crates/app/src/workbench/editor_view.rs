@@ -1493,7 +1493,7 @@ impl Workbench {
         let view_line_count = editor.view_line_count();
         // quickDiffWidget.ts `_fillBody`: `stickyScroll: { enabled: false }`.
         let sticky_scroll_lines = if self.quick_diff_editor_diff(editor).is_some() { 0 } else { self.sticky_scroll_lines(editor) };
-        let surrounding_lines = (self.editor_option(editor, &super::editor_options::CURSOR_SURROUNDING_LINES), self.editor_option(editor, &super::editor_options::CURSOR_SURROUNDING_LINES_STYLE) == "all");
+        let surrounding_lines = self.surrounding_lines(editor);
         // diffEditorItemTemplate.ts: a multi diff file's editor has no scrollbars or shadow, only the decorations
         // ruler (`handleMouseWheel: false`), the list scrolls it.
         let in_multi_diff = self.editors.multi_diff_side(editor.model_id).is_some();

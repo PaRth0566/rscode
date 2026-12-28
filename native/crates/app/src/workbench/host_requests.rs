@@ -537,7 +537,10 @@ impl Workbench {
         let source = options["selectionSource"].as_str().unwrap_or("code.navigation");
         let (mut moved, mut scrolled, mut at_start) = (false, false, true);
         if !options["selection"].is_null() {
-            let viewport = self.editors.viewport;
+            // The group's viewport is of the editor drawn before; the lines a reveal keeps are of this one's language.
+            let editor = self.editors.active().expect("just shown");
+            let mut viewport = self.editors.viewport;
+            (viewport.sticky_scroll_lines, viewport.surrounding_lines) = (self.sticky_scroll_lines(editor), self.surrounding_lines(editor));
             let editor = self.editors.active_mut().expect("just shown");
             let (start, end) = selection_range(editor, &options["selection"]);
             let before = (editor.selections.clone(), editor.scroll);

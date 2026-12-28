@@ -7,7 +7,7 @@ use gpui::{BoxShadow, ClickEvent, Context, Div, FocusHandle, HighlightStyle, Mod
 use serde_json::json;
 
 use super::{DECORATIONS_WIDTH, EditorMetrics, FoldControls, Workbench};
-use crate::workbench::editor_options::{STICKY_SCROLL_ENABLED, STICKY_SCROLL_MAX_LINE_COUNT, STICKY_SCROLL_SCROLL_WITH_EDITOR};
+use crate::workbench::editor_options::{CURSOR_SURROUNDING_LINES, CURSOR_SURROUNDING_LINES_STYLE, STICKY_SCROLL_ENABLED, STICKY_SCROLL_MAX_LINE_COUNT, STICKY_SCROLL_SCROLL_WITH_EDITOR};
 use crate::workbench::model_events::Cursor;
 use crate::commands::Outcome;
 use super::super::goto_symbol::DEFINITION;
@@ -61,6 +61,11 @@ impl Workbench {
             return 0;
         }
         self.editor_option(editor, &STICKY_SCROLL_MAX_LINE_COUNT)
+    }
+
+    /// `editor.cursorSurroundingLines`, and whether `editor.cursorSurroundingLinesStyle` is `all`.
+    pub(in crate::workbench) fn surrounding_lines(&self, editor: &OpenEditor) -> (usize, bool) {
+        (self.editor_option(editor, &CURSOR_SURROUNDING_LINES), self.editor_option(editor, &CURSOR_SURROUNDING_LINES_STYLE) == "all")
     }
 
     /// `_findRenderingData`: the lines the widget shows, with the one under Shift showing its scope's end, and
