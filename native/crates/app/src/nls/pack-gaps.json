@@ -1,0 +1,1848 @@
+{
+	"cs": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Určuje, jestli příkaz Formátovat změněné řádky hledá změněné řádky pomocí balíčku @vscode/diff místo staršího porovnávacího algoritmu.",
+			"editor.experimental.editorViewGlyphCache": "Určuje, jak vykreslovací modul `editorView` nastavení `#editor.experimentalGpuAcceleration#` ukládá text do mezipaměti.",
+			"editor.experimental.editorViewGlyphCache.characters": "Rastrovat každý znak textu ASCII v neproporcionálním písmu jednou pro každou subpixelovou pozici a umístit ho do jeho buňky.",
+			"editor.experimental.editorViewGlyphCache.runs": "Rastrovat text každého tokenu jako jeden obrázek.",
+			"editor.experimental.editorViewIncrementalRendering": "Určuje, jestli vykreslovací modul `editorView` nastavení `#editor.experimentalGpuAcceleration#` zachovává pixely mezi snímky a překresluje jen to, co se změnilo. Pokud je tato možnost vypnutá, překresluje se každý snímek celý.",
+			"editor.experimental.editorViewOverscan": "Určuje, jestli vykreslovací modul `editorView` nastavení `#editor.experimentalGpuAcceleration#` kreslí i mimo viditelnou část editoru, takže posouvání obraz přesune, místo aby se kreslil znovu. Platí při celočíselných měřítkách zobrazení, společně s `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Určuje, jestli se formátování a další úpravy omezují na minimální změny pomocí balíčku @vscode/diff místo staršího porovnávání znaků.",
+			"editor.textMateWebAssembly": "Určuje, jestli gramatiky TextMate tokenizuje sestavení WebAssembly portu vscode-textmate v jazyce Rust místo jeho implementace v JavaScriptu. Vyžaduje opětovné načtení okna.",
+			"multiDiffEditor.syncSplitView": "Určuje, jestli změna velikosti rozdělení mezi původní a upravenou stranou jednoho souboru v editoru více rozdílů změní velikost všech souborů."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Použít experimentální vykreslovací modul GPU @vscode/editor-view (Rust/WASM), pokud ho aplikace obsahuje, jinak vykreslování založené na modelu DOM.",
+			"hover.enabled.onKeyboardModifiers": "Informace po najetí myší se zobrazí při podržení klávesy `{0}` nebo `{1}` (opačný modifikátor k `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Určuje, jestli Backspace znovu zobrazí návrhy, které se zavřely, protože zadanému textu nic neodpovídalo, a jestli je ponechá otevřené, když se mazáním dojde zpět ke spouštěcímu znaku."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Toto zobrazení nelze obnovit, protože rozšíření, které ho vytvořilo ({0}), není nainstalované nebo povolené."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Barva",
+			"icon": "Ikona",
+			"moreIcons": "Další ikony"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Uložit"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Zrušit",
+			"name": "Název",
+			"resetToDefault": "Obnovit výchozí hodnotu"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Určuje, jestli skupiny relací a terminály používají kombinované ovládací prvky pro přizpůsobení barvy a ikony místo samostatných výběrů barvy a ikony.",
+			"dragToOpenWindowModifier": "Určuje, jestli je možné editory přetáhnout z okna a otevřít je v novém okně. Chcete-li toto chování dynamicky přepnout, podržte při přetahování klávesu `{0}`.",
+			"enablePreviewFromQuickOpenMac": "Určuje, jestli se editory otevřené z rychlého otevření zobrazují jako editory náhledu. Editory náhledu nezůstávají otevřené a používají se opakovaně, dokud se výslovně nenastaví, že mají zůstat otevřené (poklikáním nebo úpravou). Pokud je tato možnost povolená, podržte před výběrem klávesu Cmd, aby se editor otevřel bez náhledu. Tato hodnota se ignoruje, pokud {0} není nastaveno na {1}.",
+			"openLinksInModalOnMiddleClick": "Určuje, jestli kliknutí prostředním tlačítkem myši na odkaz v chatu nebo v editoru Markdownu otevře cíl v modálním překryvu editoru."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Modrá",
+			"appearanceColor.cyan": "Azurová",
+			"appearanceColor.gray": "Šedá",
+			"appearanceColor.green": "Zelená",
+			"appearanceColor.magenta": "Purpurová",
+			"appearanceColor.red": "Červená",
+			"appearanceColor.white": "Bílá",
+			"appearanceColor.yellow": "Žlutá"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Poskytuje informace o přístupu k nápovědě k přístupnosti, když má fokus vysouvací panel pro přizpůsobení vzhledu."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Po dobu jedné sekundy od okamžiku, kdy výchozí klávesová zkratka Ctrl+K Ctrl+šipka (v systému macOS Cmd+K Cmd+šipka) přesune fokus na skupinu editorů nebo Ctrl+K šipka (v systému macOS Cmd+K šipka) skupinu přesune, zopakuje akci ve směru šipky Ctrl+šipka (v systému macOS Cmd+šipka), respektive samotná šipka, a každé opakování spustí sekundu znovu. Přemapovaná klávesová zkratka toto chování nespustí."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "zavřít",
+			"emptyEditorHintActions.dismissHover": "Skrýt pro tento editor",
+			"emptyEditorHintActions.startTypingToDismiss": "Začněte psát, pokud chcete nápovědu {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Zobrazit méně",
+			"commentBody.showMore": "Zobrazit více"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Diskuse"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Určuje, jestli se v místní nabídce Průzkumníka zobrazí možnost **Otevřít v náhledu obrázků**.",
+			"imageCarouselConfigurationTitle": "Náhled obrázků"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Měnit velikost všech rozdílů společně"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Rozložení neexistuje."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Aktivní",
+			"activeLayoutControl": "Rozložení: {0}",
+			"createdLayout": "Rozložení {0} bylo vytvořeno a aktivováno.",
+			"deleteActiveLayoutDetail": "Toto rozložení je aktivní, takže se okno přepne na výchozí rozložení.",
+			"deleteLayout": "Odstranit rozložení...",
+			"deleteLayoutButton": "&&Odstranit",
+			"deleteLayoutConfirmation": "Chcete odstranit rozložení {0}?",
+			"deleteLayoutPlaceholder": "Vyberte rozložení, které chcete odstranit",
+			"deletedLayout": "Rozložení {0} bylo odstraněno.",
+			"layoutControl": "Rozložení",
+			"layoutName": "Název rozložení",
+			"layoutNameEmpty": "Zadejte název rozložení.",
+			"layoutNameExists": "Rozložení s názvem {0} už existuje.",
+			"layoutNameIcon": "Název rozložení nemůže obsahovat syntaxi ikon, například {0}.",
+			"layoutNoLongerExists": "Rozložení {0} už neexistuje.",
+			"namedLayouts.enabled": "Určuje, jestli je možné rozložení okna uložit jako pojmenované rozložení a jestli okno může přepínat mezi pojmenovanými rozloženími. Pojmenované rozložení obsahuje uspořádání postranních panelů, panelu a skupin editorů, zobrazení, která jsou k nim připnutá, a nastavení rozložení, která mění, například jestli editory zobrazují karty. Změny provedené v době, kdy je pojmenované rozložení aktivní, se do něj uloží. Pokud je tato možnost povolená, je ovládací prvek rozložení v záhlaví okna jediné tlačítko s nabídkou rozložení místo toho, co konfiguruje `#workbench.layoutControl.type#`.",
+			"newLayout": "Nové rozložení...",
+			"newLayout.description": "Vytvoří pojmenované rozložení z aktuálního rozložení okna a nastaví ho jako aktivní.",
+			"newLayoutPrompt": "Název nového rozložení vytvořeného z aktuálního rozložení okna",
+			"renameLayout": "Přejmenovat rozložení...",
+			"renameLayoutPlaceholder": "Vyberte rozložení, které chcete přejmenovat",
+			"renameLayoutPrompt": "Nový název rozložení {0}",
+			"renamedLayout": "Rozložení {0} bylo přejmenováno na {1}.",
+			"saveLayout": "Uložit rozložení",
+			"saveLayout.description": "Okamžitě uloží změny aktivního rozložení. Změny se také ukládají pravidelně a při přepnutí okna na jiné rozložení nebo při jeho zavření.",
+			"savedLayout": "Rozložení {0} bylo uloženo.",
+			"switchLayout": "Přepnout rozložení...",
+			"switchLayoutPlaceholder": "Vyberte rozložení, na které chcete přepnout",
+			"switchToDefaultLayout": "Přepnout na výchozí rozložení",
+			"switchedLayout": "Přepnuto na rozložení {0}.",
+			"switchedToDefaultLayout": "Přepnuto na rozložení {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Výchozí",
+			"unknownLayoutSettings": "Rozložení neexistuje."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Buňka {0} z {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "Rozložení tohoto souboru nastavení není aktivní. Pokud zde chcete změnit jeho nastavení, přepněte na toto rozložení.",
+			"unsupportedLayoutLanguageOverrideSetting": "Toto nastavení nelze použít, protože rozložení nemůže definovat hodnoty specifické pro jazyk.",
+			"unsupportedLayoutSetting": "Toto nastavení nelze použít, protože ho rozložení nemůže definovat."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Nastavení aktivního rozložení {0}. V tomto okně mají přednost před nastavením uživatele a pracovního prostoru.",
+			"layoutSettingsWithName": "Rozložení [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Rozložení"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Upravit kartu...",
+			"editTerminalTabTitle": "Upravit kartu terminálu",
+			"terminalMixedNames": "Více názvů",
+			"terminalNamePlaceholder": "Název terminálu"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Tento soubor byl otevřen v textovém editoru, protože je větší než {0}, což je limit pro {1}. Pokud ho přesto chcete otevřít v {1}, použijte příkaz Znovu otevřít editor pomocí."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Pokud chcete změnit nastavení rozložení, nejdříve přepněte na pojmenované rozložení."
+		}
+	},
+	"de": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Steuert, ob „Geänderte Zeilen formatieren“ die geänderten Zeilen mit dem Paket @vscode/diff statt mit dem alten Diff-Algorithmus ermittelt.",
+			"editor.experimental.editorViewGlyphCache": "Steuert, wie der Renderer `editorView` von `#editor.experimentalGpuAcceleration#` Text zwischenspeichert.",
+			"editor.experimental.editorViewGlyphCache.characters": "Rastert jedes Zeichen von ASCII-Text in einer Festbreitenschrift einmal pro Subpixelposition und platziert es in seiner Zelle.",
+			"editor.experimental.editorViewGlyphCache.runs": "Rastert den Text jedes Tokens als ein Bild.",
+			"editor.experimental.editorViewIncrementalRendering": "Steuert, ob der Renderer `editorView` von `#editor.experimentalGpuAcceleration#` seine Pixel zwischen Frames behält und nur Änderungen neu zeichnet. Wenn diese Option deaktiviert ist, wird jeder Frame vollständig neu gezeichnet.",
+			"editor.experimental.editorViewOverscan": "Steuert, ob der Renderer `editorView` von `#editor.experimentalGpuAcceleration#` über den sichtbaren Teil des Editors hinaus zeichnet, sodass beim Scrollen das Bild verschoben statt neu gezeichnet wird. Gilt bei ganzzahligen Anzeigeskalierungen zusammen mit `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Steuert, ob Formatierungen und andere Bearbeitungen mit dem Paket @vscode/diff statt mit dem alten Zeichenvergleich auf minimale Änderungen reduziert werden.",
+			"editor.textMateWebAssembly": "Steuert, ob TextMate-Grammatiken vom WebAssembly-Build der Rust-Portierung von vscode-textmate statt von der JavaScript-Implementierung tokenisiert werden. Erfordert ein erneutes Laden des Fensters.",
+			"multiDiffEditor.syncSplitView": "Steuert, ob beim Ändern der Aufteilung zwischen der ursprünglichen und der geänderten Seite einer Datei in einem Multi-Diff-Editor die Größe aller Dateien geändert wird."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Verwendet den experimentellen GPU-Renderer @vscode/editor-view (Rust/WASM), wenn die Anwendung ihn enthält, andernfalls das DOM-basierte Rendering.",
+			"hover.enabled.onKeyboardModifiers": "Der Hover wird angezeigt, während `{0}` oder `{1}` gedrückt gehalten wird (die gegenteilige Modifizierertaste von `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Steuert, ob die Rücktaste Vorschläge wieder anzeigt, die geschlossen wurden, weil nichts mit der Eingabe übereinstimmte, und ob sie geöffnet bleiben, wenn bis zu einem Triggerzeichen gelöscht wird."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Diese Ansicht kann nicht wiederhergestellt werden, weil die Erweiterung, die sie erstellt hat („{0}“), nicht installiert oder aktiviert ist."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Farbe",
+			"icon": "Symbol",
+			"moreIcons": "Weitere Symbole"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Speichern"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Abbrechen",
+			"name": "Name",
+			"resetToDefault": "Auf Standard zurücksetzen"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Steuert, ob Sitzungsgruppen und Terminals kombinierte Steuerelemente zum Anpassen von Farbe und Symbol anstelle der getrennten Farb- und Symbolauswahl verwenden.",
+			"dragToOpenWindowModifier": "Steuert, ob Editoren aus dem Fenster gezogen werden können, um sie in einem neuen Fenster zu öffnen. Halten Sie beim Ziehen die Taste `{0}` gedrückt, um dies dynamisch umzuschalten.",
+			"enablePreviewFromQuickOpenMac": "Steuert, ob über Quick Open geöffnete Editoren als Vorschau-Editoren angezeigt werden. Vorschau-Editoren bleiben nicht geöffnet und werden wiederverwendet, bis sie explizit offen gehalten werden (durch Doppelklicken oder Bearbeiten). Wenn diese Option aktiviert ist, halten Sie vor der Auswahl Cmd gedrückt, um einen Editor ohne Vorschau zu öffnen. Dieser Wert wird ignoriert, wenn {0} nicht auf {1} festgelegt ist.",
+			"openLinksInModalOnMiddleClick": "Steuert, ob ein Klick mit der mittleren Maustaste auf einen Link im Chat oder im Markdown-Editor das Ziel in einer modalen Editorüberlagerung öffnet."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Blau",
+			"appearanceColor.cyan": "Zyan",
+			"appearanceColor.gray": "Grau",
+			"appearanceColor.green": "Grün",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Rot",
+			"appearanceColor.white": "Weiß",
+			"appearanceColor.yellow": "Gelb"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Informiert darüber, wie die Hilfe zur Barrierefreiheit geöffnet wird, wenn das Flyout zum Anpassen der Darstellung den Fokus hat."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Nachdem die Standardtastenkombination STRG+K STRG+Pfeil (CMD+K CMD+Pfeil unter macOS) eine Editorgruppe fokussiert oder STRG+K Pfeil (CMD+K Pfeil unter macOS) eine verschoben hat, wiederholt eine Sekunde lang STRG+Pfeil (CMD+Pfeil unter macOS) bzw. ein Pfeil allein die Aktion in Richtung dieses Pfeils, und jede Wiederholung startet die Sekunde neu. Eine neu zugewiesene Tastenkombination löst dies nicht aus."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "auszublenden",
+			"emptyEditorHintActions.dismissHover": "Für diesen Editor ausblenden",
+			"emptyEditorHintActions.startTypingToDismiss": "Beginnen Sie mit der Eingabe, um den Hinweis {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Weniger anzeigen",
+			"commentBody.showMore": "Mehr anzeigen"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Diskussion"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Steuert, ob die Option **In der Bildervorschau öffnen** im Kontextmenü des Explorers angezeigt wird.",
+			"imageCarouselConfigurationTitle": "Bildervorschau"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Größe aller Diffs gemeinsam ändern"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Das Layout ist nicht vorhanden."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Aktiv",
+			"activeLayoutControl": "Layout: {0}",
+			"createdLayout": "Das Layout {0} wurde erstellt und aktiviert.",
+			"deleteActiveLayoutDetail": "Es ist das aktive Layout, daher wechselt das Fenster zum Standardlayout.",
+			"deleteLayout": "Layout löschen...",
+			"deleteLayoutButton": "&&Löschen",
+			"deleteLayoutConfirmation": "Möchten Sie das Layout {0} löschen?",
+			"deleteLayoutPlaceholder": "Zu löschendes Layout auswählen",
+			"deletedLayout": "Das Layout {0} wurde gelöscht.",
+			"layoutControl": "Layout",
+			"layoutName": "Layoutname",
+			"layoutNameEmpty": "Geben Sie einen Namen für das Layout an.",
+			"layoutNameExists": "Ein Layout mit dem Namen {0} ist bereits vorhanden.",
+			"layoutNameIcon": "Ein Layoutname darf keine Symbolsyntax wie {0} enthalten.",
+			"layoutNoLongerExists": "Das Layout {0} ist nicht mehr vorhanden.",
+			"namedLayouts.enabled": "Steuert, ob das Layout eines Fensters als benanntes Layout gespeichert werden kann und ob ein Fenster zwischen benannten Layouts wechseln kann. Ein benanntes Layout enthält die Anordnung der Seitenleisten, des Panels und der Editorgruppen, die daran angehefteten Ansichten und die geänderten Layouteinstellungen, z. B. ob Editoren Registerkarten anzeigen. Änderungen, die bei aktivem benanntem Layout vorgenommen werden, werden in diesem Layout gespeichert. Wenn diese Option aktiviert ist, ist das Layoutsteuerelement in der Titelleiste eine einzelne Schaltfläche mit einem Menü der Layouts anstelle der Konfiguration von `#workbench.layoutControl.type#`.",
+			"newLayout": "Neues Layout...",
+			"newLayout.description": "Erstellt ein benanntes Layout aus dem aktuellen Layout des Fensters und macht es zum aktiven Layout.",
+			"newLayoutPrompt": "Name des neuen Layouts, das aus dem aktuellen Layout des Fensters erstellt wird",
+			"renameLayout": "Layout umbenennen...",
+			"renameLayoutPlaceholder": "Umzubenennendes Layout auswählen",
+			"renameLayoutPrompt": "Neuer Name des Layouts {0}",
+			"renamedLayout": "Das Layout {0} wurde in {1} umbenannt.",
+			"saveLayout": "Layout speichern",
+			"saveLayout.description": "Speichert die Änderungen des aktiven Layouts sofort. Sie werden auch regelmäßig gespeichert sowie wenn das Fenster zu einem anderen Layout wechselt oder geschlossen wird.",
+			"savedLayout": "Das Layout {0} wurde gespeichert.",
+			"switchLayout": "Layout wechseln...",
+			"switchLayoutPlaceholder": "Layout auswählen, zu dem gewechselt werden soll",
+			"switchToDefaultLayout": "Zum Standardlayout wechseln",
+			"switchedLayout": "Zum Layout {0} gewechselt.",
+			"switchedToDefaultLayout": "Zum Layout {0} gewechselt."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Standard",
+			"unknownLayoutSettings": "Das Layout ist nicht vorhanden."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Zelle {0} von {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "Das Layout dieser Einstellungsdatei ist nicht aktiv. Wechseln Sie zu diesem Layout, um seine Einstellungen hier zu ändern.",
+			"unsupportedLayoutLanguageOverrideSetting": "Diese Einstellung kann nicht angewendet werden, weil ein Layout keine sprachspezifischen Werte definieren kann.",
+			"unsupportedLayoutSetting": "Diese Einstellung kann nicht angewendet werden, weil ein Layout sie nicht definieren kann."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Einstellungen des aktiven Layouts {0}. Sie haben in diesem Fenster Vorrang vor Benutzer- und Arbeitsbereichseinstellungen.",
+			"layoutSettingsWithName": "Layout [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Layout"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Registerkarte bearbeiten...",
+			"editTerminalTabTitle": "Terminalregisterkarte bearbeiten",
+			"terminalMixedNames": "Mehrere Namen",
+			"terminalNamePlaceholder": "Terminalname"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Diese Datei wurde im Text-Editor geöffnet, weil sie größer als {0} ist, der Grenzwert für {1}. Verwenden Sie „Editor erneut öffnen mit“, um sie trotzdem in {1} zu öffnen."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Wechseln Sie zuerst zu einem benannten Layout, um Layouteinstellungen zu ändern."
+		}
+	},
+	"es": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Controla si Dar formato a las líneas modificadas busca las líneas modificadas con el paquete @vscode/diff en lugar del algoritmo de diferencias heredado.",
+			"editor.experimental.editorViewGlyphCache": "Controla cómo el representador `editorView` de `#editor.experimentalGpuAcceleration#` almacena el texto en caché.",
+			"editor.experimental.editorViewGlyphCache.characters": "Rasteriza cada carácter de texto ASCII en una fuente monoespaciada una vez por posición de subpíxel y lo coloca en su celda.",
+			"editor.experimental.editorViewGlyphCache.runs": "Rasteriza el texto de cada token como una sola imagen.",
+			"editor.experimental.editorViewIncrementalRendering": "Controla si el representador `editorView` de `#editor.experimentalGpuAcceleration#` conserva sus píxeles entre fotogramas y vuelve a dibujar solo lo que ha cambiado. Cuando está desactivado, vuelve a dibujar cada fotograma por completo.",
+			"editor.experimental.editorViewOverscan": "Controla si el representador `editorView` de `#editor.experimentalGpuAcceleration#` dibuja más allá de la parte visible del editor, de modo que el desplazamiento mueva la imagen en lugar de volver a dibujarla. Se aplica con escalas de pantalla de números enteros, junto con `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Controla si el formato y otras ediciones se reducen a cambios mínimos con el paquete @vscode/diff en lugar de la diferencia de caracteres heredada.",
+			"editor.textMateWebAssembly": "Controla si las gramáticas de TextMate se tokenizan con la compilación WebAssembly del port de vscode-textmate a Rust en lugar de su implementación de JavaScript. Requiere recargar la ventana.",
+			"multiDiffEditor.syncSplitView": "Controla si al cambiar el tamaño de la división entre el lado original y el modificado de un archivo en un editor de diferencias múltiples se cambia el tamaño de todos los archivos."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Usa el representador de GPU experimental @vscode/editor-view (Rust/WASM) cuando la aplicación lo incluye y, en caso contrario, la representación basada en DOM.",
+			"hover.enabled.onKeyboardModifiers": "La información al mantener el puntero se muestra mientras se presiona `{0}` o `{1}` (el modificador opuesto a `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Controla si Retroceso vuelve a mostrar las sugerencias después de que se cerraran porque nada coincidía con lo escrito y las mantiene abiertas cuando se elimina hasta un carácter desencadenador."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "No se puede restaurar esta vista porque la extensión que la creó (\"{0}\") no está instalada o habilitada."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Color",
+			"icon": "Icono",
+			"moreIcons": "Más iconos"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Guardar"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Cancelar",
+			"name": "Nombre",
+			"resetToDefault": "Restablecer valor predeterminado"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Controla si los grupos de sesiones y los terminales usan controles combinados de personalización de color e icono en lugar de los selectores independientes de color e icono.",
+			"dragToOpenWindowModifier": "Controla si los editores se pueden arrastrar fuera de la ventana para abrirlos en una ventana nueva. Mantenga presionada la tecla `{0}` mientras arrastra para alternar este comportamiento de forma dinámica.",
+			"enablePreviewFromQuickOpenMac": "Controla si los editores abiertos desde Quick Open se muestran como editores en versión preliminar. Los editores en versión preliminar no permanecen abiertos y se reutilizan hasta que se indique explícitamente que se mantengan abiertos (mediante doble clic o edición). Cuando está habilitado, mantenga presionada la tecla Cmd antes de la selección para abrir un editor sin versión preliminar. Este valor se omite cuando {0} no está establecido en {1}.",
+			"openLinksInModalOnMiddleClick": "Controla si al hacer clic con el botón central en un vínculo del chat o del editor de Markdown se abre el destino en una superposición de editor modal."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Azul",
+			"appearanceColor.cyan": "Cian",
+			"appearanceColor.gray": "Gris",
+			"appearanceColor.green": "Verde",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Rojo",
+			"appearanceColor.white": "Blanco",
+			"appearanceColor.yellow": "Amarillo"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Proporciona información sobre cómo acceder a la ayuda de accesibilidad cuando el control flotante de personalización de la apariencia tiene el foco."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Durante un segundo después de que el método abreviado predeterminado Ctrl+K Ctrl+flecha (Cmd+K Cmd+flecha en macOS) enfoque un grupo de editores, o de que Ctrl+K flecha (Cmd+K flecha en macOS) mueva uno, Ctrl+flecha (Cmd+flecha en macOS) o una flecha sola, respectivamente, repite la acción en la dirección de esa flecha, y cada repetición reinicia el segundo; un método abreviado reasignado no inicia este comportamiento."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "descartar",
+			"emptyEditorHintActions.dismissHover": "Ocultar para este editor",
+			"emptyEditorHintActions.startTypingToDismiss": "Empiece a escribir para {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Mostrar menos",
+			"commentBody.showMore": "Mostrar más"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Debate"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Controla si la opción **Abrir en la vista previa de imágenes** aparece en el menú contextual del Explorador.",
+			"imageCarouselConfigurationTitle": "Vista previa de imágenes"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Cambiar el tamaño de todas las diferencias a la vez"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "El diseño no existe."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Activo",
+			"activeLayoutControl": "Diseño: {0}",
+			"createdLayout": "Se creó el diseño {0} y se cambió a él.",
+			"deleteActiveLayoutDetail": "Es el diseño activo, por lo que la ventana cambia al diseño predeterminado.",
+			"deleteLayout": "Eliminar diseño...",
+			"deleteLayoutButton": "&&Eliminar",
+			"deleteLayoutConfirmation": "¿Quiere eliminar el diseño {0}?",
+			"deleteLayoutPlaceholder": "Seleccione el diseño que quiere eliminar",
+			"deletedLayout": "Se eliminó el diseño {0}.",
+			"layoutControl": "Diseño",
+			"layoutName": "Nombre del diseño",
+			"layoutNameEmpty": "Proporcione un nombre para el diseño.",
+			"layoutNameExists": "Ya existe un diseño con el nombre {0}.",
+			"layoutNameIcon": "El nombre de un diseño no puede contener sintaxis de icono como {0}.",
+			"layoutNoLongerExists": "El diseño {0} ya no existe.",
+			"namedLayouts.enabled": "Controla si el diseño de una ventana se puede guardar como un diseño con nombre y si una ventana puede cambiar entre diseños con nombre. Un diseño con nombre contiene la disposición de las barras laterales, el panel y los grupos de editores, las vistas ancladas a ellos y la configuración de diseño que cambia, como si los editores muestran pestañas. Los cambios realizados mientras un diseño con nombre está activo se guardan en ese diseño. Cuando está habilitado, el control de diseño de la barra de título es un único botón con un menú de los diseños, en lugar de lo que configura `#workbench.layoutControl.type#`.",
+			"newLayout": "Nuevo diseño...",
+			"newLayout.description": "Crea un diseño con nombre a partir del diseño actual de la ventana y lo convierte en el diseño activo.",
+			"newLayoutPrompt": "Nombre del nuevo diseño, creado a partir del diseño actual de la ventana",
+			"renameLayout": "Cambiar nombre del diseño...",
+			"renameLayoutPlaceholder": "Seleccione el diseño cuyo nombre quiere cambiar",
+			"renameLayoutPrompt": "Nuevo nombre del diseño {0}",
+			"renamedLayout": "Se cambió el nombre del diseño {0} a {1}.",
+			"saveLayout": "Guardar diseño",
+			"saveLayout.description": "Guarda los cambios del diseño activo de inmediato. También se guardan periódicamente y cuando la ventana cambia a otro diseño o se cierra.",
+			"savedLayout": "Se guardó el diseño {0}.",
+			"switchLayout": "Cambiar diseño...",
+			"switchLayoutPlaceholder": "Seleccione el diseño al que quiere cambiar",
+			"switchToDefaultLayout": "Cambiar al diseño predeterminado",
+			"switchedLayout": "Se cambió al diseño {0}.",
+			"switchedToDefaultLayout": "Se cambió al diseño {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Predeterminado",
+			"unknownLayoutSettings": "El diseño no existe."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Celda {0} de {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "El diseño de este archivo de configuración no está activo. Cambie a ese diseño para modificar aquí su configuración.",
+			"unsupportedLayoutLanguageOverrideSetting": "No se puede aplicar esta configuración porque un diseño no puede definir valores específicos del lenguaje.",
+			"unsupportedLayoutSetting": "No se puede aplicar esta configuración porque un diseño no puede definirla."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Configuración del diseño activo {0}. Tiene prioridad sobre la configuración de usuario y del área de trabajo en esta ventana.",
+			"layoutSettingsWithName": "Diseño [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Diseño"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Editar pestaña...",
+			"editTerminalTabTitle": "Editar pestaña de terminal",
+			"terminalMixedNames": "Varios nombres",
+			"terminalNamePlaceholder": "Nombre del terminal"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Este archivo se abrió en el editor de texto porque es mayor que {0}, el límite de {1}. Use Volver a abrir el editor con para abrirlo en {1} de todos modos."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Cambie primero a un diseño con nombre para modificar la configuración del diseño."
+		}
+	},
+	"fr": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Contrôle si Mettre en forme les lignes modifiées recherche les lignes modifiées avec le package @vscode/diff au lieu de l’ancien algorithme de comparaison.",
+			"editor.experimental.editorViewGlyphCache": "Contrôle la façon dont le moteur de rendu `editorView` de `#editor.experimentalGpuAcceleration#` met le texte en cache.",
+			"editor.experimental.editorViewGlyphCache.characters": "Pixellise chaque caractère de texte ASCII dans une police à espacement fixe une fois par position de sous-pixel et le place dans sa cellule.",
+			"editor.experimental.editorViewGlyphCache.runs": "Pixellise le texte de chaque jeton en une seule image.",
+			"editor.experimental.editorViewIncrementalRendering": "Contrôle si le moteur de rendu `editorView` de `#editor.experimentalGpuAcceleration#` conserve ses pixels entre les images et ne redessine que ce qui a changé. Lorsque cette option est désactivée, chaque image est entièrement redessinée.",
+			"editor.experimental.editorViewOverscan": "Contrôle si le moteur de rendu `editorView` de `#editor.experimentalGpuAcceleration#` dessine au-delà de la partie visible de l’éditeur, afin que le défilement déplace son image au lieu de la redessiner. S’applique aux échelles d’affichage en nombres entiers, avec `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Contrôle si la mise en forme et les autres modifications sont réduites à des changements minimaux avec le package @vscode/diff au lieu de l’ancienne comparaison de caractères.",
+			"editor.textMateWebAssembly": "Contrôle si les grammaires TextMate sont tokenisées par la version WebAssembly du portage Rust de vscode-textmate au lieu de son implémentation JavaScript. Nécessite un rechargement de la fenêtre.",
+			"multiDiffEditor.syncSplitView": "Contrôle si le redimensionnement de la séparation entre le côté d’origine et le côté modifié d’un fichier dans un éditeur de différences multiples redimensionne tous les fichiers."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Utilise le moteur de rendu GPU expérimental @vscode/editor-view (Rust/WASM) lorsque l’application l’inclut, sinon le rendu basé sur le DOM.",
+			"hover.enabled.onKeyboardModifiers": "Le pointage s’affiche lorsque vous maintenez `{0}` ou `{1}` (le modificateur opposé à `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Contrôle si Retour arrière affiche de nouveau les suggestions fermées parce que rien ne correspondait à la saisie, et les garde ouvertes lorsque la suppression revient à un caractère déclencheur."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Impossible de restaurer cette vue, car l’extension qui l’a créée (« {0} ») n’est pas installée ou activée."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Couleur",
+			"icon": "Icône",
+			"moreIcons": "Autres icônes"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Enregistrer"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Annuler",
+			"name": "Nom",
+			"resetToDefault": "Rétablir la valeur par défaut"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Contrôle si les groupes de sessions et les terminaux utilisent des contrôles combinés de personnalisation de la couleur et de l’icône, à la place de leurs sélecteurs de couleur et d’icône distincts.",
+			"dragToOpenWindowModifier": "Contrôle si les éditeurs peuvent être déplacés hors de la fenêtre pour les ouvrir dans une nouvelle fenêtre. Maintenez la touche `{0}` enfoncée pendant le glissement pour basculer ce comportement de manière dynamique.",
+			"enablePreviewFromQuickOpenMac": "Contrôle si les éditeurs ouverts à partir de Quick Open s’affichent en tant qu’éditeurs d’aperçu. Les éditeurs d’aperçu ne restent pas ouverts et sont réutilisés jusqu’à ce qu’ils soient explicitement conservés ouverts (par double-clic ou modification). Lorsque cette option est activée, maintenez Cmd avant la sélection pour ouvrir un éditeur sans aperçu. Cette valeur est ignorée lorsque {0} n’est pas défini sur {1}.",
+			"openLinksInModalOnMiddleClick": "Contrôle si un clic avec le bouton central sur un lien dans la conversation ou l’éditeur Markdown ouvre la cible dans une superposition d’éditeur modale."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Bleu",
+			"appearanceColor.cyan": "Cyan",
+			"appearanceColor.gray": "Gris",
+			"appearanceColor.green": "Vert",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Rouge",
+			"appearanceColor.white": "Blanc",
+			"appearanceColor.yellow": "Jaune"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Fournit des informations sur l’accès à l’aide sur l’accessibilité lorsque le menu volant de personnalisation de l’apparence a le focus."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Pendant une seconde après que le raccourci par défaut Ctrl+K Ctrl+flèche (Cmd+K Cmd+flèche sur macOS) a mis le focus sur un groupe d’éditeurs, ou que Ctrl+K flèche (Cmd+K flèche sur macOS) en a déplacé un, Ctrl+flèche (Cmd+flèche sur macOS) ou une flèche seule, respectivement, répète l’action dans la direction de cette flèche, et chaque répétition relance la seconde ; un raccourci remappé ne déclenche pas ce comportement."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "ignorer",
+			"emptyEditorHintActions.dismissHover": "Masquer pour cet éditeur",
+			"emptyEditorHintActions.startTypingToDismiss": "Commencez à taper pour {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Afficher moins",
+			"commentBody.showMore": "Afficher plus"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Discussion"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Contrôle si l’option **Ouvrir dans Aperçu des images** s’affiche dans le menu contextuel d’Explorer.",
+			"imageCarouselConfigurationTitle": "Aperçu des images"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Redimensionner toutes les différences ensemble"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "La disposition n’existe pas."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Active",
+			"activeLayoutControl": "Disposition : {0}",
+			"createdLayout": "La disposition {0} a été créée et activée.",
+			"deleteActiveLayoutDetail": "Il s’agit de la disposition active. La fenêtre bascule donc vers la disposition par défaut.",
+			"deleteLayout": "Supprimer la disposition...",
+			"deleteLayoutButton": "&&Supprimer",
+			"deleteLayoutConfirmation": "Voulez-vous supprimer la disposition {0} ?",
+			"deleteLayoutPlaceholder": "Sélectionner la disposition à supprimer",
+			"deletedLayout": "La disposition {0} a été supprimée.",
+			"layoutControl": "Disposition",
+			"layoutName": "Nom de la disposition",
+			"layoutNameEmpty": "Indiquez un nom pour la disposition.",
+			"layoutNameExists": "Une disposition nommée {0} existe déjà.",
+			"layoutNameIcon": "Un nom de disposition ne peut pas contenir de syntaxe d’icône telle que {0}.",
+			"layoutNoLongerExists": "La disposition {0} n’existe plus.",
+			"namedLayouts.enabled": "Contrôle si la disposition d’une fenêtre peut être enregistrée en tant que disposition nommée et si une fenêtre peut basculer entre des dispositions nommées. Une disposition nommée contient l’agencement des barres latérales, du panneau et des groupes d’éditeurs, les vues qui y sont épinglées et les paramètres de disposition qu’elle modifie, par exemple si les éditeurs affichent des onglets. Les modifications apportées lorsqu’une disposition nommée est active sont enregistrées dans cette disposition. Lorsque cette option est activée, le contrôle de disposition de la barre de titre est un bouton unique avec un menu des dispositions, à la place de ce que configure `#workbench.layoutControl.type#`.",
+			"newLayout": "Nouvelle disposition...",
+			"newLayout.description": "Crée une disposition nommée à partir de la disposition actuelle de la fenêtre et en fait la disposition active.",
+			"newLayoutPrompt": "Nom de la nouvelle disposition, créée à partir de la disposition actuelle de la fenêtre",
+			"renameLayout": "Renommer la disposition...",
+			"renameLayoutPlaceholder": "Sélectionner la disposition à renommer",
+			"renameLayoutPrompt": "Nouveau nom de la disposition {0}",
+			"renamedLayout": "La disposition {0} a été renommée {1}.",
+			"saveLayout": "Enregistrer la disposition",
+			"saveLayout.description": "Enregistre immédiatement les modifications de la disposition active. Elles sont aussi enregistrées périodiquement, et lorsque la fenêtre bascule vers une autre disposition ou se ferme.",
+			"savedLayout": "La disposition {0} a été enregistrée.",
+			"switchLayout": "Changer de disposition...",
+			"switchLayoutPlaceholder": "Sélectionner la disposition à activer",
+			"switchToDefaultLayout": "Basculer vers la disposition par défaut",
+			"switchedLayout": "Basculement vers la disposition {0} effectué.",
+			"switchedToDefaultLayout": "Basculement vers la disposition {0} effectué."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Par défaut",
+			"unknownLayoutSettings": "La disposition n’existe pas."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Cellule {0} sur {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "La disposition de ce fichier de paramètres n’est pas active. Basculez vers cette disposition pour modifier ses paramètres ici.",
+			"unsupportedLayoutLanguageOverrideSetting": "Impossible d’appliquer ce paramètre, car une disposition ne peut pas définir de valeurs propres à un langage.",
+			"unsupportedLayoutSetting": "Impossible d’appliquer ce paramètre, car une disposition ne peut pas le définir."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Paramètres de la disposition active {0}. Ils sont prioritaires sur les paramètres utilisateur et d’espace de travail dans cette fenêtre.",
+			"layoutSettingsWithName": "Disposition [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Disposition"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Modifier l’onglet...",
+			"editTerminalTabTitle": "Modifier l’onglet du terminal",
+			"terminalMixedNames": "Plusieurs noms",
+			"terminalNamePlaceholder": "Nom du terminal"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Ce fichier a été ouvert dans l’éditeur de texte, car il dépasse {0}, la limite pour {1}. Utilisez Rouvrir l’éditeur avec pour l’ouvrir quand même dans {1}."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Basculez d’abord vers une disposition nommée pour modifier les paramètres de disposition."
+		}
+	},
+	"it": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Controlla se Formatta righe modificate trova le righe modificate con il pacchetto @vscode/diff anziché con l'algoritmo diff legacy.",
+			"editor.experimental.editorViewGlyphCache": "Controlla in che modo il renderer `editorView` di `#editor.experimentalGpuAcceleration#` memorizza il testo nella cache.",
+			"editor.experimental.editorViewGlyphCache.characters": "Rasterizza ogni carattere di testo ASCII in un tipo di carattere a spaziatura fissa una volta per posizione di subpixel e lo inserisce nella relativa cella.",
+			"editor.experimental.editorViewGlyphCache.runs": "Rasterizza il testo di ogni token come un'unica immagine.",
+			"editor.experimental.editorViewIncrementalRendering": "Controlla se il renderer `editorView` di `#editor.experimentalGpuAcceleration#` mantiene i pixel tra un fotogramma e l'altro e ridisegna solo ciò che è cambiato. Se disattivato, ridisegna ogni fotogramma per intero.",
+			"editor.experimental.editorViewOverscan": "Controlla se il renderer `editorView` di `#editor.experimentalGpuAcceleration#` disegna oltre la parte visibile dell'editor, in modo che lo scorrimento sposti l'immagine invece di ridisegnarla. Si applica con scale dello schermo intere, insieme a `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Controlla se la formattazione e altre modifiche vengono ridotte a cambiamenti minimi con il pacchetto @vscode/diff anziché con il diff di caratteri legacy.",
+			"editor.textMateWebAssembly": "Controlla se le grammatiche TextMate vengono suddivise in token dalla build WebAssembly del port in Rust di vscode-textmate anziché dalla relativa implementazione JavaScript. Richiede il ricaricamento della finestra.",
+			"multiDiffEditor.syncSplitView": "Controlla se il ridimensionamento della divisione tra il lato originale e quello modificato di un file in un editor diff multiplo ridimensiona tutti i file."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Usa il renderer GPU sperimentale @vscode/editor-view (Rust/WASM) quando l'applicazione lo include, altrimenti il rendering basato su DOM.",
+			"hover.enabled.onKeyboardModifiers": "Il passaggio del mouse viene mostrato quando si tiene premuto `{0}` o `{1}` (il modificatore opposto a `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Controlla se BACKSPACE mostra di nuovo i suggerimenti chiusi perché nulla corrispondeva al testo digitato e li mantiene aperti quando si elimina fino a un carattere di attivazione."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Non è possibile ripristinare questa visualizzazione perché l'estensione che l'ha creata ('{0}') non è installata o abilitata."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Colore",
+			"icon": "Icona",
+			"moreIcons": "Altre icone"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Salva"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Annulla",
+			"name": "Nome",
+			"resetToDefault": "Ripristina impostazione predefinita"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Controlla se i gruppi di sessioni e i terminali usano controlli combinati di personalizzazione di colore e icona, al posto delle selezioni separate di colore e icona.",
+			"dragToOpenWindowModifier": "Controlla se gli editor possono essere trascinati fuori dalla finestra per aprirli in una nuova finestra. Tenere premuto il tasto `{0}` durante il trascinamento per cambiare questo comportamento in modo dinamico.",
+			"enablePreviewFromQuickOpenMac": "Controlla se gli editor aperti da Quick Open vengono visualizzati come editor di anteprima. Gli editor di anteprima non rimangono aperti e vengono riutilizzati finché non viene richiesto esplicitamente di mantenerli aperti (con doppio clic o modifica). Se l'opzione è abilitata, tenere premuto Cmd prima della selezione per aprire un editor non in anteprima. Questo valore viene ignorato quando {0} non è impostato su {1}.",
+			"openLinksInModalOnMiddleClick": "Controlla se il clic con il pulsante centrale del mouse su un collegamento nella chat o nell'editor Markdown apre la destinazione in un editor modale in sovrimpressione."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Blu",
+			"appearanceColor.cyan": "Ciano",
+			"appearanceColor.gray": "Grigio",
+			"appearanceColor.green": "Verde",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Rosso",
+			"appearanceColor.white": "Bianco",
+			"appearanceColor.yellow": "Giallo"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Fornisce informazioni su come accedere alla Guida all'accessibilità quando lo stato attivo è sul riquadro a comparsa di personalizzazione dell'aspetto."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Per un secondo dopo che il tasto di scelta rapida predefinito CTRL+K CTRL+freccia (CMD+K CMD+freccia in macOS) ha impostato lo stato attivo su un gruppo di editor, o che CTRL+K freccia (CMD+K freccia in macOS) ne ha spostato uno, rispettivamente CTRL+freccia (CMD+freccia in macOS) o una sola freccia ripete l'operazione nella direzione di tale freccia, e ogni ripetizione riavvia il secondo. Un tasto di scelta rapida riassegnato non avvia questo comportamento."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "ignorare",
+			"emptyEditorHintActions.dismissHover": "Nascondi per questo editor",
+			"emptyEditorHintActions.startTypingToDismiss": "Iniziare a digitare per {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Mostra meno",
+			"commentBody.showMore": "Mostra di più"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Discussione"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Controlla se l'opzione **Apri in Anteprima immagini** viene visualizzata nel menu di scelta rapida di Esplora risorse.",
+			"imageCarouselConfigurationTitle": "Anteprima immagini"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Ridimensiona tutti i diff insieme"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Il layout non esiste."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Attivo",
+			"activeLayoutControl": "Layout: {0}",
+			"createdLayout": "Il layout {0} è stato creato e attivato.",
+			"deleteActiveLayoutDetail": "È il layout attivo, quindi la finestra passa al layout predefinito.",
+			"deleteLayout": "Elimina layout...",
+			"deleteLayoutButton": "&&Elimina",
+			"deleteLayoutConfirmation": "Eliminare il layout {0}?",
+			"deleteLayoutPlaceholder": "Selezionare il layout da eliminare",
+			"deletedLayout": "Il layout {0} è stato eliminato.",
+			"layoutControl": "Layout",
+			"layoutName": "Nome del layout",
+			"layoutNameEmpty": "Specificare un nome per il layout.",
+			"layoutNameExists": "Esiste già un layout denominato {0}.",
+			"layoutNameIcon": "Il nome di un layout non può contenere sintassi per icone come {0}.",
+			"layoutNoLongerExists": "Il layout {0} non esiste più.",
+			"namedLayouts.enabled": "Controlla se il layout di una finestra può essere salvato come layout denominato e se una finestra può passare da un layout denominato a un altro. Un layout denominato contiene la disposizione delle barre laterali, del pannello e dei gruppi di editor, le visualizzazioni aggiunte a tali elementi e le impostazioni di layout che modifica, ad esempio se gli editor mostrano le schede. Le modifiche apportate mentre è attivo un layout denominato vengono salvate in tale layout. Se l'opzione è abilitata, il controllo del layout nella barra del titolo è un singolo pulsante con un menu dei layout, al posto di quanto configurato da `#workbench.layoutControl.type#`.",
+			"newLayout": "Nuovo layout...",
+			"newLayout.description": "Crea un layout denominato dal layout corrente della finestra e lo rende il layout attivo.",
+			"newLayoutPrompt": "Nome del nuovo layout, creato dal layout corrente della finestra",
+			"renameLayout": "Rinomina layout...",
+			"renameLayoutPlaceholder": "Selezionare il layout da rinominare",
+			"renameLayoutPrompt": "Nuovo nome del layout {0}",
+			"renamedLayout": "Il layout {0} è stato rinominato in {1}.",
+			"saveLayout": "Salva layout",
+			"saveLayout.description": "Salva immediatamente le modifiche del layout attivo. Vengono salvate anche periodicamente e quando la finestra passa a un altro layout o viene chiusa.",
+			"savedLayout": "Il layout {0} è stato salvato.",
+			"switchLayout": "Cambia layout...",
+			"switchLayoutPlaceholder": "Selezionare il layout a cui passare",
+			"switchToDefaultLayout": "Passa al layout predefinito",
+			"switchedLayout": "È stato attivato il layout {0}.",
+			"switchedToDefaultLayout": "È stato attivato il layout {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Predefinito",
+			"unknownLayoutSettings": "Il layout non esiste."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Cella {0} di {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "Il layout di questo file di impostazioni non è attivo. Passare a tale layout per modificarne qui le impostazioni.",
+			"unsupportedLayoutLanguageOverrideSetting": "Non è possibile applicare questa impostazione perché un layout non può definire valori specifici del linguaggio.",
+			"unsupportedLayoutSetting": "Non è possibile applicare questa impostazione perché un layout non può definirla."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Impostazioni del layout attivo {0}. In questa finestra hanno la precedenza sulle impostazioni utente e dell'area di lavoro.",
+			"layoutSettingsWithName": "Layout [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Layout"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Modifica scheda...",
+			"editTerminalTabTitle": "Modifica scheda del terminale",
+			"terminalMixedNames": "Più nomi",
+			"terminalNamePlaceholder": "Nome del terminale"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Questo file è stato aperto nell'editor di testo perché supera {0}, il limite per {1}. Usare Riapri editor con per aprirlo comunque in {1}."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Passare prima a un layout denominato per modificare le impostazioni del layout."
+		}
+	},
+	"ja": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "\"変更された行のフォーマット\" で、従来の差分アルゴリズムの代わりに @vscode/diff パッケージを使用して変更された行を検索するかどうかを制御します。",
+			"editor.experimental.editorViewGlyphCache": "`#editor.experimentalGpuAcceleration#` の `editorView` レンダラーがテキストをキャッシュする方法を制御します。",
+			"editor.experimental.editorViewGlyphCache.characters": "等幅フォントの ASCII テキストの各文字をサブピクセル位置ごとに 1 回ラスタライズし、そのセルに配置します。",
+			"editor.experimental.editorViewGlyphCache.runs": "各トークンのテキストを 1 つの画像としてラスタライズします。",
+			"editor.experimental.editorViewIncrementalRendering": "`#editor.experimentalGpuAcceleration#` の `editorView` レンダラーがフレーム間でピクセルを保持し、変更された部分のみを再描画するかどうかを制御します。オフの場合、すべてのフレームを全体的に再描画します。",
+			"editor.experimental.editorViewOverscan": "`#editor.experimentalGpuAcceleration#` の `editorView` レンダラーがエディターの表示部分を超えて描画し、スクロール時に再描画せずに画像を移動するかどうかを制御します。整数の表示倍率で、`#editor.experimental.editorViewIncrementalRendering#` と共に適用されます。",
+			"editor.minimalEdits.useDiffPackage": "書式設定やその他の編集を、従来の文字差分の代わりに @vscode/diff パッケージを使用して最小限の変更に減らすかどうかを制御します。",
+			"editor.textMateWebAssembly": "TextMate 文法を JavaScript 実装の代わりに vscode-textmate の Rust 移植版の WebAssembly ビルドでトークン化するかどうかを制御します。ウィンドウの再読み込みが必要です。",
+			"multiDiffEditor.syncSplitView": "複数差分エディターで 1 つのファイルの元の側と変更された側の分割サイズを変更したときに、すべてのファイルのサイズを変更するかどうかを制御します。"
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "アプリケーションに含まれている場合は試験的な @vscode/editor-view (Rust/WASM) GPU レンダラーを使用し、それ以外の場合は DOM ベースのレンダリングを使用します。",
+			"hover.enabled.onKeyboardModifiers": "`{0}` または `{1}` を押している間、ホバーが表示されます (`#editor.multiCursorModifier#` の逆の修飾キー)",
+			"suggest.reopenOnDelete": "入力内容に一致するものがないために閉じた候補を BackSpace キーで再表示し、トリガー文字まで削除したときに候補を開いたままにするかどうかを制御します。"
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "このビューを作成した拡張機能 ('{0}') がインストールされていないか有効になっていないため、ビューを復元できません。"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "色",
+			"icon": "アイコン",
+			"moreIcons": "その他のアイコン"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "保存"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "キャンセル",
+			"name": "名前",
+			"resetToDefault": "既定値にリセット"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "セッション グループとターミナルで、個別の色とアイコンの選択の代わりに、色とアイコンを組み合わせたカスタマイズ コントロールを使用するかどうかを制御します。",
+			"dragToOpenWindowModifier": "エディターをウィンドウの外にドラッグして新しいウィンドウで開けるかどうかを制御します。ドラッグ中に `{0}` キーを押し続けると、この動作を動的に切り替えられます。",
+			"enablePreviewFromQuickOpenMac": "Quick Open から開いたエディターをプレビュー エディターとして表示するかどうかを制御します。プレビュー エディターは開いたままにならず、明示的に開いたままに設定するまで (ダブルクリックまたは編集によって) 再利用されます。有効にすると、選択前に Cmd キーを押し続けることで、エディターをプレビューなしで開くことができます。{0} が {1} に設定されていない場合、この値は無視されます。",
+			"openLinksInModalOnMiddleClick": "チャットまたは Markdown エディターのリンクを中央クリックしたときに、ターゲットをモーダル エディター オーバーレイで開くかどうかを制御します。"
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "青",
+			"appearanceColor.cyan": "シアン",
+			"appearanceColor.gray": "灰色",
+			"appearanceColor.green": "緑",
+			"appearanceColor.magenta": "マゼンタ",
+			"appearanceColor.red": "赤",
+			"appearanceColor.white": "白",
+			"appearanceColor.yellow": "黄"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "外観のカスタマイズ ポップアップにフォーカスがあるときに、アクセシビリティのヘルプにアクセスする方法に関する情報を提供します。"
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "既定のショートカット Ctrl+K Ctrl+方向キー (macOS では Cmd+K Cmd+方向キー) でエディター グループにフォーカスするか、Ctrl+K 方向キー (macOS では Cmd+K 方向キー) でグループを移動してから 1 秒間は、それぞれ Ctrl+方向キー (macOS では Cmd+方向キー) または方向キーのみで、その方向に操作が再度実行され、繰り返すたびに 1 秒が再開されます。再マップされたショートカットではこの動作は開始されません。"
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "閉じる",
+			"emptyEditorHintActions.dismissHover": "このエディターで非表示にする",
+			"emptyEditorHintActions.startTypingToDismiss": "入力を開始して{0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "表示数を減らす",
+			"commentBody.showMore": "表示数を増やす"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "ディスカッション"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "エクスプローラーのコンテキスト メニューに **[画像のプレビューで開く]** オプションを表示するかどうかを制御します。",
+			"imageCarouselConfigurationTitle": "画像のプレビュー"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "すべての差分のサイズをまとめて変更"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "レイアウトが存在しません。"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "アクティブ",
+			"activeLayoutControl": "レイアウト: {0}",
+			"createdLayout": "レイアウト {0} を作成し、切り替えました。",
+			"deleteActiveLayoutDetail": "これはアクティブなレイアウトであるため、ウィンドウは既定のレイアウトに切り替わります。",
+			"deleteLayout": "レイアウトの削除...",
+			"deleteLayoutButton": "削除(&&D)",
+			"deleteLayoutConfirmation": "レイアウト {0} を削除しますか?",
+			"deleteLayoutPlaceholder": "削除するレイアウトを選択",
+			"deletedLayout": "レイアウト {0} を削除しました。",
+			"layoutControl": "レイアウト",
+			"layoutName": "レイアウト名",
+			"layoutNameEmpty": "レイアウトの名前を指定してください。",
+			"layoutNameExists": "{0} という名前のレイアウトは既に存在します。",
+			"layoutNameIcon": "レイアウト名に {0} などのアイコン構文を含めることはできません。",
+			"layoutNoLongerExists": "レイアウト {0} はもう存在しません。",
+			"namedLayouts.enabled": "ウィンドウのレイアウトを名前付きレイアウトとして保存できるかどうか、およびウィンドウで名前付きレイアウトを切り替えられるかどうかを制御します。名前付きレイアウトには、サイド バー、パネル、エディター グループの配置、それらにピン留めされたビュー、およびエディターにタブを表示するかどうかなど、変更されるレイアウト設定が含まれます。名前付きレイアウトがアクティブなときに行った変更は、そのレイアウトに保存されます。有効にすると、タイトル バーのレイアウト コントロールは、`#workbench.layoutControl.type#` で構成される内容の代わりに、レイアウトのメニューを持つ 1 つのボタンになります。",
+			"newLayout": "新しいレイアウト...",
+			"newLayout.description": "ウィンドウの現在のレイアウトから名前付きレイアウトを作成し、アクティブなレイアウトにします。",
+			"newLayoutPrompt": "ウィンドウの現在のレイアウトから作成する新しいレイアウトの名前",
+			"renameLayout": "レイアウトの名前変更...",
+			"renameLayoutPlaceholder": "名前を変更するレイアウトを選択",
+			"renameLayoutPrompt": "レイアウト {0} の新しい名前",
+			"renamedLayout": "レイアウト {0} の名前を {1} に変更しました。",
+			"saveLayout": "レイアウトの保存",
+			"saveLayout.description": "アクティブなレイアウトの変更をすぐに保存します。変更は定期的に、またウィンドウが別のレイアウトに切り替わるか閉じるときにも保存されます。",
+			"savedLayout": "レイアウト {0} を保存しました。",
+			"switchLayout": "レイアウトの切り替え...",
+			"switchLayoutPlaceholder": "切り替え先のレイアウトを選択",
+			"switchToDefaultLayout": "既定のレイアウトに切り替え",
+			"switchedLayout": "レイアウト {0} に切り替えました。",
+			"switchedToDefaultLayout": "レイアウト {0} に切り替えました。"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "既定",
+			"unknownLayoutSettings": "レイアウトが存在しません。"
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "セル {0}/{1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "この設定ファイルのレイアウトはアクティブではありません。ここで設定を変更するには、そのレイアウトに切り替えてください。",
+			"unsupportedLayoutLanguageOverrideSetting": "レイアウトでは言語固有の値を定義できないため、この設定を適用できません。",
+			"unsupportedLayoutSetting": "レイアウトではこの設定を定義できないため、適用できません。"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "アクティブなレイアウト {0} の設定です。このウィンドウでは、ユーザー設定とワークスペース設定よりも優先されます。",
+			"layoutSettingsWithName": "レイアウト [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "レイアウト"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "タブの編集...",
+			"editTerminalTabTitle": "ターミナル タブの編集",
+			"terminalMixedNames": "複数の名前",
+			"terminalNamePlaceholder": "ターミナル名"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "このファイルは {1} の制限である {0} を超えているため、テキスト エディターで開かれました。それでも {1} で開くには、[エディターを再度開くアプリケーションの選択] を使用してください。"
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "レイアウトの設定を変更するには、まず名前付きレイアウトに切り替えてください。"
+		}
+	},
+	"ko": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "수정된 줄 서식 지정에서 레거시 diff 알고리즘 대신 @vscode/diff 패키지로 수정된 줄을 찾을지 여부를 제어합니다.",
+			"editor.experimental.editorViewGlyphCache": "`#editor.experimentalGpuAcceleration#`의 `editorView` 렌더러가 텍스트를 캐시하는 방법을 제어합니다.",
+			"editor.experimental.editorViewGlyphCache.characters": "고정 폭 글꼴의 ASCII 텍스트 문자를 하위 픽셀 위치마다 한 번씩 래스터화하여 해당 셀에 배치합니다.",
+			"editor.experimental.editorViewGlyphCache.runs": "각 토큰의 텍스트를 하나의 이미지로 래스터화합니다.",
+			"editor.experimental.editorViewIncrementalRendering": "`#editor.experimentalGpuAcceleration#`의 `editorView` 렌더러가 프레임 간에 픽셀을 유지하고 변경된 부분만 다시 그릴지 여부를 제어합니다. 해제하면 모든 프레임을 전체적으로 다시 그립니다.",
+			"editor.experimental.editorViewOverscan": "`#editor.experimentalGpuAcceleration#`의 `editorView` 렌더러가 편집기의 표시 영역 밖까지 그려서 스크롤할 때 다시 그리는 대신 그림을 이동할지 여부를 제어합니다. 정수 디스플레이 배율에서 `#editor.experimental.editorViewIncrementalRendering#`과 함께 적용됩니다.",
+			"editor.minimalEdits.useDiffPackage": "서식 지정 및 기타 편집을 레거시 문자 diff 대신 @vscode/diff 패키지로 최소한의 변경으로 줄일지 여부를 제어합니다.",
+			"editor.textMateWebAssembly": "TextMate 문법을 JavaScript 구현 대신 vscode-textmate Rust 포트의 WebAssembly 빌드로 토큰화할지 여부를 제어합니다. 창을 다시 로드해야 합니다.",
+			"multiDiffEditor.syncSplitView": "다중 diff 편집기에서 한 파일의 원본과 수정된 쪽 사이의 분할 크기를 조정하면 모든 파일의 크기를 조정할지 여부를 제어합니다."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "애플리케이션에 포함된 경우 실험적 @vscode/editor-view(Rust/WASM) GPU 렌더러를 사용하고, 그렇지 않으면 DOM 기반 렌더링을 사용합니다.",
+			"hover.enabled.onKeyboardModifiers": "`{0}` 또는 `{1}`을(를) 누르고 있는 동안 호버가 표시됩니다(`#editor.multiCursorModifier#`의 반대 한정자).",
+			"suggest.reopenOnDelete": "입력한 내용과 일치하는 항목이 없어 닫힌 제안을 백스페이스로 다시 표시하고, 트리거 문자까지 삭제할 때 제안을 열어 둘지 여부를 제어합니다."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "이 보기를 만든 확장('{0}')이 설치되어 있지 않거나 사용하도록 설정되어 있지 않아 보기를 복원할 수 없습니다."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "색",
+			"icon": "아이콘",
+			"moreIcons": "추가 아이콘"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "저장"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "취소",
+			"name": "이름",
+			"resetToDefault": "기본값으로 다시 설정"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "세션 그룹 및 터미널에서 별도의 색 및 아이콘 선택기 대신 결합된 색 및 아이콘 사용자 지정 컨트롤을 사용할지 여부를 제어합니다.",
+			"dragToOpenWindowModifier": "편집기를 창 밖으로 끌어 새 창에서 열 수 있는지 여부를 제어합니다. 끄는 동안 `{0}` 키를 누르고 있으면 이 동작을 동적으로 전환할 수 있습니다.",
+			"enablePreviewFromQuickOpenMac": "Quick Open에서 연 편집기를 미리 보기 편집기로 표시할지 여부를 제어합니다. 미리 보기 편집기는 열린 상태로 유지되지 않으며, 명시적으로 열어 두도록 설정할 때까지(두 번 클릭 또는 편집) 다시 사용됩니다. 사용하도록 설정한 경우 선택하기 전에 Cmd 키를 누르고 있으면 편집기를 미리 보기가 아닌 상태로 엽니다. {0}이(가) {1}(으)로 설정되지 않은 경우 이 값은 무시됩니다.",
+			"openLinksInModalOnMiddleClick": "채팅 또는 Markdown 편집기의 링크를 마우스 가운데 단추로 클릭하면 대상을 모달 편집기 오버레이에서 열지 여부를 제어합니다."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "파란색",
+			"appearanceColor.cyan": "녹청",
+			"appearanceColor.gray": "회색",
+			"appearanceColor.green": "녹색",
+			"appearanceColor.magenta": "자홍",
+			"appearanceColor.red": "빨간색",
+			"appearanceColor.white": "흰색",
+			"appearanceColor.yellow": "노란색"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "모양 사용자 지정 플라이아웃에 포커스가 있을 때 접근성 도움말에 액세스하는 방법에 대한 정보를 제공합니다."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "기본 바로 가기 Ctrl+K Ctrl+화살표(macOS에서는 Cmd+K Cmd+화살표)로 편집기 그룹에 포커스를 두거나 Ctrl+K 화살표(macOS에서는 Cmd+K 화살표)로 그룹을 이동한 후 1초 동안 각각 Ctrl+화살표(macOS에서는 Cmd+화살표) 또는 화살표만 누르면 해당 화살표 방향으로 작업이 반복되며, 반복할 때마다 1초가 다시 시작됩니다. 다시 매핑된 바로 가기는 이 동작을 시작하지 않습니다."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "해제",
+			"emptyEditorHintActions.dismissHover": "이 편집기에서 숨기기",
+			"emptyEditorHintActions.startTypingToDismiss": "입력을 시작하여 {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "간단히 표시",
+			"commentBody.showMore": "자세히 표시"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "토론"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "탐색기 상황에 맞는 메뉴에 **이미지 미리 보기에서 열기** 옵션이 표시되는지 여부를 제어합니다.",
+			"imageCarouselConfigurationTitle": "이미지 미리 보기"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "모든 Diff 크기 함께 조정"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "레이아웃이 없습니다."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "활성",
+			"activeLayoutControl": "레이아웃: {0}",
+			"createdLayout": "{0} 레이아웃을 만들고 해당 레이아웃으로 전환했습니다.",
+			"deleteActiveLayoutDetail": "활성 레이아웃이므로 창이 기본 레이아웃으로 전환됩니다.",
+			"deleteLayout": "레이아웃 삭제...",
+			"deleteLayoutButton": "삭제(&&D)",
+			"deleteLayoutConfirmation": "{0} 레이아웃을 삭제하시겠습니까?",
+			"deleteLayoutPlaceholder": "삭제할 레이아웃 선택",
+			"deletedLayout": "{0} 레이아웃을 삭제했습니다.",
+			"layoutControl": "레이아웃",
+			"layoutName": "레이아웃 이름",
+			"layoutNameEmpty": "레이아웃의 이름을 입력하세요.",
+			"layoutNameExists": "이름이 {0}인 레이아웃이 이미 있습니다.",
+			"layoutNameIcon": "레이아웃 이름에는 {0} 같은 아이콘 구문을 포함할 수 없습니다.",
+			"layoutNoLongerExists": "{0} 레이아웃이 더 이상 없습니다.",
+			"namedLayouts.enabled": "창의 레이아웃을 명명된 레이아웃으로 저장할 수 있는지 여부와 창이 명명된 레이아웃 간에 전환할 수 있는지 여부를 제어합니다. 명명된 레이아웃에는 사이드바, 패널, 편집기 그룹의 배치, 여기에 고정된 보기, 편집기에 탭을 표시할지 여부와 같이 레이아웃이 변경하는 레이아웃 설정이 포함됩니다. 명명된 레이아웃이 활성 상태일 때 변경한 내용은 해당 레이아웃에 저장됩니다. 사용하도록 설정하면 제목 표시줄의 레이아웃 컨트롤은 `#workbench.layoutControl.type#`에서 구성하는 항목 대신 레이아웃 메뉴가 있는 단일 단추가 됩니다.",
+			"newLayout": "새 레이아웃...",
+			"newLayout.description": "창의 현재 레이아웃에서 명명된 레이아웃을 만들고 활성 레이아웃으로 설정합니다.",
+			"newLayoutPrompt": "창의 현재 레이아웃에서 만들 새 레이아웃의 이름",
+			"renameLayout": "레이아웃 이름 바꾸기...",
+			"renameLayoutPlaceholder": "이름을 바꿀 레이아웃 선택",
+			"renameLayoutPrompt": "{0} 레이아웃의 새 이름",
+			"renamedLayout": "{0} 레이아웃의 이름을 {1}(으)로 바꿨습니다.",
+			"saveLayout": "레이아웃 저장",
+			"saveLayout.description": "활성 레이아웃의 변경 내용을 즉시 저장합니다. 변경 내용은 주기적으로, 그리고 창이 다른 레이아웃으로 전환되거나 닫힐 때도 저장됩니다.",
+			"savedLayout": "{0} 레이아웃을 저장했습니다.",
+			"switchLayout": "레이아웃 전환...",
+			"switchLayoutPlaceholder": "전환할 레이아웃 선택",
+			"switchToDefaultLayout": "기본 레이아웃으로 전환",
+			"switchedLayout": "{0} 레이아웃으로 전환했습니다.",
+			"switchedToDefaultLayout": "{0} 레이아웃으로 전환했습니다."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "기본값",
+			"unknownLayoutSettings": "레이아웃이 없습니다."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "셀 {0}/{1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "이 설정 파일의 레이아웃이 활성 상태가 아닙니다. 여기에서 설정을 변경하려면 해당 레이아웃으로 전환하세요.",
+			"unsupportedLayoutLanguageOverrideSetting": "레이아웃은 언어별 값을 정의할 수 없으므로 이 설정을 적용할 수 없습니다.",
+			"unsupportedLayoutSetting": "레이아웃은 이 설정을 정의할 수 없으므로 설정을 적용할 수 없습니다."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "활성 레이아웃 {0}의 설정입니다. 이 창에서 사용자 및 작업 영역 설정보다 우선합니다.",
+			"layoutSettingsWithName": "레이아웃 [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "레이아웃"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "탭 편집...",
+			"editTerminalTabTitle": "터미널 탭 편집",
+			"terminalMixedNames": "여러 이름",
+			"terminalNamePlaceholder": "터미널 이름"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "이 파일은 {1}의 제한인 {0}보다 크므로 텍스트 편집기에서 열렸습니다. 그래도 {1}에서 열려면 편집기 다시 열기를 사용하세요."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "레이아웃 설정을 변경하려면 먼저 명명된 레이아웃으로 전환하세요."
+		}
+	},
+	"pl": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Określa, czy polecenie Formatuj zmodyfikowane wiersze znajduje zmodyfikowane wiersze za pomocą pakietu @vscode/diff zamiast starszego algorytmu porównywania.",
+			"editor.experimental.editorViewGlyphCache": "Określa, jak moduł renderowania `editorView` ustawienia `#editor.experimentalGpuAcceleration#` buforuje tekst.",
+			"editor.experimental.editorViewGlyphCache.characters": "Rasteryzuj każdy znak tekstu ASCII w czcionce o stałej szerokości raz dla każdej pozycji subpikselowej i umieszczaj go w jego komórce.",
+			"editor.experimental.editorViewGlyphCache.runs": "Rasteryzuj tekst każdego tokenu jako jeden obraz.",
+			"editor.experimental.editorViewIncrementalRendering": "Określa, czy moduł renderowania `editorView` ustawienia `#editor.experimentalGpuAcceleration#` zachowuje piksele między klatkami i rysuje ponownie tylko to, co się zmieniło. Gdy ta opcja jest wyłączona, każda klatka jest rysowana w całości.",
+			"editor.experimental.editorViewOverscan": "Określa, czy moduł renderowania `editorView` ustawienia `#editor.experimentalGpuAcceleration#` rysuje poza widoczną częścią edytora, dzięki czemu przewijanie przesuwa obraz zamiast rysować go ponownie. Działa przy całkowitych skalach ekranu, razem z ustawieniem `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Określa, czy formatowanie i inne edycje są ograniczane do minimalnych zmian za pomocą pakietu @vscode/diff zamiast starszego porównywania znaków.",
+			"editor.textMateWebAssembly": "Określa, czy gramatyki TextMate są tokenizowane przez kompilację WebAssembly portu vscode-textmate w języku Rust zamiast przez implementację w języku JavaScript. Wymaga ponownego załadowania okna.",
+			"multiDiffEditor.syncSplitView": "Określa, czy zmiana rozmiaru podziału między oryginalną i zmodyfikowaną stroną jednego pliku w edytorze wielu różnic zmienia rozmiar wszystkich plików."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Używaj eksperymentalnego modułu renderowania GPU @vscode/editor-view (Rust/WASM), jeśli aplikacja go zawiera, a w przeciwnym razie renderowania opartego na modelu DOM.",
+			"hover.enabled.onKeyboardModifiers": "Informacje po najechaniu są pokazywane podczas przytrzymywania klawisza `{0}` lub `{1}` (modyfikatora przeciwnego do `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Określa, czy klawisz Backspace ponownie pokazuje sugestie, które zniknęły, ponieważ nic nie pasowało do wpisanego tekstu, i czy pozostawia je otwarte, gdy usuwanie dochodzi do znaku wyzwalającego."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Nie można przywrócić tego widoku, ponieważ rozszerzenie, które go utworzyło („{0}”), nie jest zainstalowane lub włączone."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Kolor",
+			"icon": "Ikona",
+			"moreIcons": "Więcej ikon"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Zapisz"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Anuluj",
+			"name": "Nazwa",
+			"resetToDefault": "Przywróć wartość domyślną"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Określa, czy grupy sesji i terminale używają połączonych elementów sterujących do dostosowywania koloru i ikony zamiast oddzielnych selektorów koloru i ikony.",
+			"dragToOpenWindowModifier": "Określa, czy edytory można przeciągnąć poza okno, aby otworzyć je w nowym oknie. Naciśnij i przytrzymaj klawisz `{0}` podczas przeciągania, aby dynamicznie przełączyć to zachowanie.",
+			"enablePreviewFromQuickOpenMac": "Określa, czy edytory otwierane za pomocą szybkiego otwierania są pokazywane jako edytory podglądu. Edytory podglądu nie pozostają otwarte i są używane ponownie, dopóki nie zostaną jawnie zachowane (przez dwukrotne kliknięcie lub edycję). Gdy ta opcja jest włączona, przytrzymaj klawisz Cmd przed wybraniem, aby otworzyć edytor bez podglądu. Ta wartość jest ignorowana, gdy ustawienie {0} nie ma wartości {1}.",
+			"openLinksInModalOnMiddleClick": "Określa, czy kliknięcie linku środkowym przyciskiem myszy na czacie lub w edytorze Markdown otwiera obiekt docelowy w modalnej nakładce edytora."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Niebieski",
+			"appearanceColor.cyan": "Cyjan",
+			"appearanceColor.gray": "Szary",
+			"appearanceColor.green": "Zielony",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Czerwony",
+			"appearanceColor.white": "Biały",
+			"appearanceColor.yellow": "Żółty"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Podaj informacje o dostępie do pomocy ułatwień dostępu, gdy fokus jest na okienku dostosowywania wyglądu."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Przez sekundę po tym, jak domyślny skrót Ctrl+K Ctrl+strzałka (Cmd+K Cmd+strzałka w systemie macOS) ustawi fokus na grupie edytorów lub Ctrl+K strzałka (Cmd+K strzałka w systemie macOS) ją przeniesie, odpowiednio Ctrl+strzałka (Cmd+strzałka w systemie macOS) lub sama strzałka powtarza tę czynność w kierunku strzałki, a każde powtórzenie zaczyna odliczanie sekundy od nowa; zmieniony skrót nie uruchamia tego zachowania."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "odrzucić",
+			"emptyEditorHintActions.dismissHover": "Ukryj dla tego edytora",
+			"emptyEditorHintActions.startTypingToDismiss": "Zacznij pisać, aby {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Pokaż mniej",
+			"commentBody.showMore": "Pokaż więcej"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Dyskusja"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Określa, czy opcja **Otwórz w podglądzie obrazów** jest wyświetlana w menu kontekstowym Eksploratora.",
+			"imageCarouselConfigurationTitle": "Podgląd obrazów"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Zmieniaj rozmiar wszystkich różnic razem"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Układ nie istnieje."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Aktywny",
+			"activeLayoutControl": "Układ: {0}",
+			"createdLayout": "Utworzono układ {0} i przełączono na niego.",
+			"deleteActiveLayoutDetail": "To jest aktywny układ, więc okno przełączy się na układ domyślny.",
+			"deleteLayout": "Usuń układ...",
+			"deleteLayoutButton": "&&Usuń",
+			"deleteLayoutConfirmation": "Czy chcesz usunąć układ {0}?",
+			"deleteLayoutPlaceholder": "Wybierz układ do usunięcia",
+			"deletedLayout": "Usunięto układ {0}.",
+			"layoutControl": "Układ",
+			"layoutName": "Nazwa układu",
+			"layoutNameEmpty": "Podaj nazwę układu.",
+			"layoutNameExists": "Układ o nazwie {0} już istnieje.",
+			"layoutNameIcon": "Nazwa układu nie może zawierać składni ikon, takiej jak {0}.",
+			"layoutNoLongerExists": "Układ {0} już nie istnieje.",
+			"namedLayouts.enabled": "Określa, czy układ okna można zapisać jako nazwany układ i czy okno może przełączać się między nazwanymi układami. Nazwany układ zawiera rozmieszczenie pasków bocznych, panelu i grup edytorów, przypięte do nich widoki oraz zmieniane przez niego ustawienia układu, na przykład to, czy edytory pokazują karty. Zmiany wprowadzone, gdy nazwany układ jest aktywny, są zapisywane w tym układzie. Gdy ta opcja jest włączona, kontrolka układu na pasku tytułu jest jednym przyciskiem z menu układów zamiast tego, co konfiguruje `#workbench.layoutControl.type#`.",
+			"newLayout": "Nowy układ...",
+			"newLayout.description": "Tworzy nazwany układ z bieżącego układu okna i ustawia go jako aktywny.",
+			"newLayoutPrompt": "Nazwa nowego układu tworzonego z bieżącego układu okna",
+			"renameLayout": "Zmień nazwę układu...",
+			"renameLayoutPlaceholder": "Wybierz układ, którego nazwę chcesz zmienić",
+			"renameLayoutPrompt": "Nowa nazwa układu {0}",
+			"renamedLayout": "Zmieniono nazwę układu {0} na {1}.",
+			"saveLayout": "Zapisz układ",
+			"saveLayout.description": "Od razu zapisuje zmiany aktywnego układu. Są one też zapisywane okresowo oraz gdy okno przełącza się na inny układ lub jest zamykane.",
+			"savedLayout": "Zapisano układ {0}.",
+			"switchLayout": "Przełącz układ...",
+			"switchLayoutPlaceholder": "Wybierz układ, na który chcesz przełączyć",
+			"switchToDefaultLayout": "Przełącz na układ domyślny",
+			"switchedLayout": "Przełączono na układ {0}.",
+			"switchedToDefaultLayout": "Przełączono na układ {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Domyślny",
+			"unknownLayoutSettings": "Układ nie istnieje."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Komórka {0} z {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "Układ tego pliku ustawień nie jest aktywny. Przełącz na ten układ, aby zmienić tutaj jego ustawienia.",
+			"unsupportedLayoutLanguageOverrideSetting": "Nie można zastosować tego ustawienia, ponieważ układ nie może definiować wartości specyficznych dla języka.",
+			"unsupportedLayoutSetting": "Nie można zastosować tego ustawienia, ponieważ układ nie może go definiować."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Ustawienia aktywnego układu {0}. Mają pierwszeństwo przed ustawieniami użytkownika i obszaru roboczego w tym oknie.",
+			"layoutSettingsWithName": "Układ [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Układ"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Edytuj kartę...",
+			"editTerminalTabTitle": "Edytuj kartę terminalu",
+			"terminalMixedNames": "Wiele nazw",
+			"terminalNamePlaceholder": "Nazwa terminalu"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Otwarto ten plik w edytorze tekstu, ponieważ jest większy niż {0}, czyli limit dla: {1}. Użyj polecenia Otwórz ponownie edytor za pomocą, aby mimo to otworzyć go w: {1}."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Najpierw przełącz na nazwany układ, aby zmienić ustawienia układu."
+		}
+	},
+	"pt-br": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Controla se Formatar Linhas Modificadas localiza as linhas modificadas com o pacote @vscode/diff em vez do algoritmo de comparação herdado.",
+			"editor.experimental.editorViewGlyphCache": "Controla como o renderizador `editorView` de `#editor.experimentalGpuAcceleration#` armazena texto em cache.",
+			"editor.experimental.editorViewGlyphCache.characters": "Rasteriza cada caractere de texto ASCII em uma fonte monoespaçada uma vez por posição de subpixel e o coloca em sua célula.",
+			"editor.experimental.editorViewGlyphCache.runs": "Rasteriza o texto de cada token como uma única imagem.",
+			"editor.experimental.editorViewIncrementalRendering": "Controla se o renderizador `editorView` de `#editor.experimentalGpuAcceleration#` mantém seus pixels entre os quadros e redesenha somente o que mudou. Quando desativado, cada quadro é redesenhado por completo.",
+			"editor.experimental.editorViewOverscan": "Controla se o renderizador `editorView` de `#editor.experimentalGpuAcceleration#` desenha além da parte visível do editor, para que a rolagem mova a imagem em vez de desenhá-la novamente. Aplica-se a escalas de exibição de números inteiros, com `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Controla se a formatação e outras edições são reduzidas a alterações mínimas com o pacote @vscode/diff em vez da comparação de caracteres herdada.",
+			"editor.textMateWebAssembly": "Controla se as gramáticas do TextMate são tokenizadas pelo build WebAssembly da versão em Rust do vscode-textmate em vez da implementação em JavaScript. Requer o recarregamento da janela.",
+			"multiDiffEditor.syncSplitView": "Controla se o redimensionamento da divisão entre o lado original e o modificado de um arquivo em um editor de várias comparações redimensiona todos os arquivos."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Usa o renderizador de GPU experimental @vscode/editor-view (Rust/WASM) quando o aplicativo o inclui e, caso contrário, a renderização baseada em DOM.",
+			"hover.enabled.onKeyboardModifiers": "O foco é mostrado ao manter pressionado `{0}` ou `{1}` (o modificador oposto de `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Controla se Backspace mostra novamente as sugestões depois que elas foram fechadas porque nada correspondia ao que foi digitado e as mantém abertas quando a exclusão volta a um caractere de gatilho."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Não é possível restaurar esta exibição porque a extensão que a criou ('{0}') não está instalada ou habilitada."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Cor",
+			"icon": "Ícone",
+			"moreIcons": "Mais Ícones"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Salvar"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Cancelar",
+			"name": "Nome",
+			"resetToDefault": "Redefinir para o Padrão"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Controla se grupos de sessões e terminais usam controles combinados de personalização de cor e ícone, no lugar dos seletores separados de cor e ícone.",
+			"dragToOpenWindowModifier": "Controla se os editores podem ser arrastados para fora da janela para abri-los em uma nova janela. Mantenha pressionada a tecla `{0}` ao arrastar para alternar esse comportamento dinamicamente.",
+			"enablePreviewFromQuickOpenMac": "Controla se os editores abertos pela Abertura Rápida são mostrados como editores de visualização. Os editores de visualização não permanecem abertos e são reutilizados até que sejam explicitamente definidos para continuar abertos (por clique duplo ou edição). Quando habilitado, mantenha Cmd pressionado antes da seleção para abrir um editor sem visualização. Esse valor é ignorado quando {0} não está definido como {1}.",
+			"openLinksInModalOnMiddleClick": "Controla se clicar com o botão do meio em um link no chat ou no editor de Markdown abre o destino em uma sobreposição de editor modal."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Azul",
+			"appearanceColor.cyan": "Ciano",
+			"appearanceColor.gray": "Cinza",
+			"appearanceColor.green": "Verde",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Vermelho",
+			"appearanceColor.white": "Branco",
+			"appearanceColor.yellow": "Amarelo"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Fornece informações sobre como acessar a ajuda de acessibilidade quando o menu suspenso de personalização da aparência está em foco."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Por um segundo depois que o atalho padrão Ctrl+K Ctrl+seta (Cmd+K Cmd+seta no macOS) coloca um grupo de editores em foco, ou que Ctrl+K seta (Cmd+K seta no macOS) move um grupo, Ctrl+seta (Cmd+seta no macOS) ou apenas uma seta, respectivamente, repete a ação na direção dessa seta, e cada repetição reinicia o segundo; um atalho remapeado não inicia esse comportamento."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "ignorar",
+			"emptyEditorHintActions.dismissHover": "Ocultar para este editor",
+			"emptyEditorHintActions.startTypingToDismiss": "Comece a digitar para {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Mostrar Menos",
+			"commentBody.showMore": "Mostrar Mais"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Discussão"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Controla se a opção **Abrir na Visualização de Imagens** aparece no menu de contexto do Explorer.",
+			"imageCarouselConfigurationTitle": "Visualização de Imagens"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Redimensionar Todas as Comparações Juntas"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "O layout não existe."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Ativo",
+			"activeLayoutControl": "Layout: {0}",
+			"createdLayout": "O layout {0} foi criado e ativado.",
+			"deleteActiveLayoutDetail": "É o layout ativo, portanto, a janela alterna para o layout padrão.",
+			"deleteLayout": "Excluir Layout...",
+			"deleteLayoutButton": "&&Excluir",
+			"deleteLayoutConfirmation": "Deseja excluir o layout {0}?",
+			"deleteLayoutPlaceholder": "Selecione o layout a ser excluído",
+			"deletedLayout": "O layout {0} foi excluído.",
+			"layoutControl": "Layout",
+			"layoutName": "Nome do layout",
+			"layoutNameEmpty": "Forneça um nome para o layout.",
+			"layoutNameExists": "Já existe um layout com o nome {0}.",
+			"layoutNameIcon": "O nome de um layout não pode conter sintaxe de ícone como {0}.",
+			"layoutNoLongerExists": "O layout {0} não existe mais.",
+			"namedLayouts.enabled": "Controla se o layout de uma janela pode ser salvo como um layout nomeado e se uma janela pode alternar entre layouts nomeados. Um layout nomeado contém a disposição das barras laterais, do painel e dos grupos de editores, as exibições fixadas neles e as configurações de layout que ele altera, como se os editores mostram guias. As alterações feitas enquanto um layout nomeado está ativo são salvas nesse layout. Quando habilitado, o controle de layout na barra de título é um único botão com um menu dos layouts, no lugar do que `#workbench.layoutControl.type#` configura.",
+			"newLayout": "Novo Layout...",
+			"newLayout.description": "Cria um layout nomeado a partir do layout atual da janela e o torna o layout ativo.",
+			"newLayoutPrompt": "Nome do novo layout, criado a partir do layout atual da janela",
+			"renameLayout": "Renomear Layout...",
+			"renameLayoutPlaceholder": "Selecione o layout a ser renomeado",
+			"renameLayoutPrompt": "Novo nome do layout {0}",
+			"renamedLayout": "O layout {0} foi renomeado como {1}.",
+			"saveLayout": "Salvar Layout",
+			"saveLayout.description": "Salva imediatamente as alterações do layout ativo. Elas também são salvas periodicamente e quando a janela alterna para outro layout ou é fechada.",
+			"savedLayout": "O layout {0} foi salvo.",
+			"switchLayout": "Alternar Layout...",
+			"switchLayoutPlaceholder": "Selecione o layout para o qual alternar",
+			"switchToDefaultLayout": "Alternar para o Layout Padrão",
+			"switchedLayout": "Alternado para o layout {0}.",
+			"switchedToDefaultLayout": "Alternado para o layout {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Padrão",
+			"unknownLayoutSettings": "O layout não existe."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Célula {0} de {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "O layout deste arquivo de configurações não está ativo. Alterne para o layout para alterar as configurações dele aqui.",
+			"unsupportedLayoutLanguageOverrideSetting": "Não é possível aplicar esta configuração porque um layout não pode definir valores específicos de linguagem.",
+			"unsupportedLayoutSetting": "Não é possível aplicar esta configuração porque um layout não pode defini-la."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Configurações do layout ativo {0}. Elas têm precedência sobre as configurações de usuário e de espaço de trabalho nesta janela.",
+			"layoutSettingsWithName": "Layout [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Layout"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Editar Guia...",
+			"editTerminalTabTitle": "Editar Guia do Terminal",
+			"terminalMixedNames": "Vários nomes",
+			"terminalNamePlaceholder": "Nome do terminal"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Este arquivo foi aberto no Editor de Texto porque é maior que {0}, o limite para {1}. Use Reabrir o Editor com para abri-lo em {1} mesmo assim."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Alterne primeiro para um layout nomeado para alterar as configurações de layout."
+		}
+	},
+	"ru": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Определяет, находит ли команда \"Форматировать измененные строки\" измененные строки с помощью пакета @vscode/diff вместо устаревшего алгоритма сравнения.",
+			"editor.experimental.editorViewGlyphCache": "Определяет, как отрисовщик `editorView` параметра `#editor.experimentalGpuAcceleration#` кэширует текст.",
+			"editor.experimental.editorViewGlyphCache.characters": "Растрировать каждый символ текста ASCII в моноширинном шрифте один раз для каждой субпиксельной позиции и помещать его в свою ячейку.",
+			"editor.experimental.editorViewGlyphCache.runs": "Растрировать текст каждого токена как одно изображение.",
+			"editor.experimental.editorViewIncrementalRendering": "Определяет, сохраняет ли отрисовщик `editorView` параметра `#editor.experimentalGpuAcceleration#` пиксели между кадрами и перерисовывает только изменения. Если параметр отключен, каждый кадр перерисовывается полностью.",
+			"editor.experimental.editorViewOverscan": "Определяет, рисует ли отрисовщик `editorView` параметра `#editor.experimentalGpuAcceleration#` за пределами видимой части редактора, чтобы при прокрутке изображение перемещалось, а не рисовалось заново. Применяется при целочисленных масштабах экрана вместе с `#editor.experimental.editorViewIncrementalRendering#`.",
+			"editor.minimalEdits.useDiffPackage": "Определяет, сокращаются ли форматирование и другие правки до минимальных изменений с помощью пакета @vscode/diff вместо устаревшего посимвольного сравнения.",
+			"editor.textMateWebAssembly": "Определяет, выполняется ли токенизация грамматик TextMate сборкой WebAssembly порта vscode-textmate на Rust вместо реализации на JavaScript. Требуется перезагрузка окна.",
+			"multiDiffEditor.syncSplitView": "Определяет, изменяется ли размер всех файлов при изменении границы между исходной и измененной сторонами одного файла в редакторе множественных различий."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Использовать экспериментальный отрисовщик GPU @vscode/editor-view (Rust/WASM), если он включен в приложение, а в противном случае — отрисовку на основе DOM.",
+			"hover.enabled.onKeyboardModifiers": "Наведение отображается при удержании `{0}` или `{1}` (модификатор, противоположный `#editor.multiCursorModifier#`)",
+			"suggest.reopenOnDelete": "Определяет, показывает ли клавиша BACKSPACE снова предложения, закрывшиеся из-за отсутствия совпадений с введенным текстом, и оставляет ли их открытыми при удалении до символа активации."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Не удается восстановить это представление, так как создавшее его расширение (\"{0}\") не установлено или не включено."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Цвет",
+			"icon": "Значок",
+			"moreIcons": "Другие значки"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Сохранить"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Отмена",
+			"name": "Имя",
+			"resetToDefault": "Восстановить значение по умолчанию"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Определяет, используют ли группы сеансов и терминалы объединенные элементы управления для настройки цвета и значка вместо отдельных средств выбора цвета и значка.",
+			"dragToOpenWindowModifier": "Определяет, можно ли перетаскивать редакторы за пределы окна, чтобы открыть их в новом окне. Удерживайте клавишу `{0}` при перетаскивании, чтобы динамически переключить это поведение.",
+			"enablePreviewFromQuickOpenMac": "Определяет, отображаются ли редакторы, открытые через Quick Open, как редакторы предварительного просмотра. Такие редакторы не остаются открытыми и используются повторно, пока явно не указано, что их следует оставить открытыми (двойным щелчком или изменением). Если параметр включен, удерживайте клавишу CMD перед выбором, чтобы открыть редактор без предварительного просмотра. Это значение не учитывается, если для {0} не задано значение {1}.",
+			"openLinksInModalOnMiddleClick": "Определяет, открывает ли щелчок средней кнопкой мыши по ссылке в чате или редакторе Markdown целевой объект в модальном окне редактора."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Синий",
+			"appearanceColor.cyan": "Голубой",
+			"appearanceColor.gray": "Серый",
+			"appearanceColor.green": "Зеленый",
+			"appearanceColor.magenta": "Пурпурный",
+			"appearanceColor.red": "Красный",
+			"appearanceColor.white": "Белый",
+			"appearanceColor.yellow": "Желтый"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Предоставляет сведения о том, как открыть справку по специальным возможностям, когда фокус находится на всплывающей панели настройки внешнего вида."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "В течение секунды после того, как стандартное сочетание клавиш CTRL+K CTRL+стрелка (CMD+K CMD+стрелка в macOS) переводит фокус на группу редакторов или CTRL+K стрелка (CMD+K стрелка в macOS) перемещает ее, соответственно CTRL+стрелка (CMD+стрелка в macOS) или одна стрелка повторяет действие в направлении этой стрелки, и каждое повторение отсчитывает секунду заново; переназначенное сочетание клавиш не запускает это поведение."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "скрыть",
+			"emptyEditorHintActions.dismissHover": "Скрыть для этого редактора",
+			"emptyEditorHintActions.startTypingToDismiss": "Начните вводить текст, чтобы {0} подсказку"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Показать меньше",
+			"commentBody.showMore": "Показать больше"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Обсуждение"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "Определяет, отображается ли параметр **Открыть в предварительном просмотре изображений** в контекстном меню Обозревателя.",
+			"imageCarouselConfigurationTitle": "Предварительный просмотр изображений"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Изменять размер всех различий вместе"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Макет не существует."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Активный",
+			"activeLayoutControl": "Макет: {0}",
+			"createdLayout": "Макет {0} создан, выполнено переключение на него.",
+			"deleteActiveLayoutDetail": "Это активный макет, поэтому окно переключится на макет по умолчанию.",
+			"deleteLayout": "Удалить макет...",
+			"deleteLayoutButton": "&&Удалить",
+			"deleteLayoutConfirmation": "Удалить макет {0}?",
+			"deleteLayoutPlaceholder": "Выберите макет для удаления",
+			"deletedLayout": "Макет {0} удален.",
+			"layoutControl": "Макет",
+			"layoutName": "Имя макета",
+			"layoutNameEmpty": "Укажите имя макета.",
+			"layoutNameExists": "Макет с именем {0} уже существует.",
+			"layoutNameIcon": "Имя макета не может содержать синтаксис значков, например {0}.",
+			"layoutNoLongerExists": "Макет {0} больше не существует.",
+			"namedLayouts.enabled": "Определяет, можно ли сохранить макет окна как именованный макет и может ли окно переключаться между именованными макетами. Именованный макет содержит расположение боковых панелей, панели и групп редакторов, закрепленные в них представления и изменяемые им параметры макета, например отображение вкладок в редакторах. Изменения, внесенные при активном именованном макете, сохраняются в этом макете. Если параметр включен, элемент управления макетом в заголовке окна представляет собой одну кнопку с меню макетов вместо того, что настраивает `#workbench.layoutControl.type#`.",
+			"newLayout": "Создать макет...",
+			"newLayout.description": "Создает именованный макет из текущего макета окна и делает его активным.",
+			"newLayoutPrompt": "Имя нового макета, создаваемого из текущего макета окна",
+			"renameLayout": "Переименовать макет...",
+			"renameLayoutPlaceholder": "Выберите макет для переименования",
+			"renameLayoutPrompt": "Новое имя макета {0}",
+			"renamedLayout": "Макет {0} переименован в {1}.",
+			"saveLayout": "Сохранить макет",
+			"saveLayout.description": "Сразу сохраняет изменения активного макета. Они также сохраняются периодически и при переключении окна на другой макет или его закрытии.",
+			"savedLayout": "Макет {0} сохранен.",
+			"switchLayout": "Переключить макет...",
+			"switchLayoutPlaceholder": "Выберите макет, на который нужно переключиться",
+			"switchToDefaultLayout": "Переключиться на макет по умолчанию",
+			"switchedLayout": "Выполнено переключение на макет {0}.",
+			"switchedToDefaultLayout": "Выполнено переключение на макет {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "По умолчанию",
+			"unknownLayoutSettings": "Макет не существует."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Ячейка {0} из {1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "Макет этого файла параметров не активен. Переключитесь на этот макет, чтобы изменить его параметры здесь.",
+			"unsupportedLayoutLanguageOverrideSetting": "Этот параметр невозможно применить, так как макет не может определять значения для конкретного языка.",
+			"unsupportedLayoutSetting": "Этот параметр невозможно применить, так как макет не может его определять."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Параметры активного макета {0}. В этом окне они имеют приоритет над параметрами пользователя и рабочей области.",
+			"layoutSettingsWithName": "Макет [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Макет"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Изменить вкладку...",
+			"editTerminalTabTitle": "Изменить вкладку терминала",
+			"terminalMixedNames": "Несколько имен",
+			"terminalNamePlaceholder": "Имя терминала"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Этот файл открыт в текстовом редакторе, так как его размер превышает {0} — ограничение для {1}. Используйте команду \"Открыть редактор повторно с помощью\", чтобы все равно открыть его в {1}."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Чтобы изменить параметры макета, сначала переключитесь на именованный макет."
+		}
+	},
+	"tr": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "Değiştirilen Satırları Biçimlendir komutunun değiştirilen satırları eski fark algoritması yerine @vscode/diff paketiyle bulup bulmayacağını denetler.",
+			"editor.experimental.editorViewGlyphCache": "`#editor.experimentalGpuAcceleration#` ayarının `editorView` işleyicisinin metni nasıl önbelleğe alacağını denetler.",
+			"editor.experimental.editorViewGlyphCache.characters": "Tek aralıklı yazı tipindeki her ASCII karakterini alt piksel konumu başına bir kez tarar ve hücresine yerleştirir.",
+			"editor.experimental.editorViewGlyphCache.runs": "Her belirtecin metnini tek bir görüntü olarak tarar.",
+			"editor.experimental.editorViewIncrementalRendering": "`#editor.experimentalGpuAcceleration#` ayarının `editorView` işleyicisinin piksellerini kareler arasında koruyup yalnızca değişenleri yeniden çizip çizmeyeceğini denetler. Kapalıyken her kare baştan çizilir.",
+			"editor.experimental.editorViewOverscan": "`#editor.experimentalGpuAcceleration#` ayarının `editorView` işleyicisinin düzenleyicinin görünür bölümünün ötesini çizip çizmeyeceğini denetler; böylece kaydırma, görüntüyü yeniden çizmek yerine taşır. Tam sayı ekran ölçeklerinde, `#editor.experimental.editorViewIncrementalRendering#` ile birlikte geçerlidir.",
+			"editor.minimalEdits.useDiffPackage": "Biçimlendirmenin ve diğer düzenlemelerin eski karakter farkı yerine @vscode/diff paketiyle en az değişikliğe indirgenip indirgenmeyeceğini denetler.",
+			"editor.textMateWebAssembly": "TextMate dil bilgilerinin JavaScript uygulaması yerine vscode-textmate'in Rust uyarlamasının WebAssembly derlemesiyle belirteçlere ayrılıp ayrılmayacağını denetler. Pencerenin yeniden yüklenmesini gerektirir.",
+			"multiDiffEditor.syncSplitView": "Çoklu fark düzenleyicisinde bir dosyanın özgün ve değiştirilen tarafları arasındaki bölmeyi yeniden boyutlandırmanın tüm dosyaları yeniden boyutlandırıp boyutlandırmayacağını denetler."
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "Uygulama içeriyorsa deneysel @vscode/editor-view (Rust/WASM) GPU işleyicisini, aksi halde DOM tabanlı işlemeyi kullan.",
+			"hover.enabled.onKeyboardModifiers": "Üzerine gelme bilgisi `{0}` veya `{1}` basılı tutulurken gösterilir (`#editor.multiCursorModifier#` ayarının karşıt değiştiricisi)",
+			"suggest.reopenOnDelete": "Yazılanla eşleşen bir şey olmadığı için kapanan önerilerin Geri Al tuşuyla yeniden gösterilip gösterilmeyeceğini ve tetikleyici karaktere kadar silindiğinde açık tutulup tutulmayacağını denetler."
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "Bu görünüm geri yüklenemiyor çünkü onu oluşturan uzantı ('{0}') yüklü veya etkin değil."
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Renk",
+			"icon": "Simge",
+			"moreIcons": "Diğer Simgeler"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Kaydet"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "İptal",
+			"name": "Ad",
+			"resetToDefault": "Varsayılana Sıfırla"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "Oturum gruplarının ve terminallerin ayrı renk ve simge seçicileri yerine birleşik renk ve simge özelleştirme denetimlerini kullanıp kullanmayacağını denetler.",
+			"dragToOpenWindowModifier": "Düzenleyicilerin yeni bir pencerede açılmak üzere pencerenin dışına sürüklenip sürüklenemeyeceğini denetler. Bunu dinamik olarak değiştirmek için sürüklerken `{0}` tuşunu basılı tutun.",
+			"enablePreviewFromQuickOpenMac": "Hızlı Açma'dan açılan düzenleyicilerin önizleme düzenleyicileri olarak gösterilip gösterilmeyeceğini denetler. Önizleme düzenleyicileri açık kalmaz ve açıkça açık tutulmaları ayarlanana kadar (çift tıklama veya düzenleme ile) yeniden kullanılır. Etkinleştirildiğinde, bir düzenleyiciyi önizleme olmadan açmak için seçimden önce Cmd tuşunu basılı tutun. {0}, {1} olarak ayarlanmadığında bu değer yoksayılır.",
+			"openLinksInModalOnMiddleClick": "Sohbette veya Markdown düzenleyicisinde bir bağlantıya orta tuşla tıklamanın hedefi kalıcı bir düzenleyici katmanında açıp açmayacağını denetler."
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Mavi",
+			"appearanceColor.cyan": "Camgöbeği",
+			"appearanceColor.gray": "Gri",
+			"appearanceColor.green": "Yeşil",
+			"appearanceColor.magenta": "Macenta",
+			"appearanceColor.red": "Kırmızı",
+			"appearanceColor.white": "Beyaz",
+			"appearanceColor.yellow": "Sarı"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "Görünüm özelleştirme açılır öğesine odaklanıldığında erişilebilirlik yardımına nasıl erişileceği hakkında bilgi sağlar."
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Varsayılan Ctrl+K Ctrl+ok kısayolu (macOS'ta Cmd+K Cmd+ok) bir düzenleyici grubuna odaklandıktan veya Ctrl+K ok (macOS'ta Cmd+K ok) bir grubu taşıdıktan sonraki bir saniye boyunca, sırasıyla Ctrl+ok (macOS'ta Cmd+ok) veya tek başına ok, işlemi o okun yönünde yineler ve her yineleme saniyeyi yeniden başlatır; yeniden eşlenen bir kısayol bunu başlatmaz."
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "kapatmak",
+			"emptyEditorHintActions.dismissHover": "Bu düzenleyici için gizle",
+			"emptyEditorHintActions.startTypingToDismiss": "{0} için yazmaya başlayın"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Daha Az Göster",
+			"commentBody.showMore": "Daha Fazla Göster"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Tartışma"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "**Resim Önizlemesinde Aç** seçeneğinin Gezgin bağlam menüsünde görünüp görünmeyeceğini kontrol eder.",
+			"imageCarouselConfigurationTitle": "Resim Önizlemesi"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "Tüm Farkları Birlikte Yeniden Boyutlandır"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Düzen mevcut değil."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Etkin",
+			"activeLayoutControl": "Düzen: {0}",
+			"createdLayout": "{0} düzeni oluşturuldu ve bu düzene geçildi.",
+			"deleteActiveLayoutDetail": "Bu etkin düzen olduğundan pencere varsayılan düzene geçer.",
+			"deleteLayout": "Düzeni Sil...",
+			"deleteLayoutButton": "&&Sil",
+			"deleteLayoutConfirmation": "{0} düzenini silmek istiyor musunuz?",
+			"deleteLayoutPlaceholder": "Silinecek düzeni seçin",
+			"deletedLayout": "{0} düzeni silindi.",
+			"layoutControl": "Düzen",
+			"layoutName": "Düzen adı",
+			"layoutNameEmpty": "Düzen için bir ad girin.",
+			"layoutNameExists": "{0} adlı bir düzen zaten var.",
+			"layoutNameIcon": "Düzen adı {0} gibi simge söz dizimi içeremez.",
+			"layoutNoLongerExists": "{0} düzeni artık mevcut değil.",
+			"namedLayouts.enabled": "Bir pencerenin düzeninin adlandırılmış düzen olarak kaydedilip kaydedilemeyeceğini ve bir pencerenin adlandırılmış düzenler arasında geçiş yapıp yapamayacağını denetler. Adlandırılmış düzen, kenar çubuklarının, panelin ve düzenleyici gruplarının yerleşimini, bunlara sabitlenmiş görünümleri ve düzenleyicilerin sekme gösterip göstermeyeceği gibi değiştirdiği düzen ayarlarını içerir. Adlandırılmış bir düzen etkinken yapılan değişiklikler o düzene kaydedilir. Etkinleştirildiğinde, başlık çubuğundaki düzen denetimi, `#workbench.layoutControl.type#` ile yapılandırılanın yerine düzenlerin menüsünü içeren tek bir düğmedir.",
+			"newLayout": "Yeni Düzen...",
+			"newLayout.description": "Pencerenin geçerli düzeninden adlandırılmış bir düzen oluşturur ve onu etkin düzen yapar.",
+			"newLayoutPrompt": "Pencerenin geçerli düzeninden oluşturulan yeni düzenin adı",
+			"renameLayout": "Düzeni Yeniden Adlandır...",
+			"renameLayoutPlaceholder": "Yeniden adlandırılacak düzeni seçin",
+			"renameLayoutPrompt": "{0} düzeninin yeni adı",
+			"renamedLayout": "{0} düzeni {1} olarak yeniden adlandırıldı.",
+			"saveLayout": "Düzeni Kaydet",
+			"saveLayout.description": "Etkin düzenin değişikliklerini hemen kaydeder. Değişiklikler ayrıca düzenli aralıklarla ve pencere başka bir düzene geçtiğinde veya kapandığında kaydedilir.",
+			"savedLayout": "{0} düzeni kaydedildi.",
+			"switchLayout": "Düzen Değiştir...",
+			"switchLayoutPlaceholder": "Geçilecek düzeni seçin",
+			"switchToDefaultLayout": "Varsayılan Düzene Geç",
+			"switchedLayout": "{0} düzenine geçildi.",
+			"switchedToDefaultLayout": "{0} düzenine geçildi."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Varsayılan",
+			"unknownLayoutSettings": "Düzen mevcut değil."
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "Hücre {0}/{1}"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "Bu ayar dosyasının düzeni etkin değil. Ayarlarını burada değiştirmek için o düzene geçin.",
+			"unsupportedLayoutLanguageOverrideSetting": "Bir düzen dile özgü değerler tanımlayamadığından bu ayar uygulanamaz.",
+			"unsupportedLayoutSetting": "Bir düzen bu ayarı tanımlayamadığından ayar uygulanamaz."
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "Etkin {0} düzeninin ayarları. Bu pencerede kullanıcı ve çalışma alanı ayarlarından önceliklidir.",
+			"layoutSettingsWithName": "Düzen [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "Düzen"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Sekmeyi Düzenle...",
+			"editTerminalTabTitle": "Terminal Sekmesini Düzenle",
+			"terminalMixedNames": "Birden çok ad",
+			"terminalNamePlaceholder": "Terminal adı"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "Bu dosya, {1} sınırı olan {0} değerinden büyük olduğu için Metin Düzenleyicisi'nde açıldı. Yine de {1} ile açmak için Düzenleyiciyi Şununla Yeniden Aç komutunu kullanın."
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "Düzen ayarlarını değiştirmek için önce adlandırılmış bir düzene geçin."
+		}
+	},
+	"zh-cn": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "控制“设置修改过的行的格式”是否使用 @vscode/diff 包而不是旧版差异算法来查找修改过的行。",
+			"editor.experimental.editorViewGlyphCache": "控制 `#editor.experimentalGpuAcceleration#` 的 `editorView` 渲染器如何缓存文本。",
+			"editor.experimental.editorViewGlyphCache.characters": "将等宽字体的每个 ASCII 文本字符按每个子像素位置光栅化一次，并将其放入对应的单元格。",
+			"editor.experimental.editorViewGlyphCache.runs": "将每个标记的文本光栅化为一个图像。",
+			"editor.experimental.editorViewIncrementalRendering": "控制 `#editor.experimentalGpuAcceleration#` 的 `editorView` 渲染器是否在帧之间保留其像素，并仅重绘更改的部分。关闭时，每一帧都会完整重绘。",
+			"editor.experimental.editorViewOverscan": "控制 `#editor.experimentalGpuAcceleration#` 的 `editorView` 渲染器是否绘制超出编辑器可见部分的内容，使滚动时移动图像而不是重新绘制。适用于整数显示缩放比例，并需与 `#editor.experimental.editorViewIncrementalRendering#` 配合使用。",
+			"editor.minimalEdits.useDiffPackage": "控制格式设置和其他编辑是否使用 @vscode/diff 包而不是旧版字符差异来缩减为最小更改。",
+			"editor.textMateWebAssembly": "控制 TextMate 语法是否由 vscode-textmate 的 Rust 移植版的 WebAssembly 生成版本而不是其 JavaScript 实现进行标记化。需要重新加载窗口。",
+			"multiDiffEditor.syncSplitView": "控制在多差异编辑器中调整一个文件的原始侧与修改侧之间的拆分大小时，是否调整所有文件的大小。"
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "当应用程序包含实验性的 @vscode/editor-view (Rust/WASM) GPU 渲染器时使用该渲染器，否则使用基于 DOM 的渲染。",
+			"hover.enabled.onKeyboardModifiers": "按住 `{0}` 或 `{1}` 时显示悬停(`#editor.multiCursorModifier#` 的相反修饰键)",
+			"suggest.reopenOnDelete": "控制建议因没有与键入内容匹配的项而关闭后，按 Backspace 是否再次显示建议，并在删除回到触发字符时使其保持打开状态。"
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "无法还原此视图，因为创建它的扩展(“{0}”)未安装或未启用。"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "颜色",
+			"icon": "图标",
+			"moreIcons": "更多图标"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "保存"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "取消",
+			"name": "名称",
+			"resetToDefault": "重置为默认值"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "控制会话组和终端是否使用组合的颜色和图标自定义控件，以取代单独的颜色和图标选取器。",
+			"dragToOpenWindowModifier": "控制是否可以将编辑器拖出窗口以在新窗口中打开。拖动时按住 `{0}` 键可动态切换此行为。",
+			"enablePreviewFromQuickOpenMac": "控制从 Quick Open 打开的编辑器是否显示为预览编辑器。预览编辑器不会保持打开状态，并会重复使用，直到显式设置为保持打开状态(通过双击或编辑)。启用后，在选择之前按住 Cmd 可将编辑器以非预览方式打开。当 {0} 未设置为 {1} 时，将忽略此值。",
+			"openLinksInModalOnMiddleClick": "控制在聊天或 Markdown 编辑器中用鼠标中键单击链接时是否在模式编辑器覆盖层中打开目标。"
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "蓝色",
+			"appearanceColor.cyan": "青色",
+			"appearanceColor.gray": "灰色",
+			"appearanceColor.green": "绿色",
+			"appearanceColor.magenta": "品红",
+			"appearanceColor.red": "红色",
+			"appearanceColor.white": "白色",
+			"appearanceColor.yellow": "黄色"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "提供有关焦点位于外观自定义浮出控件时如何访问辅助功能帮助的信息。"
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "默认快捷键 Ctrl+K Ctrl+箭头(macOS 上为 Cmd+K Cmd+箭头)聚焦编辑器组，或 Ctrl+K 箭头(macOS 上为 Cmd+K 箭头)移动编辑器组后的一秒内，分别按 Ctrl+箭头(macOS 上为 Cmd+箭头)或仅按箭头，会朝该箭头方向再次执行操作，且每次重复都会重新开始计时；重新映射的快捷键不会启动此行为。"
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "关闭",
+			"emptyEditorHintActions.dismissHover": "对此编辑器隐藏",
+			"emptyEditorHintActions.startTypingToDismiss": "开始键入以{0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "显示更少",
+			"commentBody.showMore": "显示更多"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "讨论"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "控制“在图像预览中打开”选项是否显示在“资源管理器”上下文菜单中。",
+			"imageCarouselConfigurationTitle": "图像预览"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "一起调整所有差异的大小"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "布局不存在。"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "活动",
+			"activeLayoutControl": "布局: {0}",
+			"createdLayout": "已创建布局 {0} 并切换到该布局。",
+			"deleteActiveLayoutDetail": "这是活动布局，因此窗口将切换到默认布局。",
+			"deleteLayout": "删除布局...",
+			"deleteLayoutButton": "删除(&&D)",
+			"deleteLayoutConfirmation": "是否要删除布局 {0}?",
+			"deleteLayoutPlaceholder": "选择要删除的布局",
+			"deletedLayout": "已删除布局 {0}。",
+			"layoutControl": "布局",
+			"layoutName": "布局名称",
+			"layoutNameEmpty": "请提供布局的名称。",
+			"layoutNameExists": "名为 {0} 的布局已存在。",
+			"layoutNameIcon": "布局名称不能包含图标语法，例如 {0}。",
+			"layoutNoLongerExists": "布局 {0} 已不存在。",
+			"namedLayouts.enabled": "控制是否可将窗口的布局保存为命名布局，以及窗口是否可在命名布局之间切换。命名布局包含侧边栏、面板和编辑器组的排列方式、固定到其中的视图，以及它更改的布局设置，例如编辑器是否显示选项卡。命名布局处于活动状态时所做的更改将保存到该布局。启用后，标题栏中的布局控件是一个带有布局菜单的按钮，以取代 `#workbench.layoutControl.type#` 所配置的内容。",
+			"newLayout": "新建布局...",
+			"newLayout.description": "根据窗口的当前布局创建命名布局，并将其设为活动布局。",
+			"newLayoutPrompt": "新布局的名称，根据窗口的当前布局创建",
+			"renameLayout": "重命名布局...",
+			"renameLayoutPlaceholder": "选择要重命名的布局",
+			"renameLayoutPrompt": "布局 {0} 的新名称",
+			"renamedLayout": "已将布局 {0} 重命名为 {1}。",
+			"saveLayout": "保存布局",
+			"saveLayout.description": "立即保存活动布局的更改。更改还会定期保存，并在窗口切换到其他布局或关闭时保存。",
+			"savedLayout": "已保存布局 {0}。",
+			"switchLayout": "切换布局...",
+			"switchLayoutPlaceholder": "选择要切换到的布局",
+			"switchToDefaultLayout": "切换到默认布局",
+			"switchedLayout": "已切换到布局 {0}。",
+			"switchedToDefaultLayout": "已切换到布局 {0}。"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "默认",
+			"unknownLayoutSettings": "布局不存在。"
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "第 {0} 个单元格，共 {1} 个"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "此设置文件的布局未处于活动状态。请切换到该布局以在此处更改其设置。",
+			"unsupportedLayoutLanguageOverrideSetting": "无法应用此设置，因为布局不能定义特定于语言的值。",
+			"unsupportedLayoutSetting": "无法应用此设置，因为布局不能定义它。"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "活动布局 {0} 的设置。在此窗口中，它们优先于用户和工作区设置。",
+			"layoutSettingsWithName": "布局 [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "布局"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "编辑选项卡...",
+			"editTerminalTabTitle": "编辑终端选项卡",
+			"terminalMixedNames": "多个名称",
+			"terminalNamePlaceholder": "终端名称"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "此文件大于 {0} ({1}的限制)，因此已在文本编辑器中打开。若仍要在{1}中打开，请使用“重新打开编辑器的方式”。"
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "请先切换到命名布局，再更改布局设置。"
+		}
+	},
+	"zh-tw": {
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editor.dirtyDiff.useDiffPackage": "控制 [格式化已修改的行] 是否使用 @vscode/diff 套件，而不是舊版差異演算法來尋找已修改的行。",
+			"editor.experimental.editorViewGlyphCache": "控制 `#editor.experimentalGpuAcceleration#` 的 `editorView` 轉譯器如何快取文字。",
+			"editor.experimental.editorViewGlyphCache.characters": "將等寬字型的每個 ASCII 文字字元依每個子像素位置點陣化一次，並放入其儲存格。",
+			"editor.experimental.editorViewGlyphCache.runs": "將每個權杖的文字點陣化為一個影像。",
+			"editor.experimental.editorViewIncrementalRendering": "控制 `#editor.experimentalGpuAcceleration#` 的 `editorView` 轉譯器是否在畫面之間保留其像素，並只重新繪製變更的部分。關閉時，會完整重新繪製每個畫面。",
+			"editor.experimental.editorViewOverscan": "控制 `#editor.experimentalGpuAcceleration#` 的 `editorView` 轉譯器是否繪製超出編輯器可見部分的內容，讓捲動時移動影像，而不是重新繪製。適用於整數顯示比例，並需搭配 `#editor.experimental.editorViewIncrementalRendering#`。",
+			"editor.minimalEdits.useDiffPackage": "控制格式化和其他編輯是否使用 @vscode/diff 套件，而不是舊版字元差異來縮減為最小變更。",
+			"editor.textMateWebAssembly": "控制 TextMate 文法是否由 vscode-textmate 的 Rust 移植版 WebAssembly 組建，而不是其 JavaScript 實作來進行權杖化。需要重新載入視窗。",
+			"multiDiffEditor.syncSplitView": "控制在多重 Diff 編輯器中調整一個檔案的原始側與修改側之間的分割大小時，是否調整所有檔案的大小。"
+		},
+		"vs/editor/common/config/editorOptions": {
+			"experimentalGpuAcceleration.editorView": "應用程式包含實驗性 @vscode/editor-view (Rust/WASM) GPU 轉譯器時使用該轉譯器，否則使用 DOM 型轉譯。",
+			"hover.enabled.onKeyboardModifiers": "按住 `{0}` 或 `{1}` 時會顯示暫留 (`#editor.multiCursorModifier#` 的相反修飾鍵)",
+			"suggest.reopenOnDelete": "控制建議因沒有符合輸入的內容而關閉後，按 Backspace 是否再次顯示建議，並在刪除回觸發字元時保持開啟。"
+		},
+		"vs/workbench/api/browser/mainThreadWebviewPanels": {
+			"webviewPanel.extensionUnavailable": "無法還原此檢視，因為建立它的延伸模組 ('{0}') 未安裝或未啟用。"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "色彩",
+			"icon": "圖示",
+			"moreIcons": "更多圖示"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "儲存"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "取消",
+			"name": "名稱",
+			"resetToDefault": "重設為預設值"
+		},
+		"vs/workbench/browser/workbench.contribution": {
+			"appearanceCustomization.enabled": "控制工作階段群組和終端機是否使用合併的色彩和圖示自訂控制項，以取代個別的色彩和圖示選擇器。",
+			"dragToOpenWindowModifier": "控制是否可將編輯器拖曳到視窗外，以在新視窗中開啟。拖曳時按住 `{0}` 鍵可動態切換此行為。",
+			"enablePreviewFromQuickOpenMac": "控制從 Quick Open 開啟的編輯器是否顯示為預覽編輯器。預覽編輯器不會保持開啟，並會重複使用，直到明確設定為保持開啟 (按兩下或編輯)。啟用時，在選取前按住 Cmd 可將編輯器以非預覽方式開啟。當 {0} 未設定為 {1} 時，會忽略此值。",
+			"openLinksInModalOnMiddleClick": "控制在聊天或 Markdown 編輯器中以滑鼠中鍵按一下連結時，是否在強制回應編輯器重疊中開啟目標。"
+		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "藍色",
+			"appearanceColor.cyan": "青色",
+			"appearanceColor.gray": "灰色",
+			"appearanceColor.green": "綠色",
+			"appearanceColor.magenta": "洋紅色",
+			"appearanceColor.red": "紅色",
+			"appearanceColor.white": "白色",
+			"appearanceColor.yellow": "黃色"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"verbosity.appearanceCustomization.description": "提供當焦點位於外觀自訂飛出視窗時，如何存取協助工具說明的相關資訊。"
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "預設快速鍵 Ctrl+K Ctrl+方向鍵 (macOS 上為 Cmd+K Cmd+方向鍵) 將焦點移至編輯器群組，或 Ctrl+K 方向鍵 (macOS 上為 Cmd+K 方向鍵) 移動群組之後的一秒內，分別按 Ctrl+方向鍵 (macOS 上為 Cmd+方向鍵) 或單獨按方向鍵，會朝該方向再次執行動作，且每次重複都會重新計算一秒；重新對應的快速鍵不會啟動此行為。"
+		},
+		"vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions": {
+			"emptyEditorHintActions.dismiss": "關閉",
+			"emptyEditorHintActions.dismissHover": "對此編輯器隱藏",
+			"emptyEditorHintActions.startTypingToDismiss": "開始輸入以{0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "顯示較少",
+			"commentBody.showMore": "顯示更多"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "討論"
+		},
+		"vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration": {
+			"imageCarousel.explorerContextMenu.enabled": "控制是否在 Explorer 快顯功能表中顯示 **[在影像預覽中開啟]** 選項。",
+			"imageCarouselConfigurationTitle": "影像預覽"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
+			"resizeAllDiffsTogether": "一起調整所有差異的大小"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "版面配置不存在。"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "使用中",
+			"activeLayoutControl": "版面配置: {0}",
+			"createdLayout": "已建立版面配置 {0} 並切換至該版面配置。",
+			"deleteActiveLayoutDetail": "這是使用中的版面配置，因此視窗會切換至預設版面配置。",
+			"deleteLayout": "刪除版面配置...",
+			"deleteLayoutButton": "刪除(&&D)",
+			"deleteLayoutConfirmation": "要刪除版面配置 {0} 嗎?",
+			"deleteLayoutPlaceholder": "選取要刪除的版面配置",
+			"deletedLayout": "已刪除版面配置 {0}。",
+			"layoutControl": "版面配置",
+			"layoutName": "版面配置名稱",
+			"layoutNameEmpty": "請提供版面配置的名稱。",
+			"layoutNameExists": "名稱為 {0} 的版面配置已存在。",
+			"layoutNameIcon": "版面配置名稱不可包含圖示語法，例如 {0}。",
+			"layoutNoLongerExists": "版面配置 {0} 已不存在。",
+			"namedLayouts.enabled": "控制是否可將視窗的版面配置儲存為具名版面配置，以及視窗是否可在具名版面配置之間切換。具名版面配置包含側邊欄、面板和編輯器群組的排列方式、釘選到其中的檢視，以及其變更的版面配置設定，例如編輯器是否顯示索引標籤。具名版面配置處於使用中狀態時所做的變更會儲存到該版面配置。啟用時，標題列中的版面配置控制項是具有版面配置功能表的單一按鈕，以取代 `#workbench.layoutControl.type#` 所設定的內容。",
+			"newLayout": "新增版面配置...",
+			"newLayout.description": "從視窗目前的版面配置建立具名版面配置，並將其設為使用中的版面配置。",
+			"newLayoutPrompt": "新版面配置的名稱，從視窗目前的版面配置建立",
+			"renameLayout": "重新命名版面配置...",
+			"renameLayoutPlaceholder": "選取要重新命名的版面配置",
+			"renameLayoutPrompt": "版面配置 {0} 的新名稱",
+			"renamedLayout": "已將版面配置 {0} 重新命名為 {1}。",
+			"saveLayout": "儲存版面配置",
+			"saveLayout.description": "立即儲存使用中版面配置的變更。變更也會定期儲存，並在視窗切換至其他版面配置或關閉時儲存。",
+			"savedLayout": "已儲存版面配置 {0}。",
+			"switchLayout": "切換版面配置...",
+			"switchLayoutPlaceholder": "選取要切換至的版面配置",
+			"switchToDefaultLayout": "切換至預設版面配置",
+			"switchedLayout": "已切換至版面配置 {0}。",
+			"switchedToDefaultLayout": "已切換至版面配置 {0}。"
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "預設",
+			"unknownLayoutSettings": "版面配置不存在。"
+		},
+		"vs/workbench/contrib/notebook/browser/notebookAccessibleView": {
+			"notebook.accessibleView.cellOutputHeader": "第 {0} 個儲存格，共 {1} 個"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesRenderers": {
+			"layoutNotActive": "此設定檔案的版面配置不在使用中。請切換至該版面配置，以在此變更其設定。",
+			"unsupportedLayoutLanguageOverrideSetting": "無法套用此設定，因為版面配置無法定義語言特定的值。",
+			"unsupportedLayoutSetting": "無法套用此設定，因為版面配置無法定義此設定。"
+		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"layoutSettingsTooltip": "使用中版面配置 {0} 的設定。在此視窗中，這些設定優先於使用者和工作區設定。",
+			"layoutSettingsWithName": "版面配置 [{0}]"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"layout": "版面配置"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "編輯索引標籤...",
+			"editTerminalTabTitle": "編輯終端機索引標籤",
+			"terminalMixedNames": "多個名稱",
+			"terminalNamePlaceholder": "終端機名稱"
+		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.largeFileFallback": "已在文字編輯器中開啟此檔案，因為檔案大於 {0}，即 {1} 的限制。若仍要在 {1} 中開啟，請使用 [重新開啟編輯器，使用]。"
+		},
+		"vs/workbench/services/preferences/browser/preferencesService": {
+			"switchToNamedLayoutFirst": "請先切換至具名版面配置，再變更版面配置設定。"
+		}
+	}
+}

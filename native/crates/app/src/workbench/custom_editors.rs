@@ -353,6 +353,7 @@ impl Workbench {
                     "id": contribution["viewType"],
                     "displayName": contribution["displayName"],
                     "providerDisplayName": provider,
+                    "builtin": is_builtin,
                     "selector": contribution.get("selector").cloned().unwrap_or_else(|| json!([])),
                     "priority": { "editor": editor, "diff": diff },
                     "when": contribution["when"],
@@ -1570,7 +1571,11 @@ fn memento_contributions(memento: &Value) -> Vec<Contribution> {
         contributions.push(Contribution {
             view_type: view_type.to_owned(),
             display_name: editor["displayName"].as_str().unwrap_or_default().to_owned(),
-            provider: editor["providerDisplayName"].as_str().unwrap_or_default().to_owned(),
+            // The stored name is in the language of the session that wrote it.
+            provider: match editor["builtin"] == true {
+                true => crate::nls::localize_key(Some("vs/workbench/contrib/customEditor/common/contributedCustomEditors#builtinProviderDisplayName"), "Built-in").into_owned(),
+                false => editor["providerDisplayName"].as_str().unwrap_or_default().to_owned(),
+            },
             patterns: selectors.filter_map(|selector| selector["filenamePattern"].as_str()).map(str::to_owned).collect(),
             rank: rank_of(editor["priority"]["editor"].as_str(), true),
             diff_rank: rank_of(editor["priority"]["diff"].as_str(), true),
@@ -1728,6 +1733,14 @@ mod tests {
         let git = resource_matcher("git", Path::new(r#"/w/x/Image.PNG?{"path":"/w/x/Image.PNG","ref":""}"#)).expect("git resources match globs");
         assert!(git("*.png") && git("**/x/*.png"));
         assert!(resource_matcher(WEBVIEW_PANEL_SCHEME, Path::new("webview-panel/a.png")).is_none());
+    }
+
+    /// The memento is read in another display language than the one that wrote it.
+    #[test]
+    fn a_stored_built_in_provider_is_named_in_the_display_language() {
+        let editors = json!({ "editors": [{ "id": "image", "providerDisplayName": "Integriert", "builtin": true }, { "id": "pdf", "providerDisplayName": "PDF Tools", "builtin": false }] });
+        let providers: Vec<String> = memento_contributions(&editors).into_iter().map(|editor| editor.provider).collect();
+        assert_eq!(providers, ["Built-in", "PDF Tools"]);
     }
 
     /// textCodeEditor.ts `getName` and editorTypePicker.ts `builtinProviderLabel`: the untitled picker's text editor row.

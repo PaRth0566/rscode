@@ -84,7 +84,7 @@ impl Workbench {
     pub(super) fn floating_menu_actions(&self, editor: &OpenEditor, window: &Window) -> Vec<FloatingAction> {
         let mut actions = Vec::new();
         if self.is_user_keybindings(editor) {
-            actions.push(FloatingAction { command: DEFINE_KEYBINDING_COMMAND.into(), title: "Define Keybinding".into(), enabled: true });
+            actions.push(FloatingAction { command: DEFINE_KEYBINDING_COMMAND.into(), title: crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/preferences.contribution#defineKeybinding.start"), "Define Keybinding").into(), enabled: true });
         }
         // The editor draws this every frame; most windows have no EditorContent item to evaluate a context for.
         if !self.menus.iter().any(|item| item.menu == MenuId::EditorContent) {
@@ -114,7 +114,7 @@ impl Workbench {
             _ => None,
         };
         let tooltip = match &keybinding {
-            Some(keybinding) => format!("{} ({keybinding})", action.title),
+            Some(keybinding) => crate::nls::localize_args("vs/platform/keybinding/common/abstractKeybindingService#keybindingLabel", "{0} ({1})", &[&action.title, keybinding]),
             None => action.title.clone(),
         };
         let label: Div = match &codicon {

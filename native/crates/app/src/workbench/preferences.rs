@@ -247,7 +247,7 @@ impl Workbench {
 
     /// `defaultKeybindingsContents`: the header, then `getDefaultKeybindingsContent` of the workbench's defaults.
     fn default_keybindings_content(&self) -> String {
-        format!("// Override key bindings by placing them into your key bindings file.\n{}", self.keybindings_content(&self.keybindings.defaults))
+        format!("// {}\n{}", crate::nls::localize_key(Some("vs/workbench/services/preferences/common/preferencesModels#defaultKeybindingsHeader"), "Override key bindings by placing them into your key bindings file."), self.keybindings_content(&self.keybindings.defaults))
     }
 
     /// keybindingsExport.contribution.ts `exportDefaultKeybindingsAndQuit`: writes `doc.keybindings.osx.json` into
@@ -275,7 +275,7 @@ impl Workbench {
         lines.push("]".into());
         lines.push(String::new());
         lines.push(String::new());
-        lines.push(format!("// Here are other available commands: \n// - {}", unbound.join("\n// - ")));
+        lines.push(format!("// {}\n// - {}", crate::nls::localize_key(Some("vs/workbench/services/keybinding/browser/keybindingService#unboundCommands"), "Here are other available commands: "), unbound.join("\n// - ")));
         lines.join("\n")
     }
 
@@ -292,7 +292,7 @@ impl Workbench {
         let mut notification = Notification::new(Severity::Error, error);
         notification.primary.push(Action {
             id: OPEN_LAYOUT_SETTINGS.into(),
-            label: "Open Settings".into(),
+            label: crate::nls::localize_key(Some("vs/workbench/services/configuration/common/configurationEditing#open"), "Open Settings").into(),
             run: Run::Command(OPEN_LAYOUT_SETTINGS.into(), vec![json!({ "layoutId": layout_id })]),
         });
         self.notify(notification);

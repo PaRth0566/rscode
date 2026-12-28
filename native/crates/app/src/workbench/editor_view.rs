@@ -1514,7 +1514,13 @@ impl Workbench {
         self.cursor_glide.borrow_mut().in_text_area = Some(editor.model_id);
         let drawn_lines = self.editor_lines(editor, lines, metrics, window, cx);
         self.cursor_glide.borrow_mut().in_text_area = None;
+        // The parts no line covers, where the rulers are drawn apart from the lines.
+        let mut line_top = lines_top;
+        let mut uncovered = vec![(0., lines_top.max(0.))];
         for (index, row) in drawn_lines.into_iter().enumerate() {
+            let zones_height: f32 = zones.iter().filter(|zone| zone.0 == first_line + index).map(|zone| zone.1).sum();
+            uncovered.push((line_top, zones_height));
+            line_top += zones_height + metrics.line_height;
             // mouseHandler.ts: a press on a view zone (CONTENT_VIEW_ZONE) leaves the cursor and, not prevented, blurs the textarea.
             rows.extend(zones.iter().filter(|zone| zone.0 == first_line + index).map(|zone| {
                 let body = self.view_zone_body(editor, zone.2, zone.1, metrics.content_left(), cx);
@@ -1531,6 +1537,7 @@ impl Workbench {
             }));
             rows.push(row);
         }
+        uncovered.push((line_top, (self.editors.viewport.height - line_top).max(0.)));
         let minimap_width = self.minimap.info.as_ref().map_or(0., |(info, _)| info.width as f32);
         let margin_shift = self.minimap.info.as_ref().map_or(0., |(info, _)| info.margin_shift() as f32);
         let shifted = || div().absolute().top_0().bottom_0().left(px(margin_shift)).right_0();
@@ -1731,6 +1738,13 @@ impl Workbench {
                             let last = workbench.editors.active().expect("the text area shows an editor").document().lines.len() - 1;
                             workbench.selecting_text = Some(MouseDown { count: event.click_count, on_gutter: false });
                             workbench.click_text(last, f32::MAX, event.modifiers, event.modifiers.shift, event.click_count, cx);
+                        }),
+                    ))
+                    // rulers.ts: also below the last line and beside the view zones. The lines draw their own part.
+                    .child(div().absolute().left(px(metrics.content_left())).right(px(minimap_width - margin_shift)).top_0().bottom_0().overflow_hidden().children(
+                        self.ruler_columns(editor, metrics.char_width).into_iter().enumerate().flat_map(|(index, (x, color))| {
+                            let parts = uncovered.iter().filter(|(_, height)| *height > 0.).enumerate();
+                            parts.map(move |(part, &(top, height))| ruler_line(x - editor.scroll.left, color).top(px(top)).h(px(height)).debug_selector(move || format!("ruler-{model_id}-{index}-{part}")))
                         }),
                     ))
                     // editorScrollbar.ts clips the lines at contentWidth: the column right of the minimap stays empty.
@@ -2143,12 +2157,14 @@ impl Workbench {
                         tracks.push((window.insert_hitbox(track, HitboxBehavior::BlockMouse), track, axis));
                     }
                 }
+                // Over the tracks, blocking nothing: what a slider's hover color asks.
+                let sliders = tracks.iter().map(|(_, track, axis)| (*axis, window.insert_hitbox(slider_bounds(*track, *axis, bars.iter().find(|(bar_axis, _)| bar_axis == axis).expect("a track per bar").1), HitboxBehavior::Normal))).collect::<Vec<_>>();
                 // Above the tracks: a probe that does not block, for the edge's `elementFromPoint` check.
                 let vertical = Bounds::new(point(bounds.right() - px(viewport.vertical_scrollbar_width), bounds.top()), size(px(viewport.vertical_scrollbar_width), px(bars[0].1.track)));
                 let probe = (edge_group.is_some() && super::edge_scrollbar::at_window_edge(vertical, window)).then(|| window.insert_hitbox(vertical, HitboxBehavior::Normal));
-                (tracks, probe)
+                (tracks, probe, sliders)
             },
-            move |bounds, (tracks, probe), window, cx| {
+            move |bounds, (tracks, probe, slider_hitboxes), window, cx| {
                 let vertical = bars[0].1;
                 let track = Bounds::new(point(bounds.right() - px(viewport.vertical_scrollbar_width), bounds.top()), size(px(viewport.vertical_scrollbar_width), px(vertical.track)));
                 if let Some(group) = edge_group {
@@ -2158,16 +2174,17 @@ impl Workbench {
                 for (axis, bar) in bars {
                     let Some((_, track, _)) = tracks.iter().find(|(_, _, track_axis)| *track_axis == axis) else { continue };
                     let slider = slider_bounds(*track, axis, bar);
+                    let hovered = slider_hitboxes.iter().any(|(slider_axis, hitbox)| *slider_axis == axis && hitbox.is_hovered(window));
                     let color = match drag {
                         Some(drag) if drag.axis == axis => colors[2],
-                        _ if slider.contains(&window.mouse_position()) => colors[1],
+                        _ if hovered => colors[1],
                         _ => colors[0],
                     };
                     // roundedCorners.css: Modern UI rounds the scrollbar sliders 4px.
                     window.paint_quad(fill(slider, color).corner_radii(px(super::list_scroll::SLIDER_RADIUS)));
                     sliders.push(slider);
                 }
-                let hovered_slider = move |window: &Window| sliders.iter().any(|slider| slider.contains(&window.mouse_position()));
+                let hovered_slider = move |window: &Window| slider_hitboxes.iter().any(|(_, hitbox)| hitbox.is_hovered(window));
                 let painted_hover = hovered_slider(window);
                 // The view this paints in draws the slider's hover again, not the whole window.
                 let painted_in = window.current_view();
@@ -2405,6 +2422,7 @@ impl Workbench {
         let coverage = self.coverage_lines(&editor.document().uri(), editor.document().lines.len(), cx);
         let fold_placeholder = self.color("editor.foldPlaceholderForeground");
         let rounded_selection = self.editor_option(editor, &ROUNDED_SELECTION);
+        let rulers = self.ruler_columns(editor, char_width);
         let render_whitespace = self.editor_option(editor, &RENDER_WHITESPACE);
         let colorization = self.bracket_pair_colorization(editor);
         let render_control_characters = self.editor_option(editor, &RENDER_CONTROL_CHARACTERS);
@@ -2525,6 +2543,16 @@ impl Workbench {
                     pieces.push(rest);
                 }
                 content = content.children(inner_corners).children(pieces);
+                // view.ts: the rulers are over the selection and the current line, under the text. The ones a wrapped line
+                // clips away are drawn beside its text.
+                let clip = self.wrapped_segment_bounds(segment, scroll_left, char_width);
+                let ruler = |index: usize, left: f32, part: &'static str| ruler_line(left, rulers[index].1).debug_selector(move || format!("ruler-{model_id}-{index}-{part}-{view_line}"));
+                let (in_text, beside_text): (Vec<usize>, Vec<usize>) = (0..rulers.len()).partition(|&index| {
+                    let x = rulers[index].0 - scroll_left;
+                    clip.is_none_or(|(left, width)| x >= left && width.is_none_or(|width| x + 1. <= left + width))
+                });
+                content = content.children(in_text.into_iter().map(|index| ruler(index, rulers[index].0 + shift, "line")));
+                let rulers_beside: Vec<Div> = beside_text.into_iter().map(|index| ruler(index, rulers[index].0 - scroll_left, "beside")).collect();
                 let line_bracket_guides = editor.view_bracket_guides(view_line, bracket_guides.get(index.wrapping_sub(guides_start)).map_or(&[][..], Vec::as_slice));
                 // indentGuides.ts: a visible column counts from the view line's left, past a wrap too, and from
                 // the left of its first char (`visibleRangeForPosition` of column 1): after a decoration's `before`, a
@@ -2782,8 +2810,9 @@ impl Workbench {
                     .text_color(colors.text)
                     .children(self.stack_frame_line(editor, index))
                     .when(has_cursor && highlight_content, |content| content.child(current_line("content").inset_0()))
-                    .child(self.wrapped_segment_clip(content, segment, shift, scroll_left, char_width))
+                    .child(self.wrapped_segment_clip(content, clip, shift, scroll_left))
                     .children(self.word_wrap_indicator(editor, segment, scroll_left, char_width))
+                    .children(rulers_beside)
                     .on_mouse_down(MouseButton::Left, cx.listener(move |workbench, event: &MouseDownEvent, window, cx| {
                         // The empty area under the lines (CONTENT_EMPTY) has its own press.
                         cx.stop_propagation();
@@ -2918,6 +2947,16 @@ impl Workbench {
             .collect();
         schedule_background_tokenization(&editor.model, self.editors.active_tab_id(), cx);
         drawn
+    }
+
+    /// The x of each of `editor.rulers` in the lines, and its color (rulers.ts). An editor with its own options, as an
+    /// input's, has none.
+    pub(super) fn ruler_columns(&self, editor: &OpenEditor, char_width: f32) -> Vec<(f32, Rgba)> {
+        if self.is_interactive_input(editor) || is_comment_input(editor) {
+            return Vec::new();
+        }
+        let color = |ruler: &super::editor_options::Ruler| ruler.color.as_deref().and_then(|css| self.css_value_color(css)).unwrap_or_else(|| self.color("editorRuler.foreground"));
+        self.editor_option(editor, &super::editor_options::RULERS).iter().map(|ruler| (ruler.column as f32 * char_width, color(ruler))).collect()
     }
 
     /// The line decorations lane with the folding control of a region starting on `index`, collapsed or not
@@ -3750,6 +3789,11 @@ fn cursor_shape(style: &str, x: f32, line_height: f32, char_under: impl FnOnce()
     CursorShape { left: x, top, width, height, under: (style == "block").then_some(under), outline: style == "block-outline" }
 }
 
+/// rulers.css `.view-ruler`: a 1px line at the left of its column.
+fn ruler_line(x: f32, color: Rgba) -> Div {
+    div().absolute().top_0().bottom_0().left(px(x)).w(px(1.)).bg(color)
+}
+
 /// A comment's reply or edit editor (simpleCommentEditor.ts).
 fn is_comment_input(editor: &OpenEditor) -> bool {
     editor.document().scheme == super::comments::INPUT_SCHEME
@@ -4086,8 +4130,9 @@ struct SliderDrag {
     state: Scrollbar,
 }
 
-/// The tracks a press reaches, and the vertical track's edge probe (edge_scrollbar.rs).
-type ScrollbarHitboxes = (Vec<(Hitbox, Bounds<Pixels>, Axis)>, Option<Hitbox>);
+/// The tracks a press reaches, the vertical track's edge probe (edge_scrollbar.rs) and the sliders: a slider's hover is
+/// read from its hitbox, so the view draws again when that hover changes and not on every pointer move.
+type ScrollbarHitboxes = (Vec<(Hitbox, Bounds<Pixels>, Axis)>, Option<Hitbox>, Vec<(Axis, Hitbox)>);
 
 /// tabs.css: the (focused, hovered) colors of a pill's action column, the active tab's while it is active.
 fn tab_action_overlay(active: bool, strokes: crate::theme::EditorTabStrokes) -> (Rgba, Rgba) {

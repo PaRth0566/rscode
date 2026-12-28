@@ -192,7 +192,7 @@ impl Workbench {
             let store = &paging.store;
             let retry = {
                 let store = store.clone();
-                self.text_link(gpui::SharedString::from(format!("retry-store-{store}")), "Retry", cx.listener(move |workbench, _: &ClickEvent, _, cx| workbench.retry_store(index, &store, cx)))
+                self.text_link(gpui::SharedString::from(format!("retry-store-{store}")), &localize_key(None, "Retry"), cx.listener(move |workbench, _: &ClickEvent, _, cx| workbench.retry_store(index, &store, cx)))
             };
             let name = self.stores.get(store).map_or(store.as_str(), |store| store.name.as_str());
             body = body.child(self.pane_message_line().flex_none().child(format!("{name}: couldn't connect.")).child(retry.ml(px(4.))));

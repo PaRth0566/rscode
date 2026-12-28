@@ -59,13 +59,13 @@ The [ledger](port/ledger.md) tracks 442 parts and 243 milestone tasks. 1 work it
 Each part counts once, even when several issues describe its gaps.
 
 - `workbench/contrib/webview` · 9 gaps · [#595](https://github.com/rokartur/rscode/issues/595), [#414](https://github.com/rokartur/rscode/issues/414), [#402](https://github.com/rokartur/rscode/issues/402), [#864](https://github.com/rokartur/rscode/issues/864), [#366](https://github.com/rokartur/rscode/issues/366)
+- `extension/typescript-language-features` · 7 gaps · [#422](https://github.com/rokartur/rscode/issues/422)
 - `editor/browser` · 5 gaps · [#526](https://github.com/rokartur/rscode/issues/526), [#477](https://github.com/rokartur/rscode/issues/477), [#1297](https://github.com/rokartur/rscode/issues/1297), [#420](https://github.com/rokartur/rscode/issues/420)
 - `workbench/parts/titlebar` · 4 gaps · [#282](https://github.com/rokartur/rscode/issues/282), [#564](https://github.com/rokartur/rscode/issues/564)
 - `workbench/contrib/terminal` · 3 gaps · [#897](https://github.com/rokartur/rscode/issues/897)
 - `workbench/contrib/codeEditor` · 2 gaps · [#370](https://github.com/rokartur/rscode/issues/370), [#326](https://github.com/rokartur/rscode/issues/326)
 - `workbench/parts/editor` · 2 gaps · [#601](https://github.com/rokartur/rscode/issues/601)
 - `workbench/services/views` · 2 gaps · [#464](https://github.com/rokartur/rscode/issues/464), [#634](https://github.com/rokartur/rscode/issues/634)
-- `extension/typescript-language-features` · 1 gap · [#422](https://github.com/rokartur/rscode/issues/422)
 - `mainthread/MainThreadTextEditors` · 1 gap · [#601](https://github.com/rokartur/rscode/issues/601)
 - `mainthread/MainThreadTreeViews` · 1 gap · [#241](https://github.com/rokartur/rscode/issues/241)
 - `platform/dialogs` · 1 gap · [#394](https://github.com/rokartur/rscode/issues/394)
@@ -113,39 +113,39 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 ## Translation
 
 <!-- translation:start -->
-![RSCode checks the language pack at 7309 of 7866 detected UI sites.](port/assets/translation.svg)
+![RSCode checks the language pack at 7647 of 7647 detected UI sites.](port/assets/translation.svg)
 
-A command in the palette and the same command in a menu count separately. Of 5669 distinct English messages, 5481 have at least one lookup. A pack entry can keep the English wording.
+A command in the palette and the same command in a menu count separately. Of 5655 distinct English messages, 5655 have at least one lookup. A pack entry can keep the English wording.
 
 <details><summary>Language packs and counting method</summary>
 
-The [offline inventory](port/tools/translation/readme-translation.ts) compares the core UI with VS Code 1.151.0. It skips extension text and parts marked removed or inapplicable. It flags 557 possible missing lookups and excludes 2363 unmatched strings pending review. Run `bun port/tools/translation/readme-translation.ts --inventory` to see each use.
+The [offline inventory](port/tools/translation/readme-translation.ts) compares the core UI with VS Code 1.151.0. It skips extension text and parts marked removed or inapplicable. It flags 0 possible missing lookups and excludes 2635 strings that match no upstream message. Microsoft's packs are older than VS Code 1.151.0: RSCode ships the texts they lack in [pack-gaps.json](native/crates/app/src/nls/pack-gaps.json), and the bars count them. Run `bun port/tools/translation/readme-translation.ts --inventory` to see each use.
 
-- 中文(繁體) (`zh-tw`, v1.148.0) · 7217 of 7309 sites
-- 中文(简体) (`zh-cn`, v1.148.0) · 7217 of 7309 sites
-- 日本語 (`ja`, v1.148.0) · 7217 of 7309 sites
-- 한국어 (`ko`, v1.148.0) · 7217 of 7309 sites
-- Deutsch (`de`, v1.148.0) · 7217 of 7309 sites
-- français (`fr`, v1.148.0) · 7217 of 7309 sites
-- español (`es`, v1.148.0) · 7217 of 7309 sites
-- русский (`ru`, v1.148.0) · 7217 of 7309 sites
-- italiano (`it`, v1.148.0) · 7217 of 7309 sites
-- português (Brasil) (`pt-br`, v1.148.0) · 7217 of 7309 sites
-- Türkçe (`tr`, v1.148.0) · 7217 of 7309 sites
-- čeština (`cs`, v1.148.0) · 7217 of 7309 sites
-- polski (`pl`, v1.148.0) · 7217 of 7309 sites
-- Bahasa Indonesia (`id`, v1.0.0) · 7281 of 7309 sites
-- norsk bokmål (`nb`, v1.0.0) · 7283 of 7309 sites
-- Tiếng Việt (`vi`, v1.0.0) · 7283 of 7309 sites
+- 中文(繁體) (`zh-tw`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- 中文(简体) (`zh-cn`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- 日本語 (`ja`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- 한국어 (`ko`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- Deutsch (`de`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- français (`fr`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- español (`es`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- русский (`ru`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- italiano (`it`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- português (Brasil) (`pt-br`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- Türkçe (`tr`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- čeština (`cs`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- polski (`pl`, v1.148.0) · 7647 of 7647 sites, 97 of them from RSCode
+- Bahasa Indonesia (`id`, v1.0.0) · 7647 of 7647 sites
+- norsk bokmål (`nb`, v1.0.0) · 7647 of 7647 sites
+- Tiếng Việt (`vi`, v1.0.0) · 7647 of 7647 sites
 
 </details>
 <!-- translation:end -->
 
 ## Cost
 
-The estimate uses [OpenRouter token prices](https://openrouter.ai/api/v1/models) for calls logged by Claude Code, Codex and Antigravity. It excludes subscriptions. Some days have incomplete logs, and early figures are rounded.
+The estimate uses [OpenRouter token prices](https://openrouter.ai/api/v1/models) for calls logged by [Agent](https://github.com/rokartur/agent), Claude Code, Codex and Antigravity. It excludes subscriptions. Every session adds its calls. Some days have incomplete logs, and early figures are rounded.
 
-![Estimated cost of $11,251 across 159,058 calls in 2,349 sessions. Claude Opus 5.5 accounted for about 90%. Cache reads cost $3,973 versus $80,427 at full input prices.](port/assets/cost.svg)
+[![Estimated cost, calls and tokens of each AI model. The linked chart has the current figures as text.](https://raw.githubusercontent.com/rokartur/rscode/ai-usage/cost.svg)](https://raw.githubusercontent.com/rokartur/rscode/ai-usage/cost.svg)
 
 ## Download
 

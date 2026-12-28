@@ -125,7 +125,7 @@ impl Workbench {
             notification.sticky = true;
             notification.primary = vec![Action {
                 id: "workbench.notification.choice.0".into(),
-                label: "Show Extension".into(),
+                label: localize_key(Some("vs/workbench/contrib/preferences/browser/settingsTree#showExtension"), "Show Extension").into(),
                 run: Run::Command("_extensions.productRecommendations.review".into(), vec![json!(source), json!(id)]),
             }];
             if self.notify(notification).is_some() {

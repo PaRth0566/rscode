@@ -224,7 +224,7 @@ impl Workbench {
 
     fn local_history_document(&self, path: &Path) -> Result<TextDocument, String> {
         let (location, _) = entry_parts(path).ok_or_else(|| format!("Unable to resolve resource {}", path.display()))?;
-        let bytes = std::fs::read(&location).map_err(|error| format!("Unable to read file '{}' ({error})", location.display()))?;
+        let bytes = std::fs::read(&location).map_err(|error| crate::nls::localize_args("vs/platform/files/common/fileService#err.read", "Unable to read file '{0}' ({1})", &[&location.to_string_lossy(), &error.to_string()]))?;
         Ok(TextDocument::from_bytes(LOCAL_HISTORY_SCHEME, path, &bytes, None, &self.languages, &self.settings.lock().unwrap()))
     }
 

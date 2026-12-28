@@ -184,7 +184,7 @@ pub(super) fn feature_data(manifest: &Value, feature: &str) -> FeatureData {
                     vec![Cell::Text(id.clone()), Cell::Text(languages.join(", "))]
                 })
                 .collect();
-            table(vec!["ID".into(), "Languages".into()], rows)
+            table(vec![localize_key(None, "ID"), localize_key(None, "Languages")], rows)
         }
         _ => table(Vec::new(), Vec::new()),
     }
