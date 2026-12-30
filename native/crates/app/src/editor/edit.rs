@@ -890,6 +890,7 @@ impl OpenEditor {
         // cursor.ts: a model change the cursor did not make resets the previous edit type.
         self.text_model_mut().history.last_kind = EditKind::Other;
         self.after_text_change(selections);
+        self.unfold_at_hidden_cursors();
         ContentChanged { model: self.model.clone(), changes, version_id: self.text_model().version_id, is_undoing, is_redoing: !is_undoing, reason: EditReason::ApplyEdits, was_dirty }
     }
 
@@ -1049,6 +1050,7 @@ impl OpenEditor {
         }
         drop(model);
         self.after_text_change(selections);
+        self.unfold_at_hidden_cursors();
         self.set_after_cursor_state();
         Some(change)
     }
@@ -1098,6 +1100,7 @@ impl OpenEditor {
         };
         drop(model);
         self.after_text_change(selections);
+        self.unfold_at_hidden_cursors();
         self.set_after_cursor_state();
         Some(change)
     }
@@ -1147,7 +1150,9 @@ impl OpenEditor {
             }
         }
         replaces.extend(trims);
-        self.apply(replaces, selections, reason)
+        let change = self.apply(replaces, selections, reason)?;
+        self.unfold_at_hidden_cursors();
+        Some(change)
     }
 
     /// textModel.ts `_pushEditOperations` with `trimAutoWhitespace`: the edits that empty the lines the last edit left with
@@ -1259,8 +1264,9 @@ impl OpenEditor {
             return;
         }
         let mut element = SingleModelEditStackElement::new(Self::undo_resource(&service, key, &uri, &scheme, path), alternative_before, eol_before, selections_before);
+        element.typing = true;
         element.append(edits, eol, version_id, self.selections.clone());
-        service.push(super::edit_stack::TYPING_LABEL.into(), vec![element.resource()], 0, 0, false, UndoElement::Model(element));
+        service.push(super::edit_stack::typing_label().into_owned(), vec![element.resource()], 0, 0, false, UndoElement::Model(element));
     }
 
     /// The resource of the stack's last element when it is this model's, so the elements of a typing session share one.
@@ -1269,6 +1275,11 @@ impl OpenEditor {
             Some(UndoElement::Model(last)) if last.resource.uri == uri => last.resource.clone(),
             _ => ModelResource::new(key, scheme, path),
         }
+    }
+
+    /// Whether another editor of the shared model edited it since this editor last synced its view state.
+    pub fn needs_model_sync(&self) -> bool {
+        self.seen_version != self.model.borrow().version_id
     }
 
     /// Another editor of the shared model changed it: the cursors move with its edits as tracked ranges do
@@ -1332,7 +1343,10 @@ impl OpenEditor {
         self.adjust_selections_to_folds();
     }
 
-    /// Word highlights stop while the text changes: wordHighlighter.ts ignores non-explicit cursor changes.
+    /// Word highlights stop while the text changes: wordHighlighter.ts ignores non-explicit cursor changes. The caller
+    /// calls `unfold_at_hidden_cursors` once the selections are the final ones: folding.ts `triggerFoldingModelChanged`
+    /// unfolds the regions a cursor moved into, and computes them again in its update Delayer (workbench
+    /// `trigger_folding_model_changed`).
     fn after_text_change(&mut self, selections: Vec<Selection>) {
         self.selections = selections;
         self.cursor_changed = true;
@@ -1349,8 +1363,6 @@ impl OpenEditor {
         drop(model);
         let version = self.text_model().version_id;
         self.seen_version = version;
-        // folding.ts computes the regions again in its update Delayer (workbench `trigger_folding_model_changed`).
-        self.adjust_selections_to_folds();
     }
 
     /// Replaces `start..end` with `text` in the lines and describes it in the text before it.
