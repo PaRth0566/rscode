@@ -887,7 +887,7 @@ impl Workbench {
                     // RevivalPool waits for a resolver even after the activation event has completed.
                     Ok(Ok(_)) => return,
                     Ok(Err(error)) => error,
-                    Err(_) => serialized_error("Custom editor activation was canceled"),
+                    Err(_) => serialized_error(&crate::nls::localize_args("rscode/workbench/errors#customEditorCanceled", "Custom editor activation was canceled", &[])),
                 };
                 let _ = workbench.update(cx, |workbench, _| {
                     let pending = &mut workbench.webview_panels.custom_editors.pending;
@@ -934,7 +934,7 @@ impl Workbench {
 
     /// Place an open in the still-live source group and keep any later focus changes.
     pub(super) fn with_source_editor_group<T>(&mut self, (group, tab): (u32, u32), options: &mut Value, cx: &mut Context<Self>, show: impl FnOnce(&mut Self, &Value, Option<u32>, &mut Context<Self>) -> Result<T, Value>) -> Result<T, Value> {
-        let closed = || serialized_error("The source editor was closed");
+        let closed = || serialized_error(&crate::nls::localize_args("rscode/workbench/errors#sourceEditorClosed", "The source editor was closed", &[]));
         let (tabs, active) = self.editors.group_tabs(group);
         if !tabs.iter().any(|editor| editor.model_id == tab) {
             return Err(closed());
@@ -972,7 +972,7 @@ impl Workbench {
         if let PendingPlacement::Group(group, tab) = open.placement {
             // A document editor's new placeholder would otherwise be sent to a different group.
             if self.editors.locked.contains(&group) && !self.webview_panels.custom_editors.providers[&open.view_type].text {
-                return Err(serialized_error("The source editor group is locked"));
+                return Err(serialized_error(&crate::nls::localize_args("rscode/workbench/errors#sourceGroupLocked", "The source editor group is locked", &[])));
             }
             let (view_type, resource) = (&open.view_type, &open.resource);
             return self.with_source_editor_group((group, tab), &mut open.options, cx, |workbench, options, later_group, cx| {
@@ -983,7 +983,7 @@ impl Workbench {
         let active_group = self.editors.id;
         let (tabs, active) = self.editors.group_tabs(group);
         let index = tabs.iter().position(|editor| editor.model_id == tab).filter(|_| group == active_group || self.editors.group(group).is_some())
-            .ok_or_else(|| serialized_error("The editor to replace was closed"))?;
+            .ok_or_else(|| serialized_error(&crate::nls::localize_args("rscode/workbench/errors#replacedEditorClosed", "The editor to replace was closed", &[])))?;
         let previous_tab = active.filter(|active| *active != index).map(|active| tabs[active].model_id);
         let notebook_dirty = self.host.notebooks.editor(tab).and_then(|editor| self.host.notebooks.model(&editor.notebook)).is_some_and(|model| model.dirty);
         let may_close = !tabs[index].is_dirty() && !notebook_dirty;
