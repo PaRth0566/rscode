@@ -516,7 +516,7 @@ mod tests {
 
     #[test]
     fn a_reveal_keeps_the_surrounding_lines() {
-        let mut top_after = |line: usize, source: &str, surrounding_lines: (usize, bool)| {
+        let top_after = |line: usize, source: &str, surrounding_lines: (usize, bool)| {
             let mut editor = editor_with(&"x\n".repeat(99));
             editor.selections = vec![Selection::caret(Position::new(line, 0))];
             editor.reveal_cursors(source, Viewport { surrounding_lines, ..VIEWPORT });
