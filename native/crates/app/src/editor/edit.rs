@@ -1048,6 +1048,10 @@ impl OpenEditor {
         for loser in losers {
             selections.remove(loser);
         }
+        // `Cursor.setStates` validates the states: a cursor without edits may be on a line that a trim emptied.
+        for position in selections.iter_mut().flat_map(|selection| [&mut selection.anchor, &mut selection.head]) {
+            *position = valid_position(&model.document.lines, *position);
+        }
         drop(model);
         self.after_text_change(selections);
         self.unfold_at_hidden_cursors();
@@ -1191,20 +1195,37 @@ impl OpenEditor {
         let mut blank = Vec::new();
         // The line breaks put in less the ones taken out before a change.
         let (mut added, mut removed) = (0, 0);
-        for change in changes {
-            let first = change.start_line - 1 + added - removed;
-            let breaks = change.text.matches('\n').count();
-            added += breaks;
-            removed += change.end_line - change.start_line;
-            if change.range_length > 0 {
-                continue;
+        let mut last_end = 0;
+        for group in changes.chunk_by(|change, next| change.start_line == next.start_line) {
+            // The line as it was: what is left of the inserts, between them and right of them. A line that lost text is
+            // not one with whitespace alone.
+            let inserts_only = group[0].start_line > last_end && group.iter().all(|change| change.range_length == 0);
+            let old = inserts_only.then(|| {
+                let (mut line, mut column) = (group[0].start_line - 1 + added - removed, group[0].start_column - 1);
+                let mut old: String = lines[line].chars().take(column).collect();
+                for (index, change) in group.iter().enumerate() {
+                    let breaks = change.text.matches('\n').count();
+                    line += breaks;
+                    column = change.text.rsplit('\n').next().map_or(0, |last| last.chars().count()) + if breaks == 0 { column } else { 0 };
+                    let kept = group.get(index + 1).map_or(usize::MAX, |next| next.start_column - change.start_column);
+                    old.extend(lines[line].chars().skip(column).take(kept));
+                    column = column.saturating_add(kept);
+                }
+                old
+            });
+            let old = old.filter(|old| is_blank(old));
+            for change in group {
+                let first = change.start_line - 1 + added - removed;
+                let breaks = change.text.matches('\n').count();
+                added += breaks;
+                removed += change.end_line - change.start_line;
+                last_end = change.end_line;
+                if change.range_length > 0 {
+                    continue;
+                }
+                let start = if old.is_some() { first } else { first + 1 };
+                blank.extend((start..=first + breaks).filter(|&line| !lines[line].is_empty() && is_blank(&lines[line]) && (line > first || old.as_ref() != Some(&lines[line]))));
             }
-            // The line as it was: what is left and right of the inserted text.
-            let left = change.start_column - 1;
-            let inserted = change.text.rsplit('\n').next().map_or(0, |last| last.chars().count()) + if breaks == 0 { left } else { 0 };
-            let old: String = lines[first].chars().take(left).chain(lines[first + breaks].chars().skip(inserted)).collect();
-            let start = if is_blank(&old) { first } else { first + 1 };
-            blank.extend((start..=first + breaks).filter(|&line| !lines[line].is_empty() && is_blank(&lines[line]) && (line > first || lines[line] != old)));
         }
         blank.dedup();
         drop(document);

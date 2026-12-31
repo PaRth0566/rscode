@@ -299,13 +299,6 @@ impl Workbench {
         if super::editor_view::cursor_blink::EDITOR_OPTION_NAMES.iter().any(|name| affects(change, &format!("editor.{name}"))) {
             *self.cursor_blink.borrow_mut() = super::editor_view::cursor_blink::CursorBlink::default();
         }
-        // textModel.ts `_pushEditOperations` reads `trimAutoWhitespace` of the options as they are now: the lines an Enter
-        // left before the change stay.
-        if affects(change, "editor.trimAutoWhitespace") {
-            for editor in self.editors.all_editors_mut() {
-                editor.text_model_mut().auto_whitespace = Default::default();
-            }
-        }
         let active_indentation = self.editors.active().map(|editor| editor.document().indentation);
         self.update_model_options(before);
         // mainThreadEditor.ts `_updatePropertiesNow` on the model's options or the code editor's configuration changing.
@@ -391,6 +384,10 @@ impl Workbench {
         for ((model, old), new) in self.editors.all_editors_mut().zip(before).zip(after) {
             if old == new {
                 continue;
+            }
+            // textModel.ts `_pushEditOperations` with `trimAutoWhitespace` off: the lines an Enter left before stay.
+            if !new.trim_auto_whitespace {
+                model.text_model_mut().auto_whitespace = Default::default();
             }
             let indentation = match new.detect_indentation {
                 true => guess_indentation(&model.document().lines, Indentation { tab_size: new.tab_size, indent_size: None, insert_spaces: new.insert_spaces }),

@@ -180,10 +180,17 @@ fn settings_files_edited_outside_the_app_reach_the_watcher(cx: &mut TestAppConte
 /// whitespace of the line.
 #[gpui::test]
 fn turning_trim_auto_whitespace_off_keeps_the_whitespace_of_the_last_enter(cx: &mut TestAppContext) {
-    for (setting, line) in [(true, ""), (false, "    ")] {
+    // The setting of the file's language counts.
+    let cases = [
+        ("{}", ""),
+        (r#"{ "editor.trimAutoWhitespace": false }"#, "    "),
+        (r#"{ "[plaintext]": { "editor.trimAutoWhitespace": false } }"#, "    "),
+        (r#"{ "editor.trimAutoWhitespace": false, "[plaintext]": { "editor.trimAutoWhitespace": true } }"#, ""),
+    ];
+    for (index, (changed, line)) in cases.into_iter().enumerate() {
         let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = load_theme(&[scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("code-gpui-trim-auto-{setting}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("code-gpui-trim-auto-{index}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("User")).unwrap();
         let user_settings = dir.join("User/settings.json");
@@ -201,10 +208,10 @@ fn turning_trim_auto_whitespace_off_keeps_the_whitespace_of_the_last_enter(cx: &
             let end = crate::editor::Position::new(0, 5);
             workbench.editors.active_mut().unwrap().set_selections(vec![crate::editor::Selection::caret(end)]);
             workbench.run_indenting(|editor, auto| editor.enter(auto).into_iter().collect(), cx);
-            std::fs::write(&user_settings, if setting { "{}" } else { r#"{ "editor.trimAutoWhitespace": false }"# }).unwrap();
+            std::fs::write(&user_settings, changed).unwrap();
             workbench.reload_changed_settings_files(cx);
             workbench.run_indenting(|editor, auto| editor.enter(auto).into_iter().collect(), cx);
-            assert_eq!(workbench.editors.active().unwrap().document().lines[1], line, "{setting}");
+            assert_eq!(workbench.editors.active().unwrap().document().lines[1], line, "{changed}");
         });
         std::fs::remove_dir_all(dir).unwrap();
     }

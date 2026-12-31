@@ -219,6 +219,32 @@ fn auto_whitespace_goes_at_every_cursor_and_comes_back_with_undo() {
     assert_eq!((cursor.value().as_str(), cursor.cursor()), ("    a\n\n    \nb", (3, 5, 3, 5)));
 }
 
+/// pieceTreeTextBuffer.ts `applyEdits`: a line with text is no candidate, whatever two cursors on it leave of it.
+#[test]
+fn two_cursors_on_a_line_with_text_keep_the_whitespace_before_them() {
+    let mut cursor = Cursor::new(json!({}), &["    x"]);
+    cursor.editor.set_selections(vec![Selection::caret(Position::new(0, 2)), Selection::caret(Position::new(0, 4))]);
+    cursor.type_text("\n");
+    assert_eq!(cursor.value().lines().next(), Some("  "));
+    cursor.type_text("y");
+    assert_eq!(cursor.value().lines().next(), Some("  "));
+}
+
+/// `Cursor.setStates` validates the cursors: Copy Line Up edits once for two cursors on a line, which the trim empties.
+#[test]
+fn a_cursor_without_edits_stays_in_the_line_a_trim_empties() {
+    let mut cursor = Cursor::new(json!({}), &["    a"]);
+    cursor.move_to(1, 6);
+    cursor.type_text("\n");
+    cursor.editor.set_selections(vec![Selection::caret(Position::new(1, 1)), Selection::caret(Position::new(1, 4))]);
+    cursor.editor.copy_lines(false);
+    let document = cursor.editor.document();
+    for selection in &cursor.editor.selections {
+        let length = document.lines[selection.head.line].chars().count();
+        assert!(selection.head.column <= length && selection.anchor == selection.head, "{selection:?} in {:?}", document.lines);
+    }
+}
+
 #[test]
 fn enter_honors_increase_indent_pattern() {
     let mut cursor = Cursor::new(indent_rules_language(), &["if (true) {", "\tif (true) {"]).tabs();
