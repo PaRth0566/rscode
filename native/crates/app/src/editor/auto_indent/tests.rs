@@ -230,6 +230,18 @@ fn two_cursors_on_a_line_with_text_keep_the_whitespace_before_them() {
     assert_eq!(cursor.value().lines().next(), Some("  "));
 }
 
+/// `TabOperation.getCommands` marks the edit of each cursor by itself: a selection beside a caret changes nothing for it.
+#[test]
+fn a_tab_on_a_blank_line_is_trimmed_with_a_selection_beside_it() {
+    let mut cursor = Cursor::new(json!({}), &["", "ab", "c"]);
+    cursor.editor.set_selections(vec![Selection::caret(Position::new(0, 0)), Selection { anchor: Position::new(1, 0), head: Position::new(1, 1) }]);
+    cursor.tab();
+    assert_eq!(cursor.value(), "    \n    b\nc");
+    cursor.move_to(3, 1);
+    cursor.type_text("y");
+    assert_eq!(cursor.value(), "\n    b\nyc");
+}
+
 /// `Cursor.setStates` validates the cursors: Copy Line Up edits once for two cursors on a line, which the trim empties.
 #[test]
 fn a_cursor_without_edits_stays_in_the_line_a_trim_empties() {

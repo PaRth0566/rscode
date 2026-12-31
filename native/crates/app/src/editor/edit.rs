@@ -699,9 +699,13 @@ impl OpenEditor {
             CursorEdit::replace(start, end, text, caret)
         });
         drop(document);
-        let carets = self.selections.iter().all(Selection::is_empty);
+        // Only a caret's edit is an `isAutoWhitespaceEdit`, not the shift of a selection. Tab puts in no line breaks.
+        let caret_lines: std::collections::HashSet<usize> = self.selections.iter().filter(|selection| selection.is_empty()).map(|selection| selection.head.line).collect();
         let change = self.apply_between_stops(edits, command("tab"));
-        self.record_auto_whitespace(auto, change.as_ref().filter(|_| carets));
+        if change.is_some() {
+            self.record_auto_whitespace(auto, change.as_ref());
+            self.text_model_mut().auto_whitespace.1.retain(|line| caret_lines.contains(line));
+        }
         change
     }
 
