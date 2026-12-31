@@ -1585,6 +1585,8 @@ mod tests {
             changed["tasks"][0]["presentation"] = json!({ "echo": false });
             std::fs::create_dir_all(dir.join("d")).unwrap();
             let folders = json!({ "folders": [{ "path": "a" }, { "path": "b" }, { "path": "c" }, { "path": "d" }] });
+            // The folder change restarts the file watcher, whose thread reports to the test scheduler.
+            cx.executor().allow_parking();
             workbench.update_in(cx, |workbench, window, cx| {
                 let workspace = workbench.workspace().cloned();
                 // The lock of the storage ends with the block.
