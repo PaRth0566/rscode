@@ -698,12 +698,12 @@ impl Workbench {
             // `$terminateTask` came during the save: a run of the same task that started meanwhile is not the one to end.
             if let Some(requested) = requested.as_ref().filter(|requested| requested.get().terminate) {
                 // It ends without a start. The host keeps an execution by its task's id, so with another run of the task
-                // the end is that one's to send.
+                // the end is that one's to send. Without a start id: `$OnDidEndTask` drops an unknown start's.
                 let _ = workbench.update(cx, |workbench, _| {
                     let is_active = workbench.tasks.active.iter().any(|active| active.task.id == task.id);
                     let is_last = workbench.tasks.requested.get(&task.id).is_none_or(|last| Rc::ptr_eq(last, requested));
                     if !is_active && is_last {
-                        workbench.host.send("ExtHostTask", "$OnDidEndTask", vec![json!({ "id": task.id, "task": task.to_dto() }), Value::Null]);
+                        workbench.host.send("ExtHostTask", "$OnDidEndTask", vec![json!({ "id": task.id, "task": task.to_dto() })]);
                     }
                 });
                 let _ = reply.send(None);
@@ -1652,8 +1652,10 @@ mod tests {
             workbench.update_in(cx, |workbench, window, cx| drop(workbench.handle_task_request(terminate, window, cx)));
             workbench.update(cx, |workbench, cx| workbench.close_custom_dialog(1, cx));
             cx.run_until_parked();
-            let ends = host.try_iter().filter(|message| message.method == "$OnDidEndTask").count();
-            assert_eq!((running(cx), requested.get().terminal, ends), (usize::from(later_run), None, usize::from(!later_run)));
+            // One without a start id, not even a null one.
+            let ends: Vec<usize> = host.try_iter().filter(|message| message.method == "$OnDidEndTask").map(|message| message.args.len()).collect();
+            assert_eq!((running(cx), requested.get().terminal), (usize::from(later_run), None));
+            assert_eq!(ends, if later_run { vec![] } else { vec![1] });
             let _ = std::fs::remove_dir_all(&dir);
         }
     }
