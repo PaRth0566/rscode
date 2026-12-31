@@ -659,6 +659,7 @@ impl Workbench {
             crate::dialog::show_message_box(window, crate::dialog::InTests::Confirm, gpui::PromptLevel::Info, &text("TaskSystem.saveBeforeRun.prompt.title", "Save all editors?"), Some(&detail), &[&buttons[0], &buttons[1]], None, cx)
         });
         let configured = self.configured_tasks();
+        let folders = self.workspace().map(|workspace| workspace.folders.clone());
         cx.spawn_in(window, async move |workbench, cx| {
             let mut task = task;
             let save = match answer {
@@ -671,7 +672,6 @@ impl Workbench {
                 // The save may have changed the task itself (`getTask`). One an extension runs stays as the extension made
                 // it, and so does one that tasks.json no longer has (`?? task`).
                 let saved = workbench.update(cx, |workbench, cx| {
-                    let folders = workbench.workspace().map(|workspace| workspace.folders.clone());
                     workbench.reload_changed_settings_files(cx);
                     let saved = workbench.configured_tasks();
                     // The trust is of the folders the window opened with: with others the task stays as it was picked.
@@ -696,7 +696,16 @@ impl Workbench {
                 }
             }
             // `$terminateTask` came during the save: a run of the same task that started meanwhile is not the one to end.
-            if requested.as_ref().is_some_and(|requested| requested.get().terminate) {
+            if let Some(requested) = requested.as_ref().filter(|requested| requested.get().terminate) {
+                // It ends without a start. The host keeps an execution by its task's id, so with another run of the task
+                // the end is that one's to send.
+                let _ = workbench.update(cx, |workbench, _| {
+                    let is_active = workbench.tasks.active.iter().any(|active| active.task.id == task.id);
+                    let is_last = workbench.tasks.requested.get(&task.id).is_none_or(|last| Rc::ptr_eq(last, requested));
+                    if !is_active && is_last {
+                        workbench.host.send("ExtHostTask", "$OnDidEndTask", vec![json!({ "id": task.id, "task": task.to_dto() }), Value::Null]);
+                    }
+                });
                 let _ = reply.send(None);
                 return;
             }
@@ -1612,35 +1621,41 @@ mod tests {
         }
     }
 
-    /// An extension's run that is stopped while the editors save does not start, nor does it end the user's own run.
+    /// An extension's run that is stopped while the editors save does not start, nor does it end the user's own run. The
+    /// host hears its end when there is no other.
     #[gpui::test]
     fn a_task_stopped_during_the_save_leaves_a_later_run(cx: &mut gpui::TestAppContext) {
-        let (workbench, host, dir, cx) = two_folders_configure_one_task("save-stopped", cx);
-        let execution = json!({ "customExecution": "customExecution" });
-        let fetched = workbench.update(cx, |workbench, cx| workbench.fetch_tasks(None, cx));
-        answer_tasks(&host, &[], &execution, cx);
-        let task = futures::executor::block_on(fetched).unwrap().into_iter().find(|task| task.label == "c: build").unwrap();
-        let file = dir.join("a/main.cpp");
-        std::fs::write(&file, "old").unwrap();
-        let requested = workbench.update_in(cx, |workbench, window, cx| {
-            workbench.update_setting("task.saveBeforeRun", json!("prompt"));
-            workbench.open_file(file.clone(), true, window, cx);
-            workbench.editors.active_mut().unwrap().type_text("new ").unwrap();
-            let requested = workbench.tasks.track_requested(&task.id);
-            drop(workbench.run_requested_task(task.clone(), Some(requested.clone()), window, cx));
-            workbench.update_setting("task.saveBeforeRun", json!("never"));
-            drop(workbench.run_task(task.clone(), window, cx));
-            requested
-        });
-        answer_tasks(&host, &[], &execution, cx);
-        let running = |cx: &mut gpui::VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.running_tasks().len());
-        assert_eq!(running(cx), 1, "the user's run; the extension's waits for the answer");
-        let terminate = ForwardedRequest { req: 1, proxy: "MainThreadTask", method: "$terminateTask".into(), args: vec![json!(task.id)] };
-        workbench.update_in(cx, |workbench, window, cx| drop(workbench.handle_task_request(terminate, window, cx)));
-        workbench.update(cx, |workbench, cx| workbench.close_custom_dialog(1, cx));
-        answer_tasks(&host, &[], &execution, cx);
-        assert_eq!((running(cx), requested.get().terminal), (1, None));
-        let _ = std::fs::remove_dir_all(&dir);
+        for later_run in [true, false] {
+            let (workbench, host, dir, cx) = two_folders_configure_one_task(&format!("save-stopped-{later_run}"), cx);
+            let execution = json!({ "customExecution": "customExecution" });
+            let fetched = workbench.update(cx, |workbench, cx| workbench.fetch_tasks(None, cx));
+            answer_tasks(&host, &[], &execution, cx);
+            let task = futures::executor::block_on(fetched).unwrap().into_iter().find(|task| task.label == "c: build").unwrap();
+            let file = dir.join("a/main.cpp");
+            std::fs::write(&file, "old").unwrap();
+            let requested = workbench.update_in(cx, |workbench, window, cx| {
+                workbench.update_setting("task.saveBeforeRun", json!("prompt"));
+                workbench.open_file(file.clone(), true, window, cx);
+                workbench.editors.active_mut().unwrap().type_text("new ").unwrap();
+                let requested = workbench.tasks.track_requested(&task.id);
+                drop(workbench.run_requested_task(task.clone(), Some(requested.clone()), window, cx));
+                if later_run {
+                    workbench.update_setting("task.saveBeforeRun", json!("never"));
+                    drop(workbench.run_task(task.clone(), window, cx));
+                }
+                requested
+            });
+            answer_tasks(&host, &[], &execution, cx);
+            let running = |cx: &mut gpui::VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.running_tasks().len());
+            assert_eq!(running(cx), usize::from(later_run), "the extension's run waits for the answer");
+            let terminate = ForwardedRequest { req: 1, proxy: "MainThreadTask", method: "$terminateTask".into(), args: vec![json!(task.id)] };
+            workbench.update_in(cx, |workbench, window, cx| drop(workbench.handle_task_request(terminate, window, cx)));
+            workbench.update(cx, |workbench, cx| workbench.close_custom_dialog(1, cx));
+            cx.run_until_parked();
+            let ends = host.try_iter().filter(|message| message.method == "$OnDidEndTask").count();
+            assert_eq!((running(cx), requested.get().terminal, ends), (usize::from(later_run), None, usize::from(!later_run)));
+            let _ = std::fs::remove_dir_all(&dir);
+        }
     }
 
     /// A task does not start after its dependencies when the workspace is no longer trusted by then.
