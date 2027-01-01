@@ -153,6 +153,15 @@ impl QuickInputs {
 }
 
 impl Workbench {
+    /// quickInputController.ts previousFocusElement tracks the control that yielded focus on
+    /// entry. A picker kept open on blur may have lost focus to several controls since then.
+    pub(super) fn focus_quick_input(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.quick_inputs.focus.contains_focused(window, cx) {
+            self.quick_inputs.previous_focus = window.focused(cx);
+        }
+        window.focus(&self.quick_inputs.focus, cx);
+    }
+
     /// `QuickInputController.show`: the widget shows the input, hiding the one it showed before.
     pub fn show_quick_input(&mut self, id: i64, window: &mut Window, cx: &mut Context<Self>) {
         let inputs = &mut self.quick_inputs;
@@ -166,7 +175,6 @@ impl Workbench {
                 }
             }
             None => {
-                inputs.previous_focus = window.focused(cx).filter(|focused| *focused != inputs.focus);
                 inputs.closing = None;
                 inputs.drag = None;
                 inputs.opened += 1;
@@ -178,7 +186,7 @@ impl Workbench {
         inputs.input.reset();
         inputs.hovered = None;
         inputs.revealed = None;
-        window.focus(&self.quick_inputs.focus, cx);
+        self.focus_quick_input(window, cx);
         if self.quick_inputs.focus_out.is_none() {
             let focus = self.quick_inputs.focus.clone();
             self.quick_inputs.focus_out = Some(cx.on_focus_out(&focus, window, |workbench, _, window, cx| workbench.quick_input_focus_lost(window, cx)));
@@ -276,10 +284,7 @@ impl Workbench {
         if !input.ignore_focus_out && self.setting("workbench.quickOpen.closeOnFocusLost") != false {
             self.hide_quick_input(false, window, cx);
             self.flush_quick_input_events(window, cx);
-            return;
         }
-        // quickInputController.ts `previousFocusElement`: it stays open, and gives the focus back to the control that took it.
-        self.quick_inputs.previous_focus = window.focused(cx);
     }
 
     /// Runs `change` on the shown input, then delivers what it fired.
@@ -401,7 +406,7 @@ impl Workbench {
         }
         self.commands.register("workbench.action.focusQuickOpen", |workbench, _, window, cx| {
             if workbench.quick_inputs.current().is_some() {
-                window.focus(&workbench.quick_inputs.focus, cx);
+                workbench.focus_quick_input(window, cx);
             }
             Outcome::done()
         });

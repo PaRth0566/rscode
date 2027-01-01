@@ -11,6 +11,35 @@ use crate::workbench::Workbench;
 use storage::Storage;
 
 #[gpui::test]
+fn only_paste_reads_the_clipboard_in_quick_open(cx: &mut TestAppContext) {
+    let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
+    let themes = scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
+    let theme = load_theme(&[themes], "Dark Modern").unwrap();
+    let (workbench, cx) = cx.add_window_view(|_, cx| {
+        Workbench::new(theme, app_root, None, Languages::new(&[]), crate::default_settings(), HostSync::new(std::sync::mpsc::channel().0), cx)
+    });
+    workbench.update_in(cx, |workbench, window, cx| workbench.execute_command("workbench.action.quickOpen", vec![], window, cx));
+    cx.run_until_parked();
+    cx.simulate_input("needle");
+
+    let reads = cx.clipboard_read_count();
+    for (command, value, extra_reads) in [
+        ("editor.action.selectAll", "needle", 0),
+        ("editor.action.clipboardCopyAction", "needle", 0),
+        ("editor.action.clipboardCutAction", "", 0),
+        ("undo", "needle", 0),
+        ("redo", "", 0),
+        ("editor.action.clipboardPasteAction", "needle", 1),
+    ] {
+        workbench.update_in(cx, |workbench, window, cx| {
+            assert!(matches!(workbench.execute_command(command, vec![], window, cx), crate::commands::Outcome::Ready(Ok(_))), "{command}");
+            assert_eq!(workbench.quick_inputs.current().unwrap().input_box.value, value, "{command}");
+        });
+        assert_eq!(cx.clipboard_read_count(), reads + extra_reads, "{command}");
+    }
+}
+
+#[gpui::test]
 fn dragging_the_header_moves_the_quick_input_and_a_double_click_puts_it_back(cx: &mut TestAppContext) {
     let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
     let themes = scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
@@ -144,6 +173,23 @@ fn a_quick_input_focused_again_returns_the_focus_to_the_last_control(cx: &mut Te
     assert_eq!(focus(cx), (true, false), "a press on the input focuses it");
     cx.simulate_keystrokes("escape");
     assert_eq!(focus(cx), (false, true), "Escape gives the focus back to the editor");
+
+    for click in [true, false] {
+        cx.simulate_keystrokes(&crate::keybindings::primary_keys("shift-secondary-p"));
+        workbench.update_in(cx, |workbench, window, cx| window.focus(&workbench.editor_focus, cx));
+        cx.run_until_parked();
+        workbench.update_in(cx, |workbench, window, cx| window.focus(&workbench.status_bar_focus, cx));
+        cx.run_until_parked();
+        if click {
+            let widget = cx.debug_bounds("quick-input-widget").unwrap();
+            cx.simulate_click(widget.origin + point(px(80.), px(18.)), Modifiers::none());
+        } else {
+            workbench.update_in(cx, |workbench, window, cx| drop(workbench.execute_command("workbench.action.focusQuickOpen", Vec::new(), window, cx)));
+        }
+        assert_eq!(focus(cx), (true, false));
+        cx.simulate_keystrokes("escape");
+        assert!(workbench.update_in(cx, |workbench, window, _| workbench.status_bar_focus.is_focused(window)), "the last control before re-entry, click = {click}");
+    }
     std::fs::remove_dir_all(dir).unwrap();
 }
 
