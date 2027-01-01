@@ -994,8 +994,10 @@ impl OpenEditor {
         for &loser in &losers {
             commands[loser].edits.clear();
         }
-        let incoming: Vec<Replace> = commands.iter().flat_map(|command| command.edits.iter().cloned()).collect();
-        let trims = self.auto_whitespace_trims(&incoming);
+        let trims = match self.has_auto_whitespace() {
+            true => self.auto_whitespace_trims(&commands.iter().flat_map(|command| command.edits.iter().cloned()).collect::<Vec<_>>()),
+            false => Vec::new(),
+        };
         let model = self.text_model();
         let eol = model.document.eol;
         let lines = &model.document.lines;
@@ -1061,8 +1063,10 @@ impl OpenEditor {
         let mut edits: Vec<_> = edits.into_iter().filter(|(start, end, text, _)| start != end || !text.is_empty()).collect();
         // Edits at one position apply last to first, so the first one's text ends up first (`_doApplyEdits` sorts ties by sortIndex).
         edits.reverse();
-        let incoming: Vec<Replace> = edits.iter().map(|(start, end, text, _)| Replace::new(*start, *end, normalize_line_breaks(text))).collect();
-        let trims = self.auto_whitespace_trims(&incoming);
+        let trims = match self.has_auto_whitespace() {
+            true => self.auto_whitespace_trims(&edits.iter().map(|(start, end, text, _)| Replace::new(*start, *end, normalize_line_breaks(text))).collect::<Vec<_>>()),
+            false => Vec::new(),
+        };
         edits.splice(0..0, trims.into_iter().map(|trim| (trim.start, trim.end, trim.text, false)));
         edits.sort_by_key(|edit| std::cmp::Reverse(edit.0));
         let model = self.text_model();
@@ -1152,6 +1156,11 @@ impl OpenEditor {
         let change = self.apply(replaces, selections, reason)?;
         self.unfold_at_hidden_cursors();
         Some(change)
+    }
+
+    /// Whether an edit may have lines to trim; without any it need not copy its texts for `auto_whitespace_trims`.
+    fn has_auto_whitespace(&self) -> bool {
+        !self.text_model().auto_whitespace.1.is_empty()
     }
 
     /// textModel.ts `_pushEditOperations` with `trimAutoWhitespace`: the edits that empty the lines the last edit left with
