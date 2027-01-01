@@ -156,8 +156,10 @@ impl Workbench {
     /// quickInputController.ts previousFocusElement tracks the control that yielded focus on
     /// entry. A picker kept open on blur may have lost focus to several controls since then.
     pub(super) fn focus_quick_input(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.quick_inputs.focus.contains_focused(window, cx) {
-            self.quick_inputs.previous_focus = window.focused(cx);
+        if !self.quick_inputs.focus.contains_focused(window, cx)
+            && let Some(previous) = window.focused(cx)
+        {
+            self.quick_inputs.previous_focus = Some(previous);
         }
         window.focus(&self.quick_inputs.focus, cx);
     }

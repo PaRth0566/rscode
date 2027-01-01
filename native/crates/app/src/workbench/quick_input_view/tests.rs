@@ -174,6 +174,13 @@ fn a_quick_input_focused_again_returns_the_focus_to_the_last_control(cx: &mut Te
     cx.simulate_keystrokes("escape");
     assert_eq!(focus(cx), (false, true), "Escape gives the focus back to the editor");
 
+    cx.simulate_keystrokes(&crate::keybindings::primary_keys("shift-secondary-p"));
+    cx.update(|window, cx| window.blur(cx));
+    cx.run_until_parked();
+    workbench.update_in(cx, |workbench, window, cx| drop(workbench.execute_command("workbench.action.focusQuickOpen", Vec::new(), window, cx)));
+    cx.simulate_keystrokes("escape");
+    assert_eq!(focus(cx), (false, true), "blur to a non-focusable target keeps the last control");
+
     for click in [true, false] {
         cx.simulate_keystrokes(&crate::keybindings::primary_keys("shift-secondary-p"));
         workbench.update_in(cx, |workbench, window, cx| window.focus(&workbench.editor_focus, cx));
