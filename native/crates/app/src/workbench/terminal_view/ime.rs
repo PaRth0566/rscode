@@ -384,12 +384,17 @@ mod tests {
             workbench.quick_inputs.current_mut().expect("the terminal prompt").ignore_focus_out = true;
         });
         cx.run_until_parked();
+        workbench.update_in(cx, |workbench, window, cx| {
+            gpui::EntityInputHandler::replace_and_mark_text_in_range(workbench, None, "한", None, window, cx);
+            assert!(workbench.input_composing());
+        });
         cx.update(|window, cx| ime.replace_text_in_range(None, "picker", window, cx));
         assert!(received.borrow().is_empty());
         workbench.update_in(cx, |workbench, window, cx| window.focus(&workbench.terminal_view.focus, cx));
         cx.run_until_parked();
         let mut current = workbench.update(cx, |workbench, cx| {
-            assert!(workbench.quick_inputs.current().is_some(), "the picker is still visible");
+            assert!(!workbench.input_composing(), "the blurred picker no longer owns composition");
+            assert_eq!(workbench.quick_inputs.current().unwrap().input_box.value, "한");
             TerminalIme::new(cx.weak_entity(), workbench.terminal_view.instance(ime.id).unwrap(), Bounds::default())
         });
         cx.update(|window, cx| current.replace_text_in_range(None, "terminal", window, cx));

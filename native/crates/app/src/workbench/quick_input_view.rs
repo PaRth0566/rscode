@@ -286,6 +286,9 @@ impl Workbench {
         if !input.ignore_focus_out && self.setting("workbench.quickOpen.closeOnFocusLost") != false {
             self.hide_quick_input(false, window, cx);
             self.flush_quick_input_events(window, cx);
+        } else if self.quick_inputs.input.marked.take().is_some() {
+            // Keep the text, but a blurred input's IME no longer owns keyboard events.
+            cx.notify();
         }
     }
 
