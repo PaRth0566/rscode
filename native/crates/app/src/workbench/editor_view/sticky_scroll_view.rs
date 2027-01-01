@@ -66,8 +66,21 @@ impl Workbench {
 
     /// `editor.cursorSurroundingLines`, and whether `editor.cursorSurroundingLinesStyle` is `all`.
     pub(in crate::workbench) fn surrounding_lines(&self, editor: &OpenEditor) -> (usize, bool) {
+        let model = editor.text_model();
+        if let Some(lines) = model.surrounding_lines.get() {
+            return lines;
+        }
         let settings = self.settings.lock().unwrap();
-        (CURSOR_SURROUNDING_LINES.read(&settings, editor), CURSOR_SURROUNDING_LINES_STYLE.read(&settings, editor) == "all")
+        let lines = (CURSOR_SURROUNDING_LINES.read(&settings, editor), CURSOR_SURROUNDING_LINES_STYLE.read(&settings, editor) == "all");
+        model.surrounding_lines.set(Some(lines));
+        lines
+    }
+
+    /// The host can reveal a range between a settings or language change and the next layout.
+    pub(in crate::workbench) fn refresh_surrounding_lines(&mut self) {
+        if let Some(editor) = self.editors.active() {
+            self.editors.viewport.surrounding_lines = self.surrounding_lines(editor);
+        }
     }
 
     /// `_findRenderingData`: the lines the widget shows, with the one under Shift showing its scope's end, and

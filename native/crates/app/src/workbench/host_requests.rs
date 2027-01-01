@@ -903,6 +903,8 @@ impl Workbench {
             Some(3) => VerticalReveal::Top,
             _ => VerticalReveal::Simple,
         };
+        // A background group or peek may not have laid out since its options changed.
+        self.refresh_surrounding_lines();
         // mainThreadEditor.ts `_revealRange` scrolls with `ScrollType.Smooth`.
         let scrolled = self.scroll_smoothly(cx, |editor, viewport| {
             let (start, end) = range(editor, range_value);

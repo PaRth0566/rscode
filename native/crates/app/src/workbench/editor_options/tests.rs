@@ -360,6 +360,32 @@ fn ctrl_cmd_adds_a_cursor_with_the_key_of_the_os(cx: &mut TestAppContext) {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// A configuration notification can be followed by revealRange before the next layout.
+#[gpui::test]
+fn a_reveal_uses_changed_margins_before_layout(cx: &mut TestAppContext) {
+    let (workbench, cx, dir) = open_plaintext(cx, "surrounding-reload", r#"{ "editor.stickyScroll.enabled": false }"#);
+    let file = dir.join("long.txt");
+    std::fs::write(&file, "x\n".repeat(200)).unwrap();
+    workbench.update_in(cx, |w, window, cx| w.open_file(file, true, window, cx));
+    cx.run_until_parked();
+    workbench.update_in(cx, |w, _, cx| {
+        let viewport = w.editors.viewport;
+        assert_eq!(viewport.surrounding_lines, (0, false));
+        let line = (viewport.height / viewport.line_height) as usize - 2;
+        let selection = json!({ "startLineNumber": line, "startColumn": 1, "endLineNumber": line, "endColumn": 1 });
+        std::fs::write(dir.join("User/settings.json"), r#"{ "editor.stickyScroll.enabled": false, "[plaintext]": { "editor.cursorSurroundingLines": 8 } }"#).unwrap();
+        w.reload_changed_settings_files(cx);
+        assert_eq!(w.editors.viewport.surrounding_lines, (8, false));
+        w.reveal_host_range(&selection, &json!(0), cx).unwrap();
+        assert!(w.editors.active().unwrap().scroll.top > 0.);
+        w.update_setting("editor.cursorSurroundingLinesStyle", json!("all"));
+        assert_eq!(w.editors.viewport.surrounding_lines, (8, true));
+        w.set_model_language("file", &dir.join("long.txt"), "other", cx);
+        assert_eq!(w.editors.viewport.surrounding_lines, (0, true));
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// mainThreadEditors.ts can reveal again in a background editor before that group has drawn a frame.
 #[gpui::test]
 fn a_background_show_keeps_the_opened_language_margins_without_a_selection(cx: &mut TestAppContext) {
