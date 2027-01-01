@@ -713,10 +713,11 @@ impl Workbench {
         let mut shown = ShownTextEditor { group: self.editors.id, id: None, notebook, moved: false, scrolled: false, at_start: true };
         let Some(editor) = self.editors.active().filter(|editor| shown.notebook.is_none() || editor.document().scheme == crate::notebook::CELL_SCHEME) else { return Ok(shown) };
         shown.id = Some(snapshot_id(editor));
+        let surrounding = self.surrounding_lines(editor);
         if !options["selection"].is_null() {
             // The previous viewport can belong to a different language. Use the revealed editor's margins.
             let mut viewport = self.editors.viewport;
-            (viewport.sticky_scroll_lines, viewport.surrounding_lines) = (self.sticky_scroll_lines(editor), self.surrounding_lines(editor));
+            (viewport.sticky_scroll_lines, viewport.surrounding_lines) = (self.sticky_scroll_lines(editor), surrounding);
             let editor = self.editors.active_mut().expect("just shown");
             let (start, end) = selection_range(editor, &options["selection"]);
             let before = (editor.selections.clone(), editor.scroll);
@@ -735,6 +736,9 @@ impl Workbench {
             editor.reveal_range(start, end, reveal, viewport);
             shown.scrolled = editor.scroll != before.1;
         }
+        // A background reveal can arrive before another layout. Store the language setting with
+        // this group before show_preserving_group restores the active one.
+        self.editors.viewport.surrounding_lines = surrounding;
         Ok(shown)
     }
 

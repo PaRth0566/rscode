@@ -360,6 +360,44 @@ fn ctrl_cmd_adds_a_cursor_with_the_key_of_the_os(cx: &mut TestAppContext) {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// mainThreadEditors.ts can reveal again in a background editor before that group has drawn a frame.
+#[gpui::test]
+fn a_background_show_keeps_the_opened_language_margins_without_a_selection(cx: &mut TestAppContext) {
+    let settings = r#"{ "editor.stickyScroll.enabled": false, "editor.cursorSurroundingLines": 0, "[plaintext]": { "editor.cursorSurroundingLines": 8 } }"#;
+    let (workbench, cx, dir) = open_plaintext(cx, "surrounding-background", settings);
+    let file = dir.join("b.other");
+    std::fs::write(&file, "x\n".repeat(200)).unwrap();
+    let uri = crate::editor::uri_value("file", &file);
+    let original = workbench.update_in(cx, |w, window, cx| {
+        let original = w.editors.id;
+        w.try_show_text_document(&uri, &serde_json::json!({ "position": 1, "pinned": true }), window, cx).unwrap();
+        assert_ne!(original, w.editors.id);
+        original
+    });
+    cx.run_until_parked();
+    workbench.update_in(cx, |w, window, cx| {
+        assert_eq!(w.editors.viewport.surrounding_lines, (8, false));
+        w.editors.active_mut().unwrap().document_mut().language_id = "other".into();
+        w.activate_group(original);
+        w.editors_changed(cx);
+        let id = w.try_show_text_document(&uri, &serde_json::json!({ "position": 1, "preserveFocus": true, "activation": 2 }), window, cx).unwrap();
+        assert_eq!(w.editors.id, original);
+        w.with_host_editor(&[id], |w| {
+            assert_ne!(w.editors.id, original);
+            let viewport = w.editors.viewport;
+            assert_eq!(viewport.surrounding_lines, (0, false));
+            let line = (viewport.height / viewport.line_height) as usize - 2;
+            let range = serde_json::json!({ "startLineNumber": line, "startColumn": 1, "endLineNumber": line, "endColumn": 1 });
+            w.reveal_host_range(&range, &serde_json::json!(0), cx)?;
+            assert_eq!(w.editors.active().unwrap().scroll.top, 0.);
+            Ok(serde_json::Value::Null)
+        }).unwrap();
+        assert_eq!(w.editors.id, original);
+        assert_eq!(w.editors.viewport.surrounding_lines, (8, false));
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// A document opened with a selection scrolls by its own language's `cursorSurroundingLines`, not by those of the editor
 /// that was there before.
 #[gpui::test]
