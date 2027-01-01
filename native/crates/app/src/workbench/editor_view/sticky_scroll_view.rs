@@ -57,15 +57,17 @@ struct StickyLine {
 impl Workbench {
     /// `editor.stickyScroll.maxLineCount` (1 to 20) with sticky scroll on, else 0.
     pub(in crate::workbench) fn sticky_scroll_lines(&self, editor: &OpenEditor) -> usize {
-        if !self.editor_option(editor, &STICKY_SCROLL_ENABLED) {
+        let settings = self.settings.lock().unwrap();
+        if !STICKY_SCROLL_ENABLED.read(&settings, editor) {
             return 0;
         }
-        self.editor_option(editor, &STICKY_SCROLL_MAX_LINE_COUNT)
+        STICKY_SCROLL_MAX_LINE_COUNT.read(&settings, editor)
     }
 
     /// `editor.cursorSurroundingLines`, and whether `editor.cursorSurroundingLinesStyle` is `all`.
     pub(in crate::workbench) fn surrounding_lines(&self, editor: &OpenEditor) -> (usize, bool) {
-        (self.editor_option(editor, &CURSOR_SURROUNDING_LINES), self.editor_option(editor, &CURSOR_SURROUNDING_LINES_STYLE) == "all")
+        let settings = self.settings.lock().unwrap();
+        (CURSOR_SURROUNDING_LINES.read(&settings, editor), CURSOR_SURROUNDING_LINES_STYLE.read(&settings, editor) == "all")
     }
 
     /// `_findRenderingData`: the lines the widget shows, with the one under Shift showing its scope's end, and
